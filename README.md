@@ -12,4 +12,4 @@
 - Tailwind CSS
 - GSAP 动画
 - Lucide Icons
-- 部署在 Vercel
+- 🚀 部署在 Vercel（自动部署已启用）
