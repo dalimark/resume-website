@@ -1,4 +1,28 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jumkkk.cn"
+        }
+      ],
+      "destination": "https://jumkkk.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jumkkk.cn"
+        }
+      ],
+      "destination": "https://jumkkk.com/$1",
+      "permanent": true
+    }
+  ]
 }
