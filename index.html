@@ -4,46 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>梁铭健 · 全栈后期制作作品集</title>
-
-<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-<!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     theme: {
       extend: {
         colors: {
-          background: 'hsl(240 18% 6%)',
-          foreground: 'hsl(210 20% 96%)',
-          card: 'hsl(240 14% 10%)',
-          'card-foreground': 'hsl(210 20% 96%)',
-          muted: 'hsl(240 12% 14%)',
-          'muted-foreground': 'hsl(215 12% 65%)',
-          primary: 'hsl(262 83% 65%)',
-          'primary-foreground': 'hsl(0 0% 100%)',
-          secondary: 'hsl(221 83% 55%)',
-          'secondary-foreground': 'hsl(0 0% 100%)',
-          accent: 'hsl(221 83% 55%)',
-          'accent-foreground': 'hsl(0 0% 100%)',
-          border: 'hsl(240 10% 20%)',
-          input: 'hsl(240 10% 20%)',
-          ring: 'hsl(262 83% 65%)',
-          success: 'hsl(130 54% 42%)',
-          cyan: 'hsl(189 94% 43%)',
+          background: 'hsl(240 18% 6%)', foreground: 'hsl(210 20% 96%)', card: 'hsl(240 14% 10%)',
+          'card-foreground': 'hsl(210 20% 96%)', muted: 'hsl(240 12% 14%)', 'muted-foreground': 'hsl(215 12% 65%)',
+          primary: 'hsl(262 83% 65%)', 'primary-foreground': 'hsl(0 0% 100%)', secondary: 'hsl(221 83% 55%)',
+          'secondary-foreground': 'hsl(0 0% 100%)', accent: 'hsl(221 83% 55%)', 'accent-foreground': 'hsl(0 0% 100%)',
+          border: 'hsl(240 10% 20%)', input: 'hsl(240 10% 20%)', ring: 'hsl(262 83% 65%)',
+          success: 'hsl(130 54% 42%)', cyan: 'hsl(189 94% 43%)',
         },
-        fontFamily: {
-          sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
-          display: ['Space Grotesk', 'Noto Sans SC', 'sans-serif'],
-        },
+        fontFamily: { sans: ['Inter', 'Noto Sans SC', 'sans-serif'], display: ['Space Grotesk', 'Noto Sans SC', 'sans-serif'] },
         animation: {
-          'fade-in': 'fadeIn 0.3s ease-out',
-          'slide-up': 'slideUp 0.5s ease-out',
-          ping: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite',
-          bounce: 'bounce 2s infinite',
+          'fade-in': 'fadeIn 0.3s ease-out', 'slide-up': 'slideUp 0.5s ease-out',
+          ping: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite', bounce: 'bounce 2s infinite',
           pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         },
         keyframes: {
@@ -55,49 +35,21 @@
     },
   };
 </script>
-
-<!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-<!-- Lucide Icons -->
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: 'Inter', 'Noto Sans SC', sans-serif;
-    background: hsl(240 18% 6%);
-    color: hsl(210 20% 96%);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
+  body { margin: 0; font-family: 'Inter', 'Noto Sans SC', sans-serif; background: hsl(240 18% 6%); color: hsl(210 20% 96%); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: hsl(240 18% 6%); }
   ::-webkit-scrollbar-thumb { background: hsl(262 83% 45% / 0.5); border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: hsl(262 83% 65% / 0.7); }
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(262 83% 75%), hsl(221 83% 65%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .glass {
-    background: hsl(240 14% 10% / 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-  .neon-border {
-    border: 1px solid hsl(262 83% 65% / 0.2);
-    transition: all 0.3s ease;
-  }
-  .neon-border:hover {
-    border-color: hsl(262 83% 65% / 0.5);
-    box-shadow: 0 0 30px hsl(262 83% 65% / 0.2);
-  }
+  .text-gradient { background: linear-gradient(135deg, hsl(262 83% 75%), hsl(221 83% 65%)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .glass { background: hsl(240 14% 10% / 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .neon-border { border: 1px solid hsl(262 83% 65% / 0.2); transition: all 0.3s ease; }
+  .neon-border:hover { border-color: hsl(262 83% 65% / 0.5); box-shadow: 0 0 30px hsl(262 83% 65% / 0.2); }
   .card-hover { transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
   .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px hsl(262 83% 65% / 0.15); }
   .progress-glow { box-shadow: 0 0 10px hsl(262 83% 65% / 0.5); }
@@ -105,22 +57,11 @@
   .btn-glow:hover { box-shadow: 0 6px 30px hsl(262 83% 65% / 0.5); transform: scale(1.05); }
   .video-controls { background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.4), transparent); }
   input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 12px; height: 12px;
-    border-radius: 50%; background: white; box-shadow: 0 0 8px hsl(262 83% 65% / 0.6);
-  }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: white; box-shadow: 0 0 8px hsl(262 83% 65% / 0.6); }
   .timeline-dot { animation: pulse-ring 2s ease-out infinite; }
-  @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 hsl(262 83% 65% / 0.6); }
-    70% { box-shadow: 0 0 0 10px hsl(262 83% 65% / 0); }
-    100% { box-shadow: 0 0 0 0 hsl(262 83% 65% / 0); }
-  }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 hsl(262 83% 65% / 0.6); } 70% { box-shadow: 0 0 0 10px hsl(262 83% 65% / 0); } 100% { box-shadow: 0 0 0 0 hsl(262 83% 65% / 0); } }
   .gsap-reveal { opacity: 0; filter: brightness(0.15); }
-  .tag-pill {
-    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
-    font-size: 10px; border-radius: 9999px; background: hsl(240 12% 14%);
-    color: hsl(215 12% 65%); border: 1px solid hsl(240 10% 20%);
-  }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 10px; border-radius: 9999px; background: hsl(240 12% 14%); color: hsl(215 12% 65%); border: 1px solid hsl(240 10% 20%); }
   .portfolio-card .cover-img { transition: all 0.5s ease; }
   .portfolio-card:hover .cover-img { transform: scale(1.1); filter: brightness(0.75); }
   .play-overlay { opacity: 0; transition: opacity 0.3s ease; }
@@ -128,23 +69,16 @@
 </style>
 </head>
 <body>
-
-<!-- 顶部导航栏 -->
 <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent">
   <div class="max-w-7xl mx-auto px-4 md:px-6">
     <div class="flex items-center justify-between h-14 md:h-16">
-      <div class="shrink-0">
-        <span class="text-foreground font-semibold text-sm md:text-base tracking-wide">梁铭健个人简历</span>
-      </div>
+      <div class="shrink-0"><span class="text-foreground font-semibold text-sm md:text-base tracking-wide">梁铭健个人简历</span></div>
       <nav class="hidden lg:flex items-center gap-1">
         <a href="#top" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#top">首页</a>
         <a href="#about" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#about">个人信息</a>
-        <a href="#skill" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#skill">专业技能</a>
-        <a href="#career" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#career">工作经历</a>
         <div class="relative group">
           <a href="#portfolio" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground flex items-center gap-1" data-anchor="#portfolio">
-            作品集
-            <i data-lucide="chevron-down" class="w-3 h-3 transition-transform group-hover:rotate-180"></i>
+            项目展示<i data-lucide="chevron-down" class="w-3 h-3 transition-transform group-hover:rotate-180"></i>
           </a>
           <div class="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
             <div class="glass border border-primary/20 rounded-lg p-2 min-w-[180px] shadow-xl shadow-primary/10">
@@ -154,85 +88,61 @@
             </div>
           </div>
         </div>
+        <a href="#skill" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#skill">专业技能</a>
+        <a href="#career" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#career">工作经历</a>
+        <a href="#education" class="nav-link px-4 py-2 text-sm font-medium transition-all duration-300 rounded-md text-muted-foreground hover:text-foreground" data-anchor="#education">教育背景</a>
       </nav>
-      <button id="mobileMenuBtn" class="lg:hidden p-2 text-foreground" aria-label="菜单">
-        <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
-      </button>
+      <button id="mobileMenuBtn" class="lg:hidden p-2 text-foreground" aria-label="菜单"><i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i></button>
     </div>
   </div>
   <div id="mobileMenu" class="lg:hidden hidden glass border-t border-primary/20">
     <nav class="max-w-7xl mx-auto px-4 py-4 space-y-1">
       <a href="#top" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#top">首页</a>
       <a href="#about" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#about">个人信息</a>
+      <a href="#portfolio" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#portfolio">项目展示</a>
       <a href="#skill" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#skill">专业技能</a>
       <a href="#career" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#career">工作经历</a>
-      <a href="#portfolio" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#portfolio">作品集</a>
+      <a href="#education" class="mobile-nav-link block px-4 py-3 text-base font-medium rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors" data-anchor="#education">教育背景</a>
     </nav>
   </div>
 </header>
-
-<!-- 右侧悬浮圆点导航 -->
 <div id="sideDots" class="fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col gap-3"></div>
-
-<!-- 返回顶部按钮 -->
 <a href="#top" id="backToTop" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 opacity-0 translate-y-8 pointer-events-none transition-all duration-500">
   <button class="group relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center btn-glow" aria-label="返回顶部">
     <i data-lucide="arrow-up" class="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:-translate-y-0.5"></i>
     <span class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-secondary blur-xl opacity-50 group-hover:opacity-80 transition-opacity -z-10"></span>
   </button>
 </a>
-
 <main>
-
-<!-- Hero 封面区 -->
+<!-- 1. Hero封面 -->
 <section id="top" class="relative w-full h-screen overflow-hidden bg-[hsl(240_18%_6%)]">
   <div class="absolute inset-0 bg-gradient-to-br from-[hsl(262_50%_14%)] via-[hsl(240_22%_9%)] to-[hsl(221_45%_12%)]"></div>
   <div class="absolute -top-20 -left-20 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] bg-primary/15 rounded-full blur-[120px]"></div>
   <div class="absolute -top-10 -right-20 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] bg-secondary/15 rounded-full blur-[100px]"></div>
   <div class="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[60vw] max-w-[700px] h-[300px] bg-cyan/10 rounded-full blur-[120px]"></div>
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] max-w-[600px] h-[50vw] max-h-[600px] bg-primary/5 rounded-full blur-[80px]"></div>
-
   <div class="absolute left-1/2 top-0 -translate-x-1/2 w-full h-full md:w-[420px] md:h-full lg:w-[480px]">
     <div id="heroAnimWrapper" class="w-full h-full will-change-transform">
-      <div id="heroPoster" class="absolute inset-0 z-10">
-        <img src="https://aka.doubaocdn.com/s/oA7L1woL8H" alt="全栈后期制作封面" class="w-full h-full object-contain object-center" />
-      </div>
-      <video id="heroVideo" class="absolute inset-0 w-full h-full object-contain object-center pointer-events-none transition-opacity duration-700 opacity-0"
-        poster="https://aka.doubaocdn.com/s/oA7L1woL8H" autoplay muted loop playsinline preload="auto"
-        disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
+      <div id="heroPoster" class="absolute inset-0 z-10"><img src="https://aka.doubaocdn.com/s/oA7L1woL8H" alt="全栈后期制作封面" class="w-full h-full object-contain object-center" /></div>
+      <video id="heroVideo" class="absolute inset-0 w-full h-full object-contain object-center pointer-events-none transition-opacity duration-700 opacity-0" poster="https://aka.doubaocdn.com/s/oA7L1woL8H" autoplay muted loop playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
         <source src="https://aka.doubaocdn.com/s/u5Up1woL8H" type="video/mp4" />
       </video>
       <div class="absolute inset-0 pointer-events-none ring-1 ring-primary/20 shadow-[0_0_60px_rgba(139_92_246_0.15)]"></div>
-      <button onclick="scrollToAnchor('#about')" class="absolute top-0 left-0 w-full h-[20%] cursor-pointer z-20 group" aria-label="跳转到个人信息">
-        <span class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></span>
-      </button>
-      <button onclick="scrollToAnchor('#portfolio')" class="absolute top-[22%] right-0 w-[20%] h-[58%] cursor-pointer z-20 group" aria-label="跳转到作品集">
-        <span class="absolute inset-0 bg-cyan/0 group-hover:bg-cyan/5 transition-colors duration-300"></span>
-      </button>
-      <button onclick="scrollToAnchor('#career')" class="absolute top-[20%] left-[8%] w-[72%] h-[58%] cursor-pointer z-20 group" aria-label="跳转到工作经历">
-        <span class="absolute inset-0 bg-secondary/0 group-hover:bg-secondary/5 transition-colors duration-300 rounded-full"></span>
-      </button>
-      <button onclick="scrollToAnchor('#skill')" class="absolute bottom-0 left-0 w-full h-[22%] cursor-pointer z-20 group" aria-label="跳转到专业技能">
-        <span class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></span>
-      </button>
+      <button onclick="scrollToAnchor('#about')" class="absolute top-0 left-0 w-full h-[20%] cursor-pointer z-20 group" aria-label="跳转到个人信息"><span class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></span></button>
+      <button onclick="scrollToAnchor('#portfolio')" class="absolute top-[22%] right-0 w-[20%] h-[58%] cursor-pointer z-20 group" aria-label="跳转到项目展示"><span class="absolute inset-0 bg-cyan/0 group-hover:bg-cyan/5 transition-colors duration-300"></span></button>
+      <button onclick="scrollToAnchor('#career')" class="absolute top-[20%] left-[8%] w-[72%] h-[58%] cursor-pointer z-20 group" aria-label="跳转到工作经历"><span class="absolute inset-0 bg-secondary/0 group-hover:bg-secondary/5 transition-colors duration-300 rounded-full"></span></button>
+      <button onclick="scrollToAnchor('#skill')" class="absolute bottom-0 left-0 w-full h-[22%] cursor-pointer z-20 group" aria-label="跳转到专业技能"><span class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></span></button>
     </div>
   </div>
-
-  <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 z-30">
-    <div class="text-xs tracking-[0.4em] text-primary/40" style="writing-mode: vertical-rl;">PORTFOLIO 2024</div>
-  </div>
-  <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 z-30">
-    <div class="text-xs tracking-[0.4em] text-secondary/40" style="writing-mode: vertical-rl; transform: rotate(180deg);">FRAME BY FRAME</div>
-  </div>
-
+  <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 z-30"><div class="text-xs tracking-[0.4em] text-primary/40" style="writing-mode: vertical-rl;">PORTFOLIO 2024</div></div>
+  <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 z-30"><div class="text-xs tracking-[0.4em] text-secondary/40" style="writing-mode: vertical-rl; transform: rotate(180deg);">FRAME BY FRAME</div></div>
   <div class="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 animate-bounce">
     <span class="text-xs text-muted-foreground/70 tracking-widest">SCROLL</span>
     <i data-lucide="chevron-down" class="w-5 h-5 text-primary/70"></i>
   </div>
   <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[hsl(240_22%_9%)]/80 via-[hsl(240_22%_9%)]/20 to-transparent z-20 pointer-events-none"></div>
 </section>
-
-<!-- 个人信息区 -->
+<!-- 2. 个人信息 -->
 <section id="about" class="w-full py-20 md:py-32 bg-[hsl(240_18%_6%)] relative overflow-hidden">
   <div class="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
   <div class="absolute bottom-20 left-0 w-80 h-80 bg-secondary/5 rounded-full blur-[100px] pointer-events-none"></div>
@@ -257,198 +167,39 @@
       <div class="lg:col-span-8 space-y-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="gsap-reveal flex items-center gap-4 p-4 rounded-xl glass border border-primary/10 hover:border-primary/30 transition-colors group" data-reveal="about-card">
-            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-              <i data-lucide="calendar" class="w-5 h-5 text-primary"></i>
-            </div>
+            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="calendar" class="w-5 h-5 text-primary"></i></div>
             <div class="min-w-0"><p class="text-xs text-muted-foreground mb-0.5">出生年月</p><p class="text-sm text-foreground font-medium">1990年6月</p></div>
           </div>
           <div class="gsap-reveal flex items-center gap-4 p-4 rounded-xl glass border border-primary/10 hover:border-primary/30 transition-colors group" data-reveal="about-card">
-            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-              <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
-            </div>
+            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="phone" class="w-5 h-5 text-primary"></i></div>
             <div class="min-w-0"><p class="text-xs text-muted-foreground mb-0.5">联系电话</p><p class="text-sm text-foreground font-medium truncate">13726211885（微信同号）</p></div>
           </div>
           <div class="gsap-reveal flex items-center gap-4 p-4 rounded-xl glass border border-primary/10 hover:border-primary/30 transition-colors group" data-reveal="about-card">
-            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-              <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
-            </div>
+            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="mail" class="w-5 h-5 text-primary"></i></div>
             <div class="min-w-0"><p class="text-xs text-muted-foreground mb-0.5">电子邮箱</p><p class="text-sm text-foreground font-medium truncate">550772426@qq.com</p></div>
           </div>
           <div class="gsap-reveal flex items-center gap-4 p-4 rounded-xl glass border border-primary/10 hover:border-primary/30 transition-colors group" data-reveal="about-card">
-            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-              <i data-lucide="briefcase" class="w-5 h-5 text-primary"></i>
-            </div>
+            <div class="shrink-0 w-11 h-11 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="briefcase" class="w-5 h-5 text-primary"></i></div>
             <div class="min-w-0"><p class="text-xs text-muted-foreground mb-0.5">求职意向</p><p class="text-sm text-foreground font-medium truncate">广州 · 全职 · 薪资面议</p></div>
           </div>
         </div>
         <div class="gsap-reveal p-6 md:p-8 rounded-2xl bg-gradient-to-br from-primary/5 to-secondary/5 border border-primary/15 backdrop-blur-sm" data-reveal="about-eval">
-          <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>个人优势与核心能力
-          </h3>
+          <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>个人优势与核心能力</h3>
           <div class="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
             <p>十五年头部互联网平台视频编导、后期、直播项目复合经验，三大核心赛道完整实操能力：</p>
             <ul class="space-y-2.5 pl-1">
-              <li class="flex gap-3">
-                <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">1</span>
-                <p class="flex-1"><span class="font-semibold text-foreground">赛事直播统筹</span><span class="mx-1.5 text-primary/60">·</span>线上线下节目与赛事全流程落地，供应商管理</p>
-              </li>
-              <li class="flex gap-3">
-                <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">2</span>
-                <p class="flex-1"><span class="font-semibold text-foreground">医疗科普制作</span><span class="mx-1.5 text-primary/60">·</span>院士/顶尖专家访谈剪辑，专业内容叙事与视觉规范</p>
-              </li>
-              <li class="flex gap-3">
-                <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">3</span>
-                <p class="flex-1"><span class="font-semibold text-foreground">MG + AI 工业化</span><span class="mx-1.5 text-primary/60">·</span>节点式AI创作体系，多模型灵活搭配，5分钟级AI短片独立落地</p>
-              </li>
+              <li class="flex gap-3"><span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">1</span><p class="flex-1"><span class="font-semibold text-foreground">赛事直播统筹</span><span class="mx-1.5 text-primary/60">·</span>线上线下节目与赛事全流程落地，供应商管理</p></li>
+              <li class="flex gap-3"><span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">2</span><p class="flex-1"><span class="font-semibold text-foreground">医疗科普制作</span><span class="mx-1.5 text-primary/60">·</span>院士/顶尖专家访谈剪辑，专业内容叙事与视觉规范</p></li>
+              <li class="flex gap-3"><span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center text-xs font-bold text-primary">3</span><p class="flex-1"><span class="font-semibold text-foreground">MG + AI 工业化</span><span class="mx-1.5 text-primary/60">·</span>节点式AI创作体系，多模型灵活搭配，5分钟级AI短片独立落地</p></li>
             </ul>
             <p class="pt-1">单人闭环覆盖策划-执行-后期全链路，平衡进度、质量与成本；适配医疗科普、短视频、栏目包装、赛事直播、AI动画多元场景，跨部门协同能力强。</p>
           </div>
         </div>
-        <div class="gsap-reveal" data-reveal="about-edu">
-          <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <i data-lucide="graduation-cap" class="w-5 h-5 text-primary"></i>教育背景
-          </h3>
-          <div class="space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl glass border border-primary/10">
-              <div class="min-w-0"><p class="text-foreground font-medium">广州工商技术学院</p><p class="text-sm text-muted-foreground">多媒体专业 · 专科</p></div>
-              <p class="text-sm text-primary mt-2 sm:mt-0">2009.09 - 2012.06</p>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl glass border border-primary/10">
-              <div class="min-w-0"><p class="text-foreground font-medium">北京师范大学（珠海）附属高级中学</p><p class="text-sm text-muted-foreground">高中</p></div>
-              <p class="text-sm text-primary mt-2 sm:mt-0">2006.09 - 2009.06</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 </section>
-
-<!-- 专业技能区 -->
-<section id="skill" class="w-full py-20 md:py-32 bg-[hsl(240_20%_8%)] relative overflow-hidden">
-  <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="absolute bottom-1/4 right-1/3 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-  <div class="max-w-6xl mx-auto px-4 md:px-6">
-    <div class="text-center mb-16 md:mb-20 gsap-reveal" data-reveal="skill-title">
-      <p class="text-secondary text-sm font-medium tracking-[0.3em] mb-3">PROFESSIONAL SKILLS</p>
-      <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4">专业技能</h2>
-      <p class="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">横跨剪辑、AI、直播、项目管理四大领域，构建全栈后期能力矩阵</p>
-      <div class="mt-4 mx-auto w-20 h-0.5 bg-gradient-to-r from-transparent via-secondary to-transparent"></div>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skillGrid">
-      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="left" data-prof="95">
-        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
-        <div class="relative flex items-start gap-4 mb-4">
-          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-            <i data-lucide="film" class="w-7 h-7 text-primary"></i>
-          </div>
-          <div class="flex-1 min-w-0 pt-1">
-            <h3 class="text-xl font-bold text-foreground mb-0.5">剪辑与MG包装</h3>
-            <p class="text-xs text-primary tracking-wider">Editing & Motion Graphics</p>
-          </div>
-        </div>
-        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4">
-          <div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">PR</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">AE</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">达芬奇</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">PS</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">C4D</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">剪映</span>
-        </div>
-        <p class="text-sm md:text-base text-muted-foreground leading-7">独立完成全流程制作、掌握镜头分层搭建、精细动效卡点、统一视觉风格、成片逐帧质检标准化工序，可稳定批量产出栏目动画内容。</p>
-      </div>
-      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="right" data-prof="85">
-        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
-        <div class="relative flex items-start gap-4 mb-4">
-          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-            <i data-lucide="sparkles" class="w-7 h-7 text-primary"></i>
-          </div>
-          <div class="flex-1 min-w-0 pt-1">
-            <h3 class="text-xl font-bold text-foreground mb-0.5">AI影像创作</h3>
-            <p class="text-xs text-primary tracking-wider">AI Video Production</p>
-          </div>
-        </div>
-        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4">
-          <div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">ComfyUI</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">提示词工程</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">多模型调度</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">AI Agent</span>
-        </div>
-        <p class="text-sm md:text-base text-muted-foreground leading-7">完整掌握AI图文、动态视频、音频合成、后期精修全链路制作工作流。持续跟进行业新模型并落地应用于项目，熟练使用各类AI Agent搭建自动化内容生产流水线。</p>
-      </div>
-      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="left" data-prof="88">
-        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
-        <div class="relative flex items-start gap-4 mb-4">
-          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-            <i data-lucide="radio" class="w-7 h-7 text-primary"></i>
-          </div>
-          <div class="flex-1 min-w-0 pt-1">
-            <h3 class="text-xl font-bold text-foreground mb-0.5">直播与导播</h3>
-            <p class="text-xs text-primary tracking-wider">Live Production</p>
-          </div>
-        </div>
-        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4">
-          <div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">演播厅</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">赛事直播</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">导播台</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">直播统筹</span>
-        </div>
-        <p class="text-sm md:text-base text-muted-foreground leading-7">精通演播厅线上直播、线下电竞赛事完整落地流程；具备项目PM全流程管理经验，对接外部供应商、协调跨部门团队，全程把控直播呈现效果。</p>
-      </div>
-      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="right" data-prof="85">
-        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
-        <div class="relative flex items-start gap-4 mb-4">
-          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
-            <i data-lucide="layout-dashboard" class="w-7 h-7 text-primary"></i>
-          </div>
-          <div class="flex-1 min-w-0 pt-1">
-            <h3 class="text-xl font-bold text-foreground mb-0.5">项目统筹</h3>
-            <p class="text-xs text-primary tracking-wider">Project Management</p>
-          </div>
-        </div>
-        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4">
-          <div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div>
-        </div>
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">排期管理</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">供应商</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">成本管控</span>
-          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">跨部门协同</span>
-        </div>
-        <p class="text-sm md:text-base text-muted-foreground leading-7">PGC栏目全案策划、专家访谈统筹、节目脚本撰写、直播流程管控、成片质量标准搭建、内外多方协作沟通、项目进度与制作成本管控。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 工作经历区 -->
-<section id="career" class="w-full py-20 md:py-32 bg-[hsl(240_18%_6%)] relative overflow-hidden">
-  <div class="absolute top-1/4 left-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-  <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-cyan/5 rounded-full blur-[120px] pointer-events-none"></div>
-  <div class="max-w-5xl mx-auto px-4 md:px-6">
-    <div class="text-center mb-16 md:mb-20 gsap-reveal" data-reveal="career-title">
-      <p class="text-cyan text-sm font-medium tracking-[0.3em] mb-3">CAREER PATH</p>
-      <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4">工作经历</h2>
-      <p class="text-muted-foreground text-base md:text-lg">15年职业发展路径，从游戏视频剪辑到AI影像全链路</p>
-      <div class="mt-4 mx-auto w-20 h-0.5 bg-gradient-to-r from-transparent via-cyan to-transparent"></div>
-    </div>
-    <div class="relative">
-      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/30 via-secondary/30 to-cyan/30 md:-translate-x-1/2"></div>
-      <div id="careerTimeline" class="space-y-10 md:space-y-16"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 作品集展示区 -->
+<!-- 3. 项目展示 -->
 <section id="portfolio" class="w-full py-20 md:py-32 bg-[hsl(240_20%_8%)] relative overflow-hidden">
   <div class="absolute top-1/3 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px] pointer-events-none"></div>
   <div class="absolute bottom-1/4 left-0 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
@@ -468,25 +219,141 @@
       <button type="button" onclick="copyPanLink()" class="group relative w-full max-w-2xl rounded-2xl bg-gradient-to-br from-primary/10 via-card/80 to-secondary/10 border border-primary/20 p-6 md:p-8 transition-all duration-500 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/20 hover:-translate-y-1 text-left">
         <div class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.12), transparent 70%);"></div>
         <div class="relative flex flex-col sm:flex-row items-center gap-6">
-          <div class="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform duration-500">
-            <i data-lucide="cloud-download" class="w-8 h-8 md:w-10 md:h-10 text-white"></i>
-          </div>
+          <div class="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform duration-500"><i data-lucide="cloud-download" class="w-8 h-8 md:w-10 md:h-10 text-white"></i></div>
           <div class="flex-1 text-center sm:text-left min-w-0">
             <h3 class="text-lg md:text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">梁铭健 · 简历作品合集</h3>
             <p class="text-sm text-muted-foreground">百度网盘下载，包含完整简历PDF + 全部作品高清文件</p>
           </div>
-          <div class="shrink-0">
-            <div id="panCopyBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium shadow-lg shadow-primary/30 group-hover:shadow-xl group-hover:shadow-primary/50 transition-all group-hover:scale-105">
-              复制链接
-              <i data-lucide="copy" class="w-4 h-4"></i>
-            </div>
-          </div>
+          <div class="shrink-0"><div id="panCopyBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-medium shadow-lg shadow-primary/30 group-hover:shadow-xl group-hover:shadow-primary/50 transition-all group-hover:scale-105">复制链接<i data-lucide="copy" class="w-4 h-4"></i></div></div>
         </div>
       </button>
     </div>
   </div>
 </section>
-
+<!-- 4. 专业技能 -->
+<section id="skill" class="w-full py-20 md:py-32 bg-[hsl(240_18%_6%)] relative overflow-hidden">
+  <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-secondary/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/3 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 md:mb-20 gsap-reveal" data-reveal="skill-title">
+      <p class="text-secondary text-sm font-medium tracking-[0.3em] mb-3">PROFESSIONAL SKILLS</p>
+      <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4">专业技能</h2>
+      <p class="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">横跨剪辑、AI、直播、项目管理四大领域，构建全栈后期能力矩阵</p>
+      <div class="mt-4 mx-auto w-20 h-0.5 bg-gradient-to-r from-transparent via-secondary to-transparent"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skillGrid">
+      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="left" data-prof="95">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-4 mb-4">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="film" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0 pt-1"><h3 class="text-xl font-bold text-foreground mb-0.5">剪辑与MG包装</h3><p class="text-xs text-primary tracking-wider">Editing & Motion Graphics</p></div>
+        </div>
+        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4"><div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div></div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">PR</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">AE</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">达芬奇</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">PS</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">C4D</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">剪映</span>
+        </div>
+        <p class="text-sm md:text-base text-muted-foreground leading-7">独立完成全流程制作、掌握镜头分层搭建、精细动效卡点、统一视觉风格、成片逐帧质检标准化工序，可稳定批量产出栏目动画内容。</p>
+      </div>
+      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="right" data-prof="85">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-4 mb-4">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="sparkles" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0 pt-1"><h3 class="text-xl font-bold text-foreground mb-0.5">AI影像创作</h3><p class="text-xs text-primary tracking-wider">AI Video Production</p></div>
+        </div>
+        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4"><div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div></div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">ComfyUI</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">提示词工程</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">多模型调度</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">AI Agent</span>
+        </div>
+        <p class="text-sm md:text-base text-muted-foreground leading-7">完整掌握AI图文、动态视频、音频合成、后期精修全链路制作工作流。持续跟进行业新模型并落地应用于项目，熟练使用各类AI Agent搭建自动化内容生产流水线。</p>
+      </div>
+      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="left" data-prof="88">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-4 mb-4">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="radio" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0 pt-1"><h3 class="text-xl font-bold text-foreground mb-0.5">直播与导播</h3><p class="text-xs text-primary tracking-wider">Live Production</p></div>
+        </div>
+        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4"><div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div></div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">演播厅</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">赛事直播</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">导播台</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">直播统筹</span>
+        </div>
+        <p class="text-sm md:text-base text-muted-foreground leading-7">精通演播厅线上直播、线下电竞赛事完整落地流程；具备项目PM全流程管理经验，对接外部供应商、协调跨部门团队，全程把控直播呈现效果。</p>
+      </div>
+      <div class="skill-card gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-slide="right" data-prof="85">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex items-start gap-4 mb-4">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="layout-dashboard" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0 pt-1"><h3 class="text-xl font-bold text-foreground mb-0.5">项目统筹</h3><p class="text-xs text-primary tracking-wider">Project Management</p></div>
+        </div>
+        <div class="h-2 rounded-full bg-muted overflow-hidden mb-4"><div class="skill-progress h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-glow" style="width: 0%"></div></div>
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">排期管理</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">供应商</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">成本管控</span>
+          <span class="tag-pill" style="color: hsl(262 83% 75%); background: hsl(262 83% 65% / 0.1); border-color: hsl(262 83% 65% / 0.2);">跨部门协同</span>
+        </div>
+        <p class="text-sm md:text-base text-muted-foreground leading-7">PGC栏目全案策划、专家访谈统筹、节目脚本撰写、直播流程管控、成片质量标准搭建、内外多方协作沟通、项目进度与制作成本管控。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 5. 工作经历 -->
+<section id="career" class="w-full py-20 md:py-32 bg-[hsl(240_20%_8%)] relative overflow-hidden">
+  <div class="absolute top-1/4 left-0 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-0 w-96 h-96 bg-cyan/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="max-w-5xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 md:mb-20 gsap-reveal" data-reveal="career-title">
+      <p class="text-cyan text-sm font-medium tracking-[0.3em] mb-3">CAREER PATH</p>
+      <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4">工作经历</h2>
+      <p class="text-muted-foreground text-base md:text-lg">15年职业发展路径，从游戏视频剪辑到AI影像全链路</p>
+      <div class="mt-4 mx-auto w-20 h-0.5 bg-gradient-to-r from-transparent via-cyan to-transparent"></div>
+    </div>
+    <div class="relative">
+      <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary/30 via-secondary/30 to-cyan/30 md:-translate-x-1/2"></div>
+      <div id="careerTimeline" class="space-y-10 md:space-y-16"></div>
+    </div>
+  </div>
+</section>
+<!-- 6. 教育背景（独立区块） -->
+<section id="education" class="w-full py-20 md:py-32 bg-[hsl(240_18%_6%)] relative overflow-hidden">
+  <div class="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-20 left-0 w-80 h-80 bg-secondary/5 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="max-w-4xl mx-auto px-4 md:px-6">
+    <div class="text-center mb-16 md:mb-20 gsap-reveal" data-reveal="edu-title">
+      <p class="text-primary text-sm font-medium tracking-[0.3em] mb-3">EDUCATION</p>
+      <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-4">教育背景</h2>
+      <div class="mt-4 mx-auto w-20 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+    </div>
+    <div class="space-y-5">
+      <div class="gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-reveal="edu-card">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="graduation-cap" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0"><h3 class="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">广州工商技术学院</h3><p class="text-muted-foreground">多媒体专业 · 专科</p></div>
+          <div class="shrink-0"><span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20"><i data-lucide="calendar" class="w-4 h-4"></i>2009.09 - 2012.06</span></div>
+        </div>
+      </div>
+      <div class="gsap-reveal group relative p-6 md:p-8 rounded-2xl glass border border-primary/10 hover:border-primary/30 card-hover" data-reveal="edu-card">
+        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-secondary/0 group-hover:from-primary/5 group-hover:to-secondary/5 transition-all duration-500 pointer-events-none"></div>
+        <div class="relative flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+          <div class="shrink-0 w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors"><i data-lucide="school" class="w-7 h-7 text-primary"></i></div>
+          <div class="flex-1 min-w-0"><h3 class="text-xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">北京师范大学（珠海）附属高级中学</h3><p class="text-muted-foreground">高中</p></div>
+          <div class="shrink-0"><span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20"><i data-lucide="calendar" class="w-4 h-4"></i>2006.09 - 2009.06</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 页脚 -->
 <footer class="w-full py-12 bg-[hsl(240_20%_5%)] border-t border-primary/10">
   <div class="max-w-7xl mx-auto px-4 md:px-6 text-center">
@@ -496,14 +363,10 @@
     <p class="text-xs text-muted-foreground/60">© <span id="footerYear"></span> 梁铭健作品集. All rights reserved.</p>
   </div>
 </footer>
-
 </main>
-
 <!-- 放大播放弹窗 -->
 <div id="videoModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-8" onclick="closeModal()">
-  <button type="button" onclick="closeModal()" class="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-card/80 border border-primary/30 text-white flex items-center justify-center hover:bg-primary/20 hover:border-primary/60 transition-all hover:scale-110" aria-label="关闭">
-    <i data-lucide="x" class="w-5 h-5"></i>
-  </button>
+  <button type="button" onclick="closeModal()" class="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-card/80 border border-primary/30 text-white flex items-center justify-center hover:bg-primary/20 hover:border-primary/60 transition-all hover:scale-110" aria-label="关闭"><i data-lucide="x" class="w-5 h-5"></i></button>
   <div class="relative w-full max-w-[80vw] rounded-2xl overflow-hidden border-2 border-primary/40 shadow-2xl shadow-primary/30 bg-black" style="aspect-ratio: 16 / 9;" onclick="event.stopPropagation()">
     <div class="absolute inset-0 rounded-2xl pointer-events-none z-10" style="box-shadow: inset 0 0 40px rgba(139, 92, 246, 0.15);"></div>
     <video id="modalVideo" preload="auto" playsinline class="w-full h-full object-contain bg-black" onclick="toggleModalPlay()"></video>
@@ -514,15 +377,11 @@
       </div>
       <div class="flex items-center justify-between gap-3 text-white text-sm">
         <div class="flex items-center gap-3">
-          <button type="button" onclick="toggleModalPlay()" class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors" aria-label="播放/暂停">
-            <i id="modalPlayIcon" data-lucide="play" class="w-4 h-4 md:w-5 md:h-5 ml-0.5" fill="white"></i>
-          </button>
+          <button type="button" onclick="toggleModalPlay()" class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors" aria-label="播放/暂停"><i id="modalPlayIcon" data-lucide="play" class="w-4 h-4 md:w-5 md:h-5 ml-0.5" fill="white"></i></button>
           <span class="tabular-nums text-xs md:text-sm text-white/80"><span id="modalCurrentTime">00:00</span> / <span id="modalDuration">00:00</span></span>
         </div>
         <div class="flex items-center gap-2 md:gap-3">
-          <button type="button" onclick="toggleModalMute()" class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0" aria-label="静音/取消静音">
-            <i id="modalVolumeIcon" data-lucide="volume-2" class="w-4 h-4 md:w-5 md:h-5"></i>
-          </button>
+          <button type="button" onclick="toggleModalMute()" class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0" aria-label="静音/取消静音"><i id="modalVolumeIcon" data-lucide="volume-2" class="w-4 h-4 md:w-5 md:h-5"></i></button>
           <div class="relative w-20 md:w-28 h-1.5 bg-white/20 rounded-full group/vol">
             <div id="modalVolumeFill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full pointer-events-none" style="width: 40%"></div>
             <input type="range" min="0" max="1" step="0.01" value="0.4" oninput="setModalVolume(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="音量" />
@@ -533,758 +392,212 @@
     </div>
   </div>
 </div>
-
 <script>
-// ============ 数据 ============
 const CAREER_DATA = [
-  {
-    id: '1', company: '广东省呼吸与健康学会', period: '2025年7月 – 至今',
-    highlights: [
-      '重磅医学专家访谈科普栏目：独立医学科普访谈全流程制作，对接郑劲平、杨子峰、张文宏等行业顶尖专家，参与钟南山院士配套科普影片剪辑。覆盖现场布景拍摄、素材粗剪、视觉包装、字幕校对、调色成片全环节。',
-      '医学科普MG动画量产制作：独立负责常态化科普资讯MG动画全流程生产，完成素材校验、工程搭建、精细动效、镜头转场、全片串联、逐帧质检、多格式导出标准化工序，统一栏目视觉规范。',
-      '医学科普AI微电影原创项目：搭建AI动画短片0-成片标准化全链路工作流：依托大语言模型完成剧本拆解、分镜设计、提示词工程搭建；通过AI模型批量输出统一规范角色、场景素材；最终通过AE完成视频精修。',
-    ],
-    tags: ['医疗科普', 'MG动画', 'AI微电影'],
-  },
-  {
-    id: '2', company: '虎牙直播', period: '2017年07月 – 2022年12月',
-    highlights: [
-      '视频节目编导和制作：主导制作王者荣耀《王者秘笈》、和平精英《吃鸡切克闹》、云顶之弈《云顶之巅》等主播教学系列的优质节目。协助品类完成头部主播的孵化。',
-      '电竞赛事和节目直播：统筹并执行自办赛事PGC节目，制定节目内容、涉及多个游戏品类。担任直播节目和直播赛事PM，协调布景拍摄、导播字幕、推流直播全流程。',
-    ],
-    tags: ['电竞赛事', '节目制作', '直播统筹'],
-  },
-  {
-    id: '3', company: '娱加娱乐传媒', period: '2016年03月 – 2017年03月',
-    highlights: [
-      '担任千万粉丝级头部LOL主播骚男专属后期，一对一对接内容需求，独立打造主播个人系列视频栏目，覆盖教学干货、对局集锦、娱乐整活三大内容类型。',
-    ],
-    tags: ['主播短视频', '后期包装', '栏目制作'],
-  },
-  {
-    id: '4', company: 'YY欢聚时代', period: '2014年02月 – 2016年03月',
-    highlights: [
-      '独立全流程制作手游电竞综艺，统筹脚本、拍摄、演员协调、后期剪辑；可产出MG、访谈、资讯多类视频。',
-    ],
-    tags: ['电竞综艺', '全流程制作', '拍摄执行'],
-  },
-  {
-    id: '5', company: '星游SCNTV传媒', period: '2013年03月 – 2014年02月',
-    highlights: [
-      '主导百期LOL游戏资讯MG栏目《东周刊》，单期平均播放100W+；参与LOL、Dota2等线下电竞赛事策划。',
-    ],
-    tags: ['游戏资讯', 'MG栏目', '赛事策划'],
-  },
-  {
-    id: '6', company: '爱拍网络科技（实习）', period: '2011年04月 – 2013年03月',
-    highlights: [
-      '独立制作DNF格斗动画系列短片，多期作品登顶平台播放榜单TOP5，夯实动画剪辑与短视频内容制作基础。',
-    ],
-    tags: ['动画短片', '剪辑基础'],
-  },
+  { id:'1', company:'广东省呼吸与健康学会', period:'2025年7月 – 至今', highlights:['重磅医学专家访谈科普栏目：独立医学科普访谈全流程制作，对接郑劲平、杨子峰、张文宏等行业顶尖专家，参与钟南山院士配套科普影片剪辑。覆盖现场布景拍摄、素材粗剪、视觉包装、字幕校对、调色成片全环节。','医学科普MG动画量产制作：独立负责常态化科普资讯MG动画全流程生产，完成素材校验、工程搭建、精细动效、镜头转场、全片串联、逐帧质检、多格式导出标准化工序，统一栏目视觉规范。','医学科普AI微电影原创项目：搭建AI动画短片0-成片标准化全链路工作流：依托大语言模型完成剧本拆解、分镜设计、提示词工程搭建；通过AI模型批量输出统一规范角色、场景素材；最终通过AE完成视频精修。'], tags:['医疗科普','MG动画','AI微电影'] },
+  { id:'2', company:'虎牙直播', period:'2017年07月 – 2022年12月', highlights:['视频节目编导和制作：主导制作王者荣耀《王者秘笈》、和平精英《吃鸡切克闹》、云顶之弈《云顶之巅》等主播教学系列的优质节目。协助品类完成头部主播的孵化。','电竞赛事和节目直播：统筹并执行自办赛事PGC节目，制定节目内容、涉及多个游戏品类。担任直播节目和直播赛事PM，协调布景拍摄、导播字幕、推流直播全流程。'], tags:['电竞赛事','节目制作','直播统筹'] },
+  { id:'3', company:'娱加娱乐传媒', period:'2016年03月 – 2017年03月', highlights:['担任千万粉丝级头部LOL主播骚男专属后期，一对一对接内容需求，独立打造主播个人系列视频栏目，覆盖教学干货、对局集锦、娱乐整活三大内容类型。'], tags:['主播短视频','后期包装','栏目制作'] },
+  { id:'4', company:'YY欢聚时代', period:'2014年02月 – 2016年03月', highlights:['独立全流程制作手游电竞综艺，统筹脚本、拍摄、演员协调、后期剪辑；可产出MG、访谈、资讯多类视频。'], tags:['电竞综艺','全流程制作','拍摄执行'] },
+  { id:'5', company:'星游SCNTV传媒', period:'2013年03月 – 2014年02月', highlights:['主导百期LOL游戏资讯MG栏目《东周刊》，单期平均播放100W+；参与LOL、Dota2等线下电竞赛事策划。'], tags:['游戏资讯','MG栏目','赛事策划'] },
+  { id:'6', company:'爱拍网络科技（实习）', period:'2011年04月 – 2013年03月', highlights:['独立制作DNF格斗动画系列短片，多期作品登顶平台播放榜单TOP5，夯实动画剪辑与短视频内容制作基础。'], tags:['动画短片','剪辑基础'] },
 ];
-
 const PORTFOLIO_DATA = {
-  categories: [
-    { id: 'interview', label: '科普访谈项目' },
-    { id: 'mg', label: 'MG科普动画' },
-    { id: 'ai', label: 'AI原创项目' },
-  ],
+  categories: [{id:'interview',label:'科普访谈项目'},{id:'mg',label:'MG科普动画'},{id:'ai',label:'AI原创项目'}],
   items: [
-    { id: 'i1', categoryId: 'interview', title: '南山科普说', description: '钟南山院士团队配套医学科普访谈栏目，全流程独立制作',
-      coverUrl: 'https://aka.doubaocdn.com/s/2hhi1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E5%8D%97%E5%B1%B1%E7%A7%91%E6%99%AE%E8%AF%B4-%E6%9D%A8%E5%AD%90%E5%B3%B0.mp4',
-      tags: ['专家访谈', '呼吸健康', '权威科普'] },
-    { id: 'i2', categoryId: 'interview', title: '疫去安来', description: '疫苗科普知识专题，权威专家解读疫苗接种原理与防护效果',
-      coverUrl: 'https://aka.doubaocdn.com/s/ceNj1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E7%96%AB%E5%8E%BB%E5%AE%89%E6%9D%A5-%E5%8D%B0%E6%A0%B9%E6%9D%83.mp4',
-      tags: ['疫苗科普', '专家访谈', '医学严谨'] },
-    { id: 'i3', categoryId: 'interview', title: '流感科普访谈', description: '流感防治科普访谈，覆盖全国多城专家资源',
-      coverUrl: 'https://aka.doubaocdn.com/s/V35C1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E6%B5%81%E6%84%9F-%E5%BC%A0%E6%96%87%E5%AE%8F.mp4',
-      tags: ['流感防治', '早筛科普', '多城联动'] },
-    { id: 'm1', categoryId: 'mg', title: '感冒流感分不清', description: '感冒与流感区别科普MG动画，生动讲解病症差异与预防',
-      coverUrl: 'https://aka.doubaocdn.com/s/eQqu1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E6%84%9F%E5%86%92%E6%B5%81%E6%84%9F%E5%88%86%E4%B8%8D%E6%B8%85.mp4',
-      tags: ['MG动画', '感冒流感', '趣味讲解'] },
-    { id: 'm2', categoryId: 'mg', title: '疫苗的前世今生', description: '疫苗发展历史与接种原理科普MG动画',
-      coverUrl: 'https://aka.doubaocdn.com/s/I3gW1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E7%96%AB%E8%8B%97%E7%9A%84%E5%89%8D%E4%B8%96%E4%BB%8A%E7%94%9F.mp4',
-      tags: ['疫苗科普', 'MG动画', '科学讲解'] },
-    { id: 'm3', categoryId: 'mg', title: '肺功能仪介绍', description: '便携式肺功能仪功能介绍与使用场景演示',
-      coverUrl: 'https://aka.doubaocdn.com/s/JmuZ1wpSTA',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E8%82%BA%E5%8A%9F%E8%83%BD%E4%BB%AA.mp4',
-      tags: ['肺结节', '健康科普', 'MG动画'] },
-    { id: 'a1', categoryId: 'ai', title: '妈妈的守护', description: 'AI医学科普微电影，讲述母亲为孩子守护健康成长',
-      coverUrl: 'https://aka.doubaocdn.com/s/AIVX1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E5%A6%88%E5%A6%88%E7%9A%84%E5%AE%88%E6%8A%A4.mp4',
-      tags: ['AI影像', '医学科普', '温暖叙事'] },
-    { id: 'a2', categoryId: 'ai', title: '小花的故事', description: 'AI动画短片，以小女孩视角讲述呼吸合胞病毒的危害',
-      coverUrl: 'https://aka.doubaocdn.com/s/m5kG1wpSOS',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E5%B0%8F%E8%8A%B1%E7%9A%84%E6%95%85%E4%BA%8B.mp4',
-      tags: ['AI动画', '儿童健康', '成长故事'] },
-    { id: 'a3', categoryId: 'ai', title: 'ikun二创动画', description: '紧跟网络热点，做出最有梗的AI内容',
-      coverUrl: 'https://aka.doubaocdn.com/s/BiS01wpSY0',
-      videoUrl: 'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E8%90%8C%E9%B8%A1whataday.mp4',
-      tags: ['AI原创', '热点内容', '二创'] },
+    {id:'i1',categoryId:'interview',title:'南山科普说',description:'钟南山院士团队配套医学科普访谈栏目，全流程独立制作',coverUrl:'https://aka.doubaocdn.com/s/2hhi1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E5%8D%97%E5%B1%B1%E7%A7%91%E6%99%AE%E8%AF%B4-%E6%9D%A8%E5%AD%90%E5%B3%B0.mp4',tags:['专家访谈','呼吸健康','权威科普']},
+    {id:'i2',categoryId:'interview',title:'疫去安来',description:'疫苗科普知识专题，权威专家解读疫苗接种原理与防护效果',coverUrl:'https://aka.doubaocdn.com/s/ceNj1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E7%96%AB%E5%8E%BB%E5%AE%89%E6%9D%A5-%E5%8D%B0%E6%A0%B9%E6%9D%83.mp4',tags:['疫苗科普','专家访谈','医学严谨']},
+    {id:'i3',categoryId:'interview',title:'流感科普访谈',description:'流感防治科普访谈，覆盖全国多城专家资源',coverUrl:'https://aka.doubaocdn.com/s/V35C1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90%E8%AE%BF%E8%B0%88%E3%80%91%E6%B5%81%E6%84%9F-%E5%BC%A0%E6%96%87%E5%AE%8F.mp4',tags:['流感防治','早筛科普','多城联动']},
+    {id:'m1',categoryId:'mg',title:'感冒流感分不清',description:'感冒与流感区别科普MG动画，生动讲解病症差异与预防',coverUrl:'https://aka.doubaocdn.com/s/eQqu1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E6%84%9F%E5%86%B7%E6%B5%81%E6%84%9F%E5%88%86%E4%B8%8D%E6%B8%85.mp4',tags:['MG动画','感冒流感','趣味讲解']},
+    {id:'m2',categoryId:'mg',title:'疫苗的前世今生',description:'疫苗发展历史与接种原理科普MG动画',coverUrl:'https://aka.doubaocdn.com/s/I3gW1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E7%96%AB%E8%8B%97%E7%9A%84%E5%89%8D%E4%B8%96%E4%BB%8A%E7%94%9F.mp4',tags:['疫苗科普','MG动画','科学讲解']},
+    {id:'m3',categoryId:'mg',title:'肺功能仪介绍',description:'便携式肺功能仪功能介绍与使用场景演示',coverUrl:'https://aka.doubaocdn.com/s/JmuZ1wpSTA',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90MG%E3%80%91%E8%82%BA%E5%8A%9F%E8%83%BD%E4%BB%AA.mp4',tags:['肺结节','健康科普','MG动画']},
+    {id:'a1',categoryId:'ai',title:'妈妈的守护',description:'AI医学科普微电影，讲述母亲为孩子守护健康成长',coverUrl:'https://aka.doubaocdn.com/s/AIVX1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E5%A6%88%E5%A6%88%E7%9A%84%E5%AE%88%E6%8A%A4.mp4',tags:['AI影像','医学科普','温暖叙事']},
+    {id:'a2',categoryId:'ai',title:'小花的故事',description:'AI动画短片，以小女孩视角讲述呼吸合胞病毒的危害',coverUrl:'https://aka.doubaocdn.com/s/m5kG1wpSOS',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E5%B0%8F%E8%8A%B1%E7%9A%84%E6%95%85%E4%BA%8B.mp4',tags:['AI动画','儿童健康','成长故事']},
+    {id:'a3',categoryId:'ai',title:'ikun二创动画',description:'紧跟网络热点，做出最有梗的AI内容',coverUrl:'https://aka.doubaocdn.com/s/BiS01wpSY0',videoUrl:'https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/%E3%80%90AI%E3%80%91%E8%90%8C%E9%B8%A1whataday.mp4',tags:['AI原创','热点内容','二创']},
   ],
 };
-
 const NAV_ITEMS = [
-  { id: '1', label: '首页', anchor: '#top' },
-  { id: '2', label: '个人信息', anchor: '#about' },
-  { id: '3', label: '专业技能', anchor: '#skill' },
-  { id: '4', label: '工作经历', anchor: '#career' },
-  { id: '5', label: '作品集', anchor: '#portfolio' },
+  {id:'1',label:'首页',anchor:'#top'},{id:'2',label:'个人信息',anchor:'#about'},{id:'3',label:'项目展示',anchor:'#portfolio'},
+  {id:'4',label:'专业技能',anchor:'#skill'},{id:'5',label:'工作经历',anchor:'#career'},{id:'6',label:'教育背景',anchor:'#education'},
 ];
-
 const PAN_URL = 'https://pan.baidu.com/s/1r0h0W4KOAIMvxE37PCOjtA?pwd=1234';
+let activeCategory='interview', playingId=null, expandedId=null, modalTime=0, modalDuration=0, modalMuted=false, modalVolume=0.4, modalPaused=false;
 
-// ============ 全局状态 ============
-let activeCategory = 'interview';
-let playingId = null;
-let expandedId = null;
-let modalTime = 0;
-let modalDuration = 0;
-let modalMuted = false;
-let modalVolume = 0.4;
-let modalPaused = false;
-
-// ============ 初始化 ============
 document.addEventListener('DOMContentLoaded', () => {
   lucide.createIcons();
   document.getElementById('footerYear').textContent = new Date().getFullYear();
-  renderSideDots();
-  renderCareerTimeline();
-  renderPortfolio();
-
-  const heroVideo = document.getElementById('heroVideo');
-  const heroPoster = document.getElementById('heroPoster');
+  renderSideDots(); renderCareerTimeline(); renderPortfolio();
+  const heroVideo = document.getElementById('heroVideo'), heroPoster = document.getElementById('heroPoster');
   heroVideo.addEventListener('canplay', () => {
     heroVideo.style.opacity = '1';
-    setTimeout(() => {
-      heroPoster.style.opacity = '0';
-      setTimeout(() => { heroPoster.style.display = 'none'; }, 800);
-    }, 100);
+    setTimeout(() => { heroPoster.style.opacity = '0'; setTimeout(() => { heroPoster.style.display = 'none'; }, 800); }, 100);
   });
-
-  initScrollListeners();
-  initMobileMenu();
-  initGSAP();
-  initModalVideo();
+  initScrollListeners(); initMobileMenu(); initGSAP(); initModalVideo();
 });
 
-// ============ 右侧圆点导航 ============
 function renderSideDots() {
   const container = document.getElementById('sideDots');
   container.innerHTML = NAV_ITEMS.map(item => `
     <a href="${item.anchor}" class="group relative flex items-center justify-end side-dot" data-anchor="${item.anchor}">
-      <span class="absolute right-6 px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap transition-all duration-300 pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 glass border border-primary/20 text-foreground">
-        ${item.label}
-      </span>
+      <span class="absolute right-6 px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap transition-all duration-300 pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 glass border border-primary/20 text-foreground">${item.label}</span>
       <span class="relative w-3 h-3 rounded-full transition-all duration-300 bg-muted-foreground/30 group-hover:bg-primary/60 group-hover:scale-125 dot-circle"></span>
-    </a>
-  `).join('');
+    </a>`).join('');
 }
 
-// ============ 工作经历时间线渲染 ============
 function renderCareerTimeline() {
   const container = document.getElementById('careerTimeline');
   container.innerHTML = CAREER_DATA.map((career, idx) => {
     const isLeft = idx % 2 === 0;
-    return `
-      <div class="relative career-item" data-idx="${idx}">
-        <div class="absolute left-4 md:left-1/2 top-6 md:top-8 -translate-x-1/2 z-10 career-dot" data-idx="${idx}">
-          <div class="relative w-4 h-4 rounded-full bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/50 timeline-dot"></div>
+    return `<div class="relative career-item" data-idx="${idx}">
+      <div class="absolute left-4 md:left-1/2 top-6 md:top-8 -translate-x-1/2 z-10 career-dot" data-idx="${idx}"><div class="relative w-4 h-4 rounded-full bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/50 timeline-dot"></div></div>
+      <div class="ml-12 md:ml-0 ${isLeft?'md:mr-auto md:pr-8 md:w-[calc(50%-2rem)]':'md:ml-auto md:pl-8 md:w-[calc(50%-2rem)]'}">
+        <div class="group relative p-6 md:p-7 rounded-2xl glass border border-primary/10 hover:border-primary/30 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
+          <div class="flex items-start gap-3 mb-3"><div class="w-10 shrink-0 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center"><i data-lucide="briefcase" class="w-5 h-5 text-primary"></i></div><div class="min-w-0 flex-1"><h3 class="text-lg md:text-xl font-bold text-foreground group-hover:text-primary transition-colors">${career.company}</h3></div></div>
+          <div class="flex items-center gap-2 mb-5 text-xs text-muted-foreground"><i data-lucide="calendar" class="w-3.5 h-3.5"></i><span>${career.period}</span></div>
+          <div class="space-y-4 mb-5">${career.highlights.map(h=>`<div class="relative pl-4"><span class="absolute left-0 top-2 w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-secondary"></span><p class="text-sm text-muted-foreground leading-7">${h}</p></div>`).join('')}</div>
+          <div class="flex flex-wrap gap-2">${career.tags.map(tag=>`<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] rounded-full bg-primary/10 text-primary border border-primary/20"><i data-lucide="tag" class="w-2.5 h-2.5"></i>${tag}</span>`).join('')}</div>
         </div>
-        <div class="ml-12 md:ml-0 ${isLeft ? 'md:mr-auto md:pr-8 md:w-[calc(50%-2rem)]' : 'md:ml-auto md:pl-8 md:w-[calc(50%-2rem)]'}">
-          <div class="group relative p-6 md:p-7 rounded-2xl glass border border-primary/10 hover:border-primary/30 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10">
-            <div class="flex items-start gap-3 mb-3">
-              <div class="w-10 shrink-0 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-                <i data-lucide="briefcase" class="w-5 h-5 text-primary"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-lg md:text-xl font-bold text-foreground group-hover:text-primary transition-colors">${career.company}</h3>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 mb-5 text-xs text-muted-foreground">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i><span>${career.period}</span>
-            </div>
-            <div class="space-y-4 mb-5">
-              ${career.highlights.map(h => `
-                <div class="relative pl-4">
-                  <span class="absolute left-0 top-2 w-1.5 h-1.5 shrink-0 rounded-full bg-gradient-to-br from-primary to-secondary"></span>
-                  <p class="text-sm text-muted-foreground leading-7">${h}</p>
-                </div>
-              `).join('')}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${career.tags.map(tag => `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] rounded-full bg-primary/10 text-primary border border-primary/20">
-                  <i data-lucide="tag" class="w-2.5 h-2.5"></i>${tag}
-                </span>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
+      </div></div>`;
   }).join('');
   lucide.createIcons();
 }
 
-// ============ 作品集渲染 ============
 function renderPortfolio() {
   const grid = document.getElementById('portfolioGrid');
   const items = PORTFOLIO_DATA.items.filter(i => i.categoryId === activeCategory);
-
   grid.innerHTML = items.map(item => `
     <div class="portfolio-card group relative rounded-2xl overflow-hidden bg-card/80 border border-primary/10 transition-all duration-500 hover:border-primary/40 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20" data-id="${item.id}">
       <div class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style="background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.15), transparent 70%);"></div>
       <div class="relative aspect-video overflow-hidden bg-[hsl(240_18%_6%)]">
         <button onclick="playCardVideo('${item.id}')" aria-label="播放 ${item.title}" class="absolute inset-0 z-10 w-full h-full transition-opacity duration-500 cursor-pointer cover-container" data-id="${item.id}">
           <img src="${item.coverUrl}" alt="${item.title}" class="cover-img w-full h-full object-cover brightness-90" />
-          <div class="play-overlay absolute inset-0 flex items-center justify-center">
-            <div class="w-16 h-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-primary/50 scale-100 group-hover:scale-110 transition-transform">
-              <i data-lucide="play" class="w-7 h-7 text-white ml-1" fill="white"></i>
-            </div>
-          </div>
+          <div class="play-overlay absolute inset-0 flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-primary/50 scale-100 group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-7 h-7 text-white ml-1" fill="white"></i></div></div>
         </button>
         <video class="card-video absolute inset-0 w-full h-full object-contain bg-black transition-opacity duration-500 opacity-0" data-id="${item.id}" src="${item.videoUrl}" preload="metadata" playsinline muted onclick="toggleCardPlay('${item.id}', event)"></video>
         <div class="card-controls absolute bottom-0 left-0 right-0 z-20 video-controls px-3 pt-8 pb-2 transition-opacity duration-300 opacity-0 pointer-events-none" data-id="${item.id}">
-          <div class="card-progress relative h-1.5 bg-white/20 rounded-full cursor-pointer mb-2 group/progress hover:h-2 transition-all" onclick="seekCardVideo('${item.id}', event)">
-            <div class="card-progress-fill absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 0%"></div>
-          </div>
+          <div class="card-progress relative h-1.5 bg-white/20 rounded-full cursor-pointer mb-2 group/progress hover:h-2 transition-all" onclick="seekCardVideo('${item.id}', event)"><div class="card-progress-fill absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 0%"></div></div>
           <div class="flex items-center justify-between gap-2 text-white text-[11px]">
-            <div class="flex items-center gap-2">
-              <button onclick="toggleCardPlay('${item.id}', event)" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors">
-                <i data-lucide="pause" class="w-3.5 h-3.5 card-play-icon"></i>
-              </button>
-              <span class="tabular-nums text-white/80 card-time">00:00 / 00:00</span>
-            </div>
+            <div class="flex items-center gap-2"><button onclick="toggleCardPlay('${item.id}', event)" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors"><i data-lucide="pause" class="w-3.5 h-3.5 card-play-icon"></i></button><span class="tabular-nums text-white/80 card-time">00:00 / 00:00</span></div>
             <div class="flex items-center gap-1.5">
-              <button onclick="toggleCardMute('${item.id}', event)" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0">
-                <i data-lucide="volume-x" class="w-3.5 h-3.5 card-vol-icon"></i>
-              </button>
-              <div class="relative w-16 h-1.5 bg-white/20 rounded-full group/vol">
-                <div class="card-volume-fill absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full pointer-events-none" style="width: 40%"></div>
-                <input type="range" min="0" max="1" step="0.01" value="0.4" oninput="setCardVolume('${item.id}', this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="音量" />
-              </div>
-              <button onclick="expandVideo('${item.id}')" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0">
-                <i data-lucide="maximize" class="w-3.5 h-3.5"></i>
-              </button>
+              <button onclick="toggleCardMute('${item.id}', event)" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0"><i data-lucide="volume-x" class="w-3.5 h-3.5 card-vol-icon"></i></button>
+              <div class="relative w-16 h-1.5 bg-white/20 rounded-full group/vol"><div class="card-volume-fill absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full pointer-events-none" style="width: 40%"></div><input type="range" min="0" max="1" step="0.01" value="0.4" oninput="setCardVolume('${item.id}', this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="音量" /></div>
+              <button onclick="expandVideo('${item.id}')" class="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-primary/50 transition-colors shrink-0"><i data-lucide="maximize" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
         </div>
       </div>
-      <div class="p-5">
-        <h3 class="text-base md:text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors truncate">${item.title}</h3>
-        <p class="text-sm text-muted-foreground mb-4 line-clamp-2 leading-relaxed">${item.description}</p>
-        <div class="flex flex-wrap gap-1.5">
-          ${item.tags.map(tag => `<span class="tag-pill"><i data-lucide="tag" class="w-2.5 h-2.5"></i>${tag}</span>`).join('')}
-        </div>
-      </div>
-    </div>
-  `).join('');
+      <div class="p-5"><h3 class="text-base md:text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors truncate">${item.title}</h3><p class="text-sm text-muted-foreground mb-4 line-clamp-2 leading-relaxed">${item.description}</p><div class="flex flex-wrap gap-1.5">${item.tags.map(tag=>`<span class="tag-pill"><i data-lucide="tag" class="w-2.5 h-2.5"></i>${tag}</span>`).join('')}</div></div>
+    </div>`).join('');
   lucide.createIcons();
 }
 
-// ============ Tab 切换 ============
 function switchCategory(catId) {
   if (activeCategory === catId) return;
   activeCategory = catId;
   document.querySelectorAll('.tab-btn').forEach(btn => {
-    if (btn.dataset.cat === catId) {
-      btn.classList.add('bg-gradient-to-r', 'from-primary', 'to-secondary', 'text-white', 'shadow-lg', 'shadow-primary/30', 'scale-105');
-      btn.classList.remove('bg-card/60', 'text-muted-foreground', 'hover:text-foreground', 'border', 'border-primary/10', 'hover:border-primary/30');
-    } else {
-      btn.classList.remove('bg-gradient-to-r', 'from-primary', 'to-secondary', 'text-white', 'shadow-lg', 'shadow-primary/30', 'scale-105');
-      btn.classList.add('bg-card/60', 'text-muted-foreground', 'hover:text-foreground', 'border', 'border-primary/10', 'hover:border-primary/30');
-    }
+    if (btn.dataset.cat === catId) { btn.classList.add('bg-gradient-to-r','from-primary','to-secondary','text-white','shadow-lg','shadow-primary/30','scale-105'); btn.classList.remove('bg-card/60','text-muted-foreground','hover:text-foreground','border','border-primary/10','hover:border-primary/30'); }
+    else { btn.classList.remove('bg-gradient-to-r','from-primary','to-secondary','text-white','shadow-lg','shadow-primary/30','scale-105'); btn.classList.add('bg-card/60','text-muted-foreground','hover:text-foreground','border','border-primary/10','hover:border-primary/30'); }
   });
-  stopAllVideos();
-  playingId = null;
+  stopAllVideos(); playingId = null;
   const grid = document.getElementById('portfolioGrid');
-  gsap.to(grid.children, {
-    opacity: 0, filter: 'brightness(0.3)', y: -10, duration: 0.3, ease: 'power2.in', stagger: 0.03,
-    onComplete: () => {
-      renderPortfolio();
-      gsap.fromTo(grid.children,
-        { opacity: 0, filter: 'brightness(0.15)', y: 20 },
-        { opacity: 1, filter: 'brightness(1)', y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.06 }
-      );
-    },
-  });
+  gsap.to(grid.children, { opacity:0, filter:'brightness(0.3)', y:-10, duration:0.3, ease:'power2.in', stagger:0.03, onComplete:()=>{ renderPortfolio(); gsap.fromTo(grid.children,{opacity:0,filter:'brightness(0.15)',y:20},{opacity:1,filter:'brightness(1)',y:0,duration:0.5,ease:'power2.out',stagger:0.06}); }});
 }
 
-// ============ 卡片视频播放控制 ============
 function playCardVideo(id) {
-  stopAllVideos();
-  playingId = id;
-  const card = document.querySelector(`.portfolio-card[data-id="${id}"]`);
-  const video = card.querySelector('.card-video');
-  const cover = card.querySelector('.cover-container');
-  const controls = card.querySelector('.card-controls');
-
-  cover.style.opacity = '0';
-  cover.style.pointerEvents = 'none';
-  video.style.opacity = '1';
-  controls.style.opacity = '1';
-  controls.style.pointerEvents = 'auto';
-
-  // 用户点击触发，默认有声播放
-  video.muted = false;
-  video.volume = 0.4;
-  video.currentTime = 0;
-
+  stopAllVideos(); playingId = id;
+  const card = document.querySelector(`.portfolio-card[data-id="${id}"]`), video = card.querySelector('.card-video'), cover = card.querySelector('.cover-container'), controls = card.querySelector('.card-controls');
+  cover.style.opacity='0'; cover.style.pointerEvents='none'; video.style.opacity='1'; controls.style.opacity='1'; controls.style.pointerEvents='auto';
+  video.muted=false; video.volume=0.4; video.currentTime=0;
   const playPromise = video.play();
-  if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      // 播放失败兜底：降级为静音播放
-      video.muted = true;
-      video.play().catch(() => {});
-      updateCardVolumeUI(id);
-    });
-  }
-
+  if (playPromise !== undefined) { playPromise.catch(()=>{ video.muted=true; video.play().catch(()=>{}); updateCardVolumeUI(id); }); }
   updateCardVolumeUI(id);
-
-  video.ontimeupdate = () => updateCardProgress(id);
-  video.onloadedmetadata = () => updateCardDuration(id);
-  video.onended = () => stopCardVideo(id);
+  video.ontimeupdate=()=>updateCardProgress(id); video.onloadedmetadata=()=>updateCardDuration(id); video.onended=()=>stopCardVideo(id);
 }
-
 function stopCardVideo(id) {
-  const card = document.querySelector(`.portfolio-card[data-id="${id}"]`);
-  if (!card) return;
-  const video = card.querySelector('.card-video');
-  const cover = card.querySelector('.cover-container');
-  const controls = card.querySelector('.card-controls');
-
-  video.pause();
-  video.currentTime = 0;
-  cover.style.opacity = '1';
-  cover.style.pointerEvents = 'auto';
-  video.style.opacity = '0';
-  controls.style.opacity = '0';
-  controls.style.pointerEvents = 'none';
-
-  if (playingId === id) playingId = null;
+  const card = document.querySelector(`.portfolio-card[data-id="${id}"]`); if(!card)return;
+  const video=card.querySelector('.card-video'),cover=card.querySelector('.cover-container'),controls=card.querySelector('.card-controls');
+  video.pause(); video.currentTime=0; cover.style.opacity='1'; cover.style.pointerEvents='auto'; video.style.opacity='0'; controls.style.opacity='0'; controls.style.pointerEvents='none';
+  if(playingId===id) playingId=null;
 }
-
 function stopAllVideos() {
-  document.querySelectorAll('.card-video').forEach(v => { v.pause(); v.currentTime = 0; });
-  document.querySelectorAll('.cover-container').forEach(c => { c.style.opacity = '1'; c.style.pointerEvents = 'auto'; });
-  document.querySelectorAll('.card-video').forEach(v => { v.style.opacity = '0'; });
-  document.querySelectorAll('.card-controls').forEach(c => {
-    c.style.opacity = '0';
-    c.style.pointerEvents = 'none';
-  });
+  document.querySelectorAll('.card-video').forEach(v=>{v.pause();v.currentTime=0;});
+  document.querySelectorAll('.cover-container').forEach(c=>{c.style.opacity='1';c.style.pointerEvents='auto';});
+  document.querySelectorAll('.card-video').forEach(v=>{v.style.opacity='0';});
+  document.querySelectorAll('.card-controls').forEach(c=>{c.style.opacity='0';c.style.pointerEvents='none';});
+}
+function toggleCardPlay(id,e){ e.stopPropagation(); const video=document.querySelector(`.card-video[data-id="${id}"]`); if(!video)return; if(video.paused)video.play().catch(()=>{});else video.pause(); const icon=document.querySelector(`.portfolio-card[data-id="${id}"] .card-play-icon`); if(icon){icon.setAttribute('data-lucide',video.paused?'play':'pause');lucide.createIcons();} }
+function toggleCardMute(id,e){ e.stopPropagation(); const video=document.querySelector(`.card-video[data-id="${id}"]`); if(!video)return; if(video.muted){video.muted=false;if(video.volume<=0)video.volume=0.4;}else{video.muted=true;} updateCardVolumeUI(id); }
+function setCardVolume(id,val){ const video=document.querySelector(`.card-video[data-id="${id}"]`); if(!video)return; const v=parseFloat(val); video.volume=v; if(v>0&&video.muted)video.muted=false; else if(v===0&&!video.muted)video.muted=true; updateCardVolumeUI(id); }
+function updateCardVolumeUI(id){ const video=document.querySelector(`.card-video[data-id="${id}"]`); const icon=document.querySelector(`.portfolio-card[data-id="${id}"] .card-vol-icon`); const fill=document.querySelector(`.portfolio-card[data-id="${id}"] .card-volume-fill`); const slider=document.querySelector(`.portfolio-card[data-id="${id}"] input[type="range"]`); if(!video)return; const isMuted=video.muted||video.volume===0; const pct=isMuted?0:video.volume*100; if(icon){icon.setAttribute('data-lucide',isMuted?'volume-x':'volume-2');lucide.createIcons();} if(fill)fill.style.width=pct+'%'; if(slider)slider.value=isMuted?0:video.volume; }
+function updateCardProgress(id){ const video=document.querySelector(`.card-video[data-id="${id}"]`); const fill=document.querySelector(`.portfolio-card[data-id="${id}"] .card-progress-fill`); const timeEl=document.querySelector(`.portfolio-card[data-id="${id}"] .card-time`); if(!video||!fill)return; const pct=video.duration>0?(video.currentTime/video.duration)*100:0; fill.style.width=pct+'%'; if(timeEl)timeEl.textContent=`${formatTime(video.currentTime)} / ${formatTime(video.duration)}`; }
+function updateCardDuration(id){ const video=document.querySelector(`.card-video[data-id="${id}"]`); const timeEl=document.querySelector(`.portfolio-card[data-id="${id}"] .card-time`); if(video&&timeEl)timeEl.textContent=`00:00 / ${formatTime(video.duration)}`; }
+function seekCardVideo(id,e){ e.stopPropagation(); const video=document.querySelector(`.card-video[data-id="${id}"]`); const bar=document.querySelector(`.portfolio-card[data-id="${id}"] .card-progress`); if(!video||!bar||!video.duration)return; const rect=bar.getBoundingClientRect(); const ratio=(e.clientX-rect.left)/rect.width; video.currentTime=Math.max(0,Math.min(video.duration,ratio*video.duration)); }
+
+function expandVideo(id){
+  event.stopPropagation(); const video=document.querySelector(`.card-video[data-id="${id}"]`); const item=PORTFOLIO_DATA.items.find(i=>i.id===id); if(!item)return;
+  expandedId=id; modalTime=video?.currentTime??0; modalMuted=video?.muted??false; modalVolume=video?.volume??0.4; modalPaused=video?.paused??true; if(video)video.pause();
+  const modal=document.getElementById('videoModal'),modalVideo=document.getElementById('modalVideo'),modalTitle=document.getElementById('modalTitle');
+  modalVideo.src=item.videoUrl; modalTitle.textContent=item.title; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow='hidden'; modalVideo.load(); modalVideo.muted=modalMuted; modalVideo.volume=modalVolume;
+  const playAfterLoad=()=>{ if(modalTime>0)modalVideo.currentTime=modalTime; if(!modalPaused){modalVideo.play().catch(()=>{modalVideo.muted=true;modalMuted=true;updateModalVolumeIcon();modalVideo.play().catch(()=>{});});} updateModalPlayIcon(); };
+  if(modalVideo.readyState>=1)playAfterLoad(); else modalVideo.addEventListener('loadedmetadata',playAfterLoad,{once:true});
 }
 
-function toggleCardPlay(id, e) {
-  e.stopPropagation();
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  if (!video) return;
-  if (video.paused) video.play().catch(() => {});
-  else video.pause();
-  const icon = document.querySelector(`.portfolio-card[data-id="${id}"] .card-play-icon`);
-  if (icon) {
-    icon.setAttribute('data-lucide', video.paused ? 'play' : 'pause');
-    lucide.createIcons();
-  }
-}
+function initModalVideo(){ const video=document.getElementById('modalVideo'); video.ontimeupdate=()=>{modalTime=video.currentTime;updateModalProgress();}; video.onloadedmetadata=()=>{modalDuration=video.duration;document.getElementById('modalDuration').textContent=formatTime(modalDuration);updateModalProgress();}; video.onended=()=>closeModal(); }
+function toggleModalPlay(){ const video=document.getElementById('modalVideo'); if(video.paused){video.play().catch(()=>{});modalPaused=false;}else{video.pause();modalPaused=true;} updateModalPlayIcon(); }
+function updateModalPlayIcon(){ const video=document.getElementById('modalVideo'); const icon=document.getElementById('modalPlayIcon'); if(!icon)return; icon.setAttribute('data-lucide',video.paused?'play':'pause'); lucide.createIcons(); }
+function toggleModalMute(){ const video=document.getElementById('modalVideo'); video.muted=!video.muted; modalMuted=video.muted; if(!video.muted&&modalVolume<=0){video.volume=0.4;modalVolume=0.4;} updateModalVolumeIcon(); updateModalVolumeFill(); }
+function setModalVolume(val){ const video=document.getElementById('modalVideo'); const v=parseFloat(val); video.volume=v; modalVolume=v; if(v>0&&video.muted){video.muted=false;modalMuted=false;} else if(v===0&&!video.muted){video.muted=true;modalMuted=true;} updateModalVolumeIcon(); updateModalVolumeFill(); }
+function updateModalVolumeIcon(){ const video=document.getElementById('modalVideo'); const icon=document.getElementById('modalVolumeIcon'); if(!icon)return; const isMuted=video.muted||modalVolume===0; icon.setAttribute('data-lucide',isMuted?'volume-x':'volume-2'); lucide.createIcons(); }
+function updateModalVolumeFill(){ const fill=document.getElementById('modalVolumeFill'); const pct=modalMuted?0:modalVolume*100; fill.style.width=pct+'%'; }
+function updateModalProgress(){ const fill=document.getElementById('modalProgressFill'),dot=document.getElementById('modalProgressDot'),timeEl=document.getElementById('modalCurrentTime'); const pct=modalDuration>0?(modalTime/modalDuration)*100:0; fill.style.width=pct+'%'; dot.style.left=`calc(${pct}% - 8px)`; timeEl.textContent=formatTime(modalTime); }
+function seekModalVideo(e){ e.stopPropagation(); const video=document.getElementById('modalVideo'),bar=document.getElementById('modalProgressBar'); if(!video||!bar||!modalDuration)return; const rect=bar.getBoundingClientRect(); const ratio=(e.clientX-rect.left)/rect.width; video.currentTime=Math.max(0,Math.min(modalDuration,ratio*modalDuration)); }
+function closeModal(){ const modal=document.getElementById('videoModal'),video=document.getElementById('modalVideo'),cardId=expandedId; video.pause(); modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow=''; expandedId=null; if(cardId){const cardVideo=document.querySelector(`.card-video[data-id="${cardId}"]`); if(cardVideo){cardVideo.muted=modalMuted;cardVideo.volume=modalVolume;updateCardVolumeUI(cardId);}} }
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&expandedId)closeModal();});
 
-function toggleCardMute(id, e) {
-  e.stopPropagation();
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  if (!video) return;
-  if (video.muted) {
-    video.muted = false;
-    if (video.volume <= 0) video.volume = 0.4;
-  } else {
-    video.muted = true;
-  }
-  updateCardVolumeUI(id);
-}
+function copyPanLink(){ navigator.clipboard?.writeText(PAN_URL).then(()=>{ const btn=document.getElementById('panCopyBtn'); btn.innerHTML='链接已复制 <i data-lucide="check" class="w-4 h-4"></i>'; lucide.createIcons(); setTimeout(()=>{btn.innerHTML='复制链接 <i data-lucide="copy" class="w-4 h-4"></i>';lucide.createIcons();},2000); }); }
+function formatTime(sec){ if(!sec||isNaN(sec))return'00:00'; const m=Math.floor(sec/60),s=Math.floor(sec%60); return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; }
+function scrollToAnchor(anchor){ const el=document.querySelector(anchor); if(el)el.scrollIntoView({behavior:'smooth'}); }
 
-function setCardVolume(id, val) {
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  if (!video) return;
-  const v = parseFloat(val);
-  video.volume = v;
-  if (v > 0 && video.muted) video.muted = false;
-  else if (v === 0 && !video.muted) video.muted = true;
-  updateCardVolumeUI(id);
-}
-
-function updateCardVolumeUI(id) {
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  const icon = document.querySelector(`.portfolio-card[data-id="${id}"] .card-vol-icon`);
-  const fill = document.querySelector(`.portfolio-card[data-id="${id}"] .card-volume-fill`);
-  const slider = document.querySelector(`.portfolio-card[data-id="${id}"] input[type="range"]`);
-  if (!video) return;
-  const isMuted = video.muted || video.volume === 0;
-  const pct = isMuted ? 0 : video.volume * 100;
-  if (icon) {
-    icon.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
-    lucide.createIcons();
-  }
-  if (fill) fill.style.width = pct + '%';
-  if (slider) slider.value = isMuted ? 0 : video.volume;
-}
-
-function updateCardProgress(id) {
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  const fill = document.querySelector(`.portfolio-card[data-id="${id}"] .card-progress-fill`);
-  const timeEl = document.querySelector(`.portfolio-card[data-id="${id}"] .card-time`);
-  if (!video || !fill) return;
-  const pct = video.duration > 0 ? (video.currentTime / video.duration) * 100 : 0;
-  fill.style.width = pct + '%';
-  if (timeEl) timeEl.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-}
-
-function updateCardDuration(id) {
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  const timeEl = document.querySelector(`.portfolio-card[data-id="${id}"] .card-time`);
-  if (video && timeEl) timeEl.textContent = `00:00 / ${formatTime(video.duration)}`;
-}
-
-function seekCardVideo(id, e) {
-  e.stopPropagation();
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  const bar = document.querySelector(`.portfolio-card[data-id="${id}"] .card-progress`);
-  if (!video || !bar || !video.duration) return;
-  const rect = bar.getBoundingClientRect();
-  const ratio = (e.clientX - rect.left) / rect.width;
-  video.currentTime = Math.max(0, Math.min(video.duration, ratio * video.duration));
-}
-
-function expandVideo(id) {
-  event.stopPropagation();
-  const video = document.querySelector(`.card-video[data-id="${id}"]`);
-  const item = PORTFOLIO_DATA.items.find(i => i.id === id);
-  if (!item) return;
-
-  expandedId = id;
-  modalTime = video?.currentTime ?? 0;
-  modalMuted = video?.muted ?? false;
-  modalVolume = video?.volume ?? 0.4;
-  modalPaused = video?.paused ?? true;
-
-  if (video) video.pause();
-
-  const modal = document.getElementById('videoModal');
-  const modalVideo = document.getElementById('modalVideo');
-  const modalTitle = document.getElementById('modalTitle');
-
-  modalVideo.src = item.videoUrl;
-  modalTitle.textContent = item.title;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-
-  modalVideo.load();
-  modalVideo.muted = modalMuted;
-  modalVideo.volume = modalVolume;
-
-  const playAfterLoad = () => {
-    if (modalTime > 0) modalVideo.currentTime = modalTime;
-    if (!modalPaused) {
-      modalVideo.play().catch(() => {
-        modalVideo.muted = true;
-        modalMuted = true;
-        updateModalVolumeIcon();
-        modalVideo.play().catch(() => {});
-      });
-    }
-    updateModalPlayIcon();
+function initScrollListeners(){
+  const header=document.getElementById('header'),backToTop=document.getElementById('backToTop');
+  const updateActive=()=>{
+    if(window.scrollY>50){header.classList.add('bg-background/80','backdrop-blur-xl','border-b','border-primary/20');header.classList.remove('bg-transparent','backdrop-blur-none','border-transparent');}
+    else{header.classList.remove('bg-background/80','backdrop-blur-xl','border-b','border-primary/20');header.classList.add('bg-transparent','backdrop-blur-none','border-transparent');}
+    if(window.scrollY>window.innerHeight*0.8){backToTop.classList.remove('opacity-0','translate-y-8','pointer-events-none');backToTop.classList.add('opacity-100','translate-y-0');}
+    else{backToTop.classList.add('opacity-0','translate-y-8','pointer-events-none');backToTop.classList.remove('opacity-100','translate-y-0');}
+    let current='#top';
+    for(const item of NAV_ITEMS){const el=document.querySelector(item.anchor);if(el){const rect=el.getBoundingClientRect();if(rect.top<=150)current=item.anchor;}}
+    document.querySelectorAll('.nav-link').forEach(link=>{ if(link.dataset.anchor===current){link.classList.add('text-primary');link.classList.remove('text-muted-foreground','hover:text-foreground');} else{link.classList.remove('text-primary');link.classList.add('text-muted-foreground','hover:text-foreground');} });
+    document.querySelectorAll('.mobile-nav-link').forEach(link=>{ if(link.dataset.anchor===current){link.classList.add('text-primary','bg-primary/10');link.classList.remove('text-muted-foreground','hover:text-foreground','hover:bg-white/5');} else{link.classList.remove('text-primary','bg-primary/10');link.classList.add('text-muted-foreground','hover:text-foreground','hover:bg-white/5');} });
+    document.querySelectorAll('.side-dot').forEach(dot=>{ const circle=dot.querySelector('.dot-circle'),tooltip=dot.querySelector('span:first-child'); if(dot.dataset.anchor===current){circle.classList.add('bg-primary','shadow-lg','shadow-primary/60','scale-125');circle.classList.remove('bg-muted-foreground/30');tooltip.classList.add('opacity-100','translate-x-0','bg-primary/20','text-primary');tooltip.classList.remove('opacity-0','translate-x-2','glass','border','border-primary/20','text-foreground');} else{circle.classList.remove('bg-primary','shadow-lg','shadow-primary/60','scale-125');circle.classList.add('bg-muted-foreground/30');tooltip.classList.remove('opacity-100','translate-x-0','bg-primary/20','text-primary');tooltip.classList.add('opacity-0','translate-x-2','glass','border','border-primary/20','text-foreground');} });
   };
-
-  if (modalVideo.readyState >= 1) {
-    playAfterLoad();
-  } else {
-    modalVideo.addEventListener('loadedmetadata', playAfterLoad, { once: true });
-  }
+  window.addEventListener('scroll',updateActive,{passive:true}); updateActive();
 }
 
-// ============ 弹窗视频控制 ============
-function initModalVideo() {
-  const video = document.getElementById('modalVideo');
-  video.ontimeupdate = () => { modalTime = video.currentTime; updateModalProgress(); };
-  video.onloadedmetadata = () => {
-    modalDuration = video.duration;
-    document.getElementById('modalDuration').textContent = formatTime(modalDuration);
-    updateModalProgress();
-  };
-  video.onended = () => closeModal();
+function initMobileMenu(){
+  const btn=document.getElementById('mobileMenuBtn'),menu=document.getElementById('mobileMenu'),icon=document.getElementById('menuIcon');
+  btn.addEventListener('click',()=>{const isOpen=!menu.classList.contains('hidden');if(isOpen){menu.classList.add('hidden');icon.setAttribute('data-lucide','menu');}else{menu.classList.remove('hidden');icon.setAttribute('data-lucide','x');}lucide.createIcons();});
+  document.querySelectorAll('.mobile-nav-link').forEach(link=>{link.addEventListener('click',()=>{menu.classList.add('hidden');icon.setAttribute('data-lucide','menu');lucide.createIcons();});});
 }
 
-function toggleModalPlay() {
-  const video = document.getElementById('modalVideo');
-  if (video.paused) { video.play().catch(() => {}); modalPaused = false; }
-  else { video.pause(); modalPaused = true; }
-  updateModalPlayIcon();
-}
-
-function updateModalPlayIcon() {
-  const video = document.getElementById('modalVideo');
-  const icon = document.getElementById('modalPlayIcon');
-  if (!icon) return;
-  icon.setAttribute('data-lucide', video.paused ? 'play' : 'pause');
-  lucide.createIcons();
-}
-
-function toggleModalMute() {
-  const video = document.getElementById('modalVideo');
-  video.muted = !video.muted;
-  modalMuted = video.muted;
-  if (!video.muted && modalVolume <= 0) { video.volume = 0.4; modalVolume = 0.4; }
-  updateModalVolumeIcon();
-  updateModalVolumeFill();
-}
-
-function setModalVolume(val) {
-  const video = document.getElementById('modalVideo');
-  const v = parseFloat(val);
-  video.volume = v;
-  modalVolume = v;
-  if (v > 0 && video.muted) { video.muted = false; modalMuted = false; }
-  else if (v === 0 && !video.muted) { video.muted = true; modalMuted = true; }
-  updateModalVolumeIcon();
-  updateModalVolumeFill();
-}
-
-function updateModalVolumeIcon() {
-  const video = document.getElementById('modalVideo');
-  const icon = document.getElementById('modalVolumeIcon');
-  if (!icon) return;
-  const isMuted = video.muted || modalVolume === 0;
-  icon.setAttribute('data-lucide', isMuted ? 'volume-x' : 'volume-2');
-  lucide.createIcons();
-}
-
-function updateModalVolumeFill() {
-  const fill = document.getElementById('modalVolumeFill');
-  const pct = modalMuted ? 0 : modalVolume * 100;
-  fill.style.width = pct + '%';
-}
-
-function updateModalProgress() {
-  const fill = document.getElementById('modalProgressFill');
-  const dot = document.getElementById('modalProgressDot');
-  const timeEl = document.getElementById('modalCurrentTime');
-  const pct = modalDuration > 0 ? (modalTime / modalDuration) * 100 : 0;
-  fill.style.width = pct + '%';
-  dot.style.left = `calc(${pct}% - 8px)`;
-  timeEl.textContent = formatTime(modalTime);
-}
-
-function seekModalVideo(e) {
-  e.stopPropagation();
-  const video = document.getElementById('modalVideo');
-  const bar = document.getElementById('modalProgressBar');
-  if (!video || !bar || !modalDuration) return;
-  const rect = bar.getBoundingClientRect();
-  const ratio = (e.clientX - rect.left) / rect.width;
-  video.currentTime = Math.max(0, Math.min(modalDuration, ratio * modalDuration));
-}
-
-function closeModal() {
-  const modal = document.getElementById('videoModal');
-  const video = document.getElementById('modalVideo');
-  const cardId = expandedId;
-  video.pause();
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  document.body.style.overflow = '';
-  expandedId = null;
-
-  // 同步音量状态回卡片
-  if (cardId) {
-    const cardVideo = document.querySelector(`.card-video[data-id="${cardId}"]`);
-    if (cardVideo) {
-      cardVideo.muted = modalMuted;
-      cardVideo.volume = modalVolume;
-      updateCardVolumeUI(cardId);
-    }
-  }
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && expandedId) closeModal();
-});
-
-// ============ 网盘复制 ============
-function copyPanLink() {
-  navigator.clipboard?.writeText(PAN_URL).then(() => {
-    const btn = document.getElementById('panCopyBtn');
-    btn.innerHTML = '链接已复制 <i data-lucide="check" class="w-4 h-4"></i>';
-    lucide.createIcons();
-    setTimeout(() => {
-      btn.innerHTML = '复制链接 <i data-lucide="copy" class="w-4 h-4"></i>';
-      lucide.createIcons();
-    }, 2000);
-  });
-}
-
-// ============ 工具函数 ============
-function formatTime(sec) {
-  if (!sec || isNaN(sec)) return '00:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-}
-
-function scrollToAnchor(anchor) {
-  const el = document.querySelector(anchor);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
-
-// ============ 滚动监听 ============
-function initScrollListeners() {
-  const header = document.getElementById('header');
-  const backToTop = document.getElementById('backToTop');
-
-  const updateActive = () => {
-    if (window.scrollY > 50) {
-      header.classList.add('bg-background/80', 'backdrop-blur-xl', 'border-b', 'border-primary/20');
-      header.classList.remove('bg-transparent', 'backdrop-blur-none', 'border-transparent');
-    } else {
-      header.classList.remove('bg-background/80', 'backdrop-blur-xl', 'border-b', 'border-primary/20');
-      header.classList.add('bg-transparent', 'backdrop-blur-none', 'border-transparent');
-    }
-    if (window.scrollY > window.innerHeight * 0.8) {
-      backToTop.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
-      backToTop.classList.add('opacity-100', 'translate-y-0');
-    } else {
-      backToTop.classList.add('opacity-0', 'translate-y-8', 'pointer-events-none');
-      backToTop.classList.remove('opacity-100', 'translate-y-0');
-    }
-    let current = '#top';
-    for (const item of NAV_ITEMS) {
-      const el = document.querySelector(item.anchor);
-      if (el) { const rect = el.getBoundingClientRect(); if (rect.top <= 150) current = item.anchor; }
-    }
-    document.querySelectorAll('.nav-link').forEach(link => {
-      if (link.dataset.anchor === current) { link.classList.add('text-primary'); link.classList.remove('text-muted-foreground', 'hover:text-foreground'); }
-      else { link.classList.remove('text-primary'); link.classList.add('text-muted-foreground', 'hover:text-foreground'); }
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      if (link.dataset.anchor === current) { link.classList.add('text-primary', 'bg-primary/10'); link.classList.remove('text-muted-foreground', 'hover:text-foreground', 'hover:bg-white/5'); }
-      else { link.classList.remove('text-primary', 'bg-primary/10'); link.classList.add('text-muted-foreground', 'hover:text-foreground', 'hover:bg-white/5'); }
-    });
-    document.querySelectorAll('.side-dot').forEach(dot => {
-      const circle = dot.querySelector('.dot-circle');
-      const tooltip = dot.querySelector('span:first-child');
-      if (dot.dataset.anchor === current) {
-        circle.classList.add('bg-primary', 'shadow-lg', 'shadow-primary/60', 'scale-125');
-        circle.classList.remove('bg-muted-foreground/30');
-        tooltip.classList.add('opacity-100', 'translate-x-0', 'bg-primary/20', 'text-primary');
-        tooltip.classList.remove('opacity-0', 'translate-x-2', 'glass', 'border', 'border-primary/20', 'text-foreground');
-      } else {
-        circle.classList.remove('bg-primary', 'shadow-lg', 'shadow-primary/60', 'scale-125');
-        circle.classList.add('bg-muted-foreground/30');
-        tooltip.classList.remove('opacity-100', 'translate-x-0', 'bg-primary/20', 'text-primary');
-        tooltip.classList.add('opacity-0', 'translate-x-2', 'glass', 'border', 'border-primary/20', 'text-foreground');
-      }
-    });
-  };
-  window.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
-}
-
-// ============ 移动端菜单 ============
-function initMobileMenu() {
-  const btn = document.getElementById('mobileMenuBtn');
-  const menu = document.getElementById('mobileMenu');
-  const icon = document.getElementById('menuIcon');
-  btn.addEventListener('click', () => {
-    const isOpen = !menu.classList.contains('hidden');
-    if (isOpen) { menu.classList.add('hidden'); icon.setAttribute('data-lucide', 'menu'); }
-    else { menu.classList.remove('hidden'); icon.setAttribute('data-lucide', 'x'); }
-    lucide.createIcons();
-  });
-  document.querySelectorAll('.mobile-nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      menu.classList.add('hidden');
-      icon.setAttribute('data-lucide', 'menu');
-      lucide.createIcons();
-    });
-  });
-}
-
-// ============ GSAP 动画 ============
-function initGSAP() {
+function initGSAP(){
   gsap.registerPlugin(ScrollTrigger);
-
-  gsap.fromTo('#heroAnimWrapper',
-    { filter: 'brightness(1)', opacity: 1, scale: 1, yPercent: 0 },
-    { filter: 'brightness(0.05)', opacity: 0, scale: 0.94, yPercent: -6, ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true } }
-  );
-
-  const revealSelectors = [
-    '[data-reveal="about-title"]', '[data-reveal="about-avatar"]', '[data-reveal="about-name"]',
-    '[data-reveal="about-card"]', '[data-reveal="about-eval"]', '[data-reveal="about-edu"]',
-    '[data-reveal="skill-title"]', '[data-reveal="career-title"]',
-    '[data-reveal="portfolio-title"]', '[data-reveal="portfolio-tabs"]', '[data-reveal="portfolio-download"]',
-  ];
-  revealSelectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      gsap.fromTo(el,
-        { opacity: 0, y: 30, filter: 'brightness(0.15)' },
-        { opacity: 1, y: 0, filter: 'brightness(1)', duration: 0.8, ease: 'power2.out', delay: i * 0.08,
-          scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none reverse' } }
-      );
-    });
+  gsap.fromTo('#heroAnimWrapper',{filter:'brightness(1)',opacity:1,scale:1,yPercent:0},{filter:'brightness(0.05)',opacity:0,scale:0.94,yPercent:-6,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+  const revealSelectors=['[data-reveal="about-title"]','[data-reveal="about-avatar"]','[data-reveal="about-name"]','[data-reveal="about-card"]','[data-reveal="about-eval"]','[data-reveal="portfolio-title"]','[data-reveal="portfolio-tabs"]','[data-reveal="portfolio-download"]','[data-reveal="skill-title"]','[data-reveal="career-title"]','[data-reveal="edu-title"]','[data-reveal="edu-card"]'];
+  revealSelectors.forEach(selector=>{document.querySelectorAll(selector).forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:30,filter:'brightness(0.15)'},{opacity:1,y:0,filter:'brightness(1)',duration:0.8,ease:'power2.out',delay:i*0.08,scrollTrigger:{trigger:el,start:'top 80%',toggleActions:'play none none reverse'}});});});
+  document.querySelectorAll('.skill-card').forEach((card,i)=>{
+    const slideFrom=card.dataset.slide||'left'; const fromVars={opacity:0,filter:'brightness(0.15)'};
+    if(slideFrom==='left')fromVars.x=-60; else if(slideFrom==='right')fromVars.x=60; else if(slideFrom==='top')fromVars.y=-40; else fromVars.y=40;
+    gsap.fromTo(card,fromVars,{opacity:1,x:0,y:0,filter:'brightness(1)',duration:0.9,ease:'power3.out',delay:i*0.1,scrollTrigger:{trigger:'#skill',start:'top 65%',toggleActions:'play none none reverse'}});
+    const bar=card.querySelector('.skill-progress'),prof=card.dataset.prof||80;
+    gsap.fromTo(bar,{width:'0%'},{width:`${prof}%`,duration:1.4,ease:'power2.out',delay:0.5+i*0.12,scrollTrigger:{trigger:'#skill',start:'top 60%',toggleActions:'play none none reverse'}});
   });
-
-  document.querySelectorAll('.skill-card').forEach((card, i) => {
-    const slideFrom = card.dataset.slide || 'left';
-    const fromVars = { opacity: 0, filter: 'brightness(0.15)' };
-    if (slideFrom === 'left') fromVars.x = -60;
-    else if (slideFrom === 'right') fromVars.x = 60;
-    else if (slideFrom === 'top') fromVars.y = -40;
-    else fromVars.y = 40;
-    gsap.fromTo(card, fromVars, {
-      opacity: 1, x: 0, y: 0, filter: 'brightness(1)', duration: 0.9, ease: 'power3.out', delay: i * 0.1,
-      scrollTrigger: { trigger: '#skill', start: 'top 65%', toggleActions: 'play none none reverse' }
-    });
-    const bar = card.querySelector('.skill-progress');
-    const prof = card.dataset.prof || 80;
-    gsap.fromTo(bar, { width: '0%' }, {
-      width: `${prof}%`, duration: 1.4, ease: 'power2.out', delay: 0.5 + i * 0.12,
-      scrollTrigger: { trigger: '#skill', start: 'top 60%', toggleActions: 'play none none reverse' }
-    });
+  document.querySelectorAll('.career-item').forEach((item,i)=>{
+    gsap.fromTo(item,{opacity:0,y:40,filter:'brightness(0.15)'},{opacity:1,y:0,filter:'brightness(1)',duration:0.8,ease:'power2.out',delay:i*0.12,scrollTrigger:{trigger:item,start:'top 80%',toggleActions:'play none none reverse'}});
+    const dot=item.querySelector('.career-dot');
+    if(dot)gsap.fromTo(dot,{scale:0,opacity:0},{scale:1,opacity:1,duration:0.5,ease:'back.out(1.7)',delay:0.2+i*0.12,scrollTrigger:{trigger:item,start:'top 80%',toggleActions:'play none none reverse'}});
   });
-
-  document.querySelectorAll('.career-item').forEach((item, i) => {
-    gsap.fromTo(item,
-      { opacity: 0, y: 40, filter: 'brightness(0.15)' },
-      { opacity: 1, y: 0, filter: 'brightness(1)', duration: 0.8, ease: 'power2.out', delay: i * 0.12,
-        scrollTrigger: { trigger: item, start: 'top 80%', toggleActions: 'play none none reverse' } }
-    );
-    const dot = item.querySelector('.career-dot');
-    if (dot) {
-      gsap.fromTo(dot, { scale: 0, opacity: 0 }, {
-        scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.7)', delay: 0.2 + i * 0.12,
-        scrollTrigger: { trigger: item, start: 'top 80%', toggleActions: 'play none none reverse' }
-      });
-    }
-  });
-
-  gsap.fromTo('#portfolioGrid > *',
-    { opacity: 0, y: 30, filter: 'brightness(0.15)' },
-    { opacity: 1, y: 0, filter: 'brightness(1)', duration: 0.6, ease: 'power2.out', stagger: 0.08,
-      scrollTrigger: { trigger: '#portfolioGrid', start: 'top 75%', toggleActions: 'play none none reverse' } }
-  );
-
-  gsap.fromTo('[data-reveal="portfolio-download"]',
-    { opacity: 0, y: 30, filter: 'brightness(0.15)' },
-    { opacity: 1, y: 0, filter: 'brightness(1)', duration: 0.8, ease: 'power3.out', delay: 0.2,
-      scrollTrigger: { trigger: '#downloadSection', start: 'top 80%', toggleActions: 'play none none reverse' } }
-  );
+  gsap.fromTo('#portfolioGrid > *',{opacity:0,y:30,filter:'brightness(0.15)'},{opacity:1,y:0,filter:'brightness(1)',duration:0.6,ease:'power2.out',stagger:0.08,scrollTrigger:{trigger:'#portfolioGrid',start:'top 75%',toggleActions:'play none none reverse'}});
+  gsap.fromTo('[data-reveal="portfolio-download"]',{opacity:0,y:30,filter:'brightness(0.15)'},{opacity:1,y:0,filter:'brightness(1)',duration:0.8,ease:'power3.out',delay:0.2,scrollTrigger:{trigger:'#downloadSection',start:'top 80%',toggleActions:'play none none reverse'}});
 }
 </script>
 </body>
