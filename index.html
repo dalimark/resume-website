@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>梁铭健 · 全栈后期制作作品集</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,9 +41,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; touch-action: manipulation; }
   body { margin: 0; font-family: 'Inter', 'Noto Sans SC', sans-serif; background: hsl(240 18% 6%); color: hsl(210 20% 96%); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+  button { min-height: 44px; min-width: 44px; }
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: hsl(240 18% 6%); }
   ::-webkit-scrollbar-thumb { background: hsl(262 83% 45% / 0.5); border-radius: 4px; }
@@ -76,6 +79,10 @@
   }
   .animate-spin-slow {
     animation: spin 6s linear infinite;
+  }
+  /* 移动端隐藏音乐按钮 */
+  @media (max-width: 767px) {
+    #musicBtn { display: none !important; }
   }
 </style>
 </head>
@@ -136,7 +143,7 @@
   <div class="absolute left-1/2 top-0 -translate-x-1/2 w-full h-full md:w-[420px] md:h-full lg:w-[480px]">
     <div id="heroAnimWrapper" class="w-full h-full will-change-transform">
       <div id="heroPoster" class="absolute inset-0 z-10"><img src="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/Hero%E5%B0%81%E9%9D%A2%E9%A6%96%E5%B8%A7%E5%9B%BE.png" alt="全栈后期制作封面" class="w-full h-full object-contain object-center" /></div>
-      <video id="heroVideo" class="absolute inset-0 w-full h-full object-contain object-center pointer-events-none transition-opacity duration-700 opacity-0" poster="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/Hero%E5%B0%81%E9%9D%A2%E9%A6%96%E5%B8%A7%E5%9B%BE.png" autoplay muted loop playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
+      <video id="heroVideo" class="absolute inset-0 w-full h-full object-contain object-center pointer-events-none transition-opacity duration-700 opacity-0" poster="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/Hero%E5%B0%81%E9%9D%A2%E9%A6%96%E5%B8%A7%E5%9B%BE.png" autoplay muted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
         <source src="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/Hero%E8%83%8C%E6%99%AF%E8%A7%86%E9%A2%91.mp4" type="video/mp4" />
       </video>
       <div class="absolute inset-0 pointer-events-none ring-1 ring-primary/20 shadow-[0_0_60px_rgba(139_92_246_0.15)]"></div>
@@ -147,8 +154,8 @@
     </div>
   </div>
   <!-- 背景音乐CD按钮 -->
-  <button id="musicBtn" onclick="toggleMusic()" class="absolute bottom-6 md:bottom-10 left-6 md:left-10 z-30 group" aria-label="背景音乐开关">
-    <div class="relative w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden shadow-lg shadow-primary/30 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-primary/50">
+  <button id="musicBtn" onclick="toggleMusic()" class="absolute bottom-8 md:bottom-10 left-6 md:left-10 z-30 group" style="padding-bottom: env(safe-area-inset-bottom, 20px);" aria-label="背景音乐开关">
+    <div class="relative w-14 h-14 md:w-14 md:h-14 rounded-full overflow-hidden shadow-lg shadow-primary/30 transition-all duration-300 hover:scale-110 active:scale-95 hover:shadow-xl hover:shadow-primary/50">
       <div id="cdDisc" class="cd-disc absolute inset-0 rounded-full animate-spin-slow cd-paused"></div>
       <div class="absolute inset-[15%] rounded-full bg-[hsl(240_18%_6%)] flex items-center justify-center">
         <i id="musicIcon" data-lucide="volume-x" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i>
@@ -158,7 +165,7 @@
   </button>
   <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 z-30"><div class="text-xs tracking-[0.4em] text-primary/40" style="writing-mode: vertical-rl;">PORTFOLIO 2024</div></div>
   <div class="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 z-30"><div class="text-xs tracking-[0.4em] text-secondary/40" style="writing-mode: vertical-rl; transform: rotate(180deg);">FRAME BY FRAME</div></div>
-  <div class="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 animate-bounce">
+  <div class="absolute bottom-6 md:bottom-8 left-0 right-0 mx-auto z-30 flex flex-col items-center gap-2 animate-bounce w-fit" style="padding-bottom: env(safe-area-inset-bottom, 0);">
     <span class="text-xs text-muted-foreground/70 tracking-widest">SCROLL</span>
     <i data-lucide="chevron-down" class="w-5 h-5 text-primary/70"></i>
   </div>
@@ -389,9 +396,9 @@
 <!-- 放大播放弹窗 -->
 <div id="videoModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 md:p-8" onclick="closeModal()">
   <button type="button" onclick="closeModal()" class="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-10 h-10 md:w-12 md:h-12 rounded-full bg-card/80 border border-primary/30 text-white flex items-center justify-center hover:bg-primary/20 hover:border-primary/60 transition-all hover:scale-110" aria-label="关闭"><i data-lucide="x" class="w-5 h-5"></i></button>
-  <div class="relative w-full max-w-[80vw] rounded-2xl overflow-hidden border-2 border-primary/40 shadow-2xl shadow-primary/30 bg-black" style="aspect-ratio: 16 / 9;" onclick="event.stopPropagation()">
+  <div class="relative w-full max-w-[95vw] md:max-w-[80vw] rounded-2xl overflow-hidden border-2 border-primary/40 shadow-2xl shadow-primary/30 bg-black" style="aspect-ratio: 16 / 9;" onclick="event.stopPropagation()">
     <div class="absolute inset-0 rounded-2xl pointer-events-none z-10" style="box-shadow: inset 0 0 40px rgba(139, 92, 246, 0.15);"></div>
-    <video id="modalVideo" preload="auto" playsinline class="w-full h-full object-contain bg-black" onclick="toggleModalPlay()"></video>
+    <video id="modalVideo" preload="auto" playsinline webkit-playsinline x5-playsinline class="w-full h-full object-contain bg-black" onclick="toggleModalPlay()"></video>
     <div class="absolute bottom-0 left-0 right-0 z-20 video-controls px-4 md:px-6 pt-10 pb-3 md:pb-4">
       <div id="modalProgressBar" onclick="seekModalVideo(event)" class="relative h-2 bg-white/20 rounded-full cursor-pointer mb-3 group/progress hover:h-2.5 transition-all">
         <div id="modalProgressFill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 0%"></div>
@@ -460,22 +467,68 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // 背景音乐功能
+const isMobile = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+let viewportHeight = window.innerHeight;
+let musicTicking = false;
+
 function initMusic() {
-  // 第一次用户交互时尝试播放
-  const tryPlay = () => {
+  // 移动端不初始化背景音乐
+  if (isMobile) {
+    bgMusic.pause();
+    bgMusic.removeAttribute('src');
+    return;
+  }
+  // 第一次用户交互时尝试播放，优先监听touchstart（移动端最可靠）
+  const tryPlay = (e) => {
     if (!musicPlaying) {
-      bgMusic.play().then(() => {
-        musicPlaying = true;
-        updateMusicUI();
-      }).catch(() => {});
+      // 同步调用play，提高移动端成功率
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+      }
     }
     document.removeEventListener('click', tryPlay);
     document.removeEventListener('scroll', tryPlay);
     document.removeEventListener('touchstart', tryPlay);
+    document.removeEventListener('touchend', tryPlay);
   };
-  document.addEventListener('click', tryPlay);
-  document.addEventListener('scroll', tryPlay);
-  document.addEventListener('touchstart', tryPlay);
+  document.addEventListener('click', tryPlay, { once: true });
+  document.addEventListener('scroll', tryPlay, { once: true, passive: true });
+
+  // 页面隐藏时自动暂停音乐，回到页面恢复
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicPlaying = false;
+        wasPlayingBeforeHide = true;
+        updateMusicUI();
+      } else {
+        wasPlayingBeforeHide = false;
+      }
+    } else {
+      if (wasPlayingBeforeHide) {
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          updateMusicUI();
+        }).catch(() => {});
+      }
+    }
+  });
+}
+let wasPlayingBeforeHide = false;
+
+function requestMusicUpdate() {
+  if (!musicTicking) {
+    requestAnimationFrame(() => {
+      updateMusicVolume();
+      musicTicking = false;
+    });
+    musicTicking = true;
+  }
 }
 
 function toggleMusic() {
@@ -484,13 +537,16 @@ function toggleMusic() {
     musicPlaying = false;
     updateMusicUI();
   } else {
-    bgMusic.play().then(() => {
-      musicPlaying = true;
-      updateMusicUI();
-    }).catch(() => {
-      musicPlaying = false;
-      updateMusicUI();
-    });
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        musicPlaying = true;
+        updateMusicUI();
+      }).catch(() => {
+        musicPlaying = false;
+        updateMusicUI();
+      });
+    }
   }
 }
 
@@ -509,7 +565,7 @@ function updateMusicUI() {
 
 function updateMusicVolume() {
   const scrollY = window.scrollY;
-  const windowH = window.innerHeight;
+  const windowH = viewportHeight;
   // 滚动0到一屏高度之间，音量从0.5线性降到0
   let targetVolume = 0.5;
   if (scrollY >= windowH) {
@@ -558,7 +614,7 @@ function renderPortfolio() {
           <img src="${item.coverUrl}" alt="${item.title}" class="cover-img w-full h-full object-cover brightness-90" />
           <div class="play-overlay absolute inset-0 flex items-center justify-center"><div class="w-16 h-16 rounded-full bg-primary/90 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-primary/50 scale-100 group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-7 h-7 text-white ml-1" fill="white"></i></div></div>
         </button>
-        <video class="card-video absolute inset-0 w-full h-full object-contain bg-black transition-opacity duration-500 opacity-0" data-id="${item.id}" src="${item.videoUrl}" preload="metadata" playsinline muted onclick="toggleCardPlay('${item.id}', event)"></video>
+        <video class="card-video absolute inset-0 w-full h-full object-contain bg-black transition-opacity duration-500 opacity-0" data-id="${item.id}" src="${item.videoUrl}" preload="metadata" playsinline webkit-playsinline x5-playsinline onclick="toggleCardPlay('${item.id}', event)"></video>
         <div class="card-controls absolute bottom-0 left-0 right-0 z-20 video-controls px-3 pt-8 pb-2 transition-opacity duration-300 opacity-0 pointer-events-none" data-id="${item.id}">
           <div class="card-progress relative h-1.5 bg-white/20 rounded-full cursor-pointer mb-2 group/progress hover:h-2 transition-all" onclick="seekCardVideo('${item.id}', event)"><div class="card-progress-fill absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 0%"></div></div>
           <div class="flex items-center justify-between gap-2 text-white text-[11px]">
@@ -729,8 +785,6 @@ function scrollToAnchor(anchor){ const el=document.querySelector(anchor); if(el)
 function initScrollListeners(){
   const header=document.getElementById('header'),backToTop=document.getElementById('backToTop');
   const updateActive=()=>{
-    // 更新背景音乐音量
-    updateMusicVolume();
     if(window.scrollY>50){header.classList.add('bg-background/80','backdrop-blur-xl','border-b','border-primary/20');header.classList.remove('bg-transparent','backdrop-blur-none','border-transparent');}
     else{header.classList.remove('bg-background/80','backdrop-blur-xl','border-b','border-primary/20');header.classList.add('bg-transparent','backdrop-blur-none','border-transparent');}
     if(window.scrollY>window.innerHeight*0.8){backToTop.classList.remove('opacity-0','translate-y-8','pointer-events-none');backToTop.classList.add('opacity-100','translate-y-0');}
@@ -759,7 +813,8 @@ function initScrollListeners(){
       }
     }
   };
-  window.addEventListener('scroll',updateActive,{passive:true}); updateActive();
+  window.addEventListener('scroll',updateActive,{passive:true});
+  updateActive();
 }
 
 function initMobileMenu(){
@@ -771,6 +826,22 @@ function initMobileMenu(){
 function initGSAP(){
   gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo('#heroAnimWrapper',{filter:'brightness(1)',opacity:1,scale:1,yPercent:0},{filter:'brightness(0.05)',opacity:0,scale:0.94,yPercent:-6,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
+  // PC端才启用背景音乐音量滚动控制
+  if (!isMobile) {
+    gsap.to(bgMusic, {
+      volume: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#top',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          bgMusic.volume = Math.max(0, Math.min(0.5, 0.5 * (1 - self.progress)));
+        }
+      }
+    });
+  }
   const revealSelectors=['[data-reveal="about-title"]','[data-reveal="about-avatar"]','[data-reveal="about-name"]','[data-reveal="about-card"]','[data-reveal="about-eval"]','[data-reveal="portfolio-title"]','[data-reveal="portfolio-tabs"]','[data-reveal="portfolio-download"]','[data-reveal="skill-title"]','[data-reveal="career-title"]','[data-reveal="edu-title"]','[data-reveal="edu-card"]'];
   revealSelectors.forEach(selector=>{document.querySelectorAll(selector).forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:30,filter:'brightness(0.15)'},{opacity:1,y:0,filter:'brightness(1)',duration:0.8,ease:'power2.out',delay:i*0.08,scrollTrigger:{trigger:el,start:'top 80%',toggleActions:'play none none reverse'}});});});
   document.querySelectorAll('.skill-card').forEach((card,i)=>{
