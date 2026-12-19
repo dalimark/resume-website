@@ -66,8 +66,10 @@ h1 img{width:58%;height:auto}
 .location{margin-top:13px;color:var(--muted);font-size:clamp(.95rem,1.18vw,1.13rem);letter-spacing:.03em}
 .location i{height:.88em;width:1px;background:#b8b8b0;margin:0 16px}
 .location .icon{width:1.08em;height:1.08em;margin-right:6px}
-.actions{gap:17px;margin-top:clamp(32px,5svh,55px)}
-.actions .pill{min-height:clamp(52px,4.1vw,64px);font-size:clamp(.98rem,1.2vw,1.14rem);padding-inline:clamp(23px,2.2vw,36px);gap:11px}
+.actions .lab-link .icon{width:1.22em;height:1.22em;fill:#ff9365;stroke:none;transition:transform .28s,fill .28s}
+.actions .lab-link:is(:hover,:focus-visible) .icon{transform:rotate(12deg) scale(1.08);fill:white}
+.actions{flex-wrap:wrap;gap:clamp(10px,1vw,16px);margin-top:clamp(32px,5svh,55px)}
+.actions .pill{min-height:clamp(52px,4.1vw,64px);font-size:clamp(.98rem,1.2vw,1.14rem);padding-inline:clamp(19px,1.9vw,34px);gap:10px}
 .art{position:absolute;bottom:0;right:0;width:min(49.5%,calc(var(--stage) * 1.04));aspect-ratio:1.03;pointer-events:none;--x:0px;--y:0px}
 .sun{width:88%;aspect-ratio:1;left:6%;top:16.7%;position:absolute;border-radius:50%;background:var(--orange)}
 .drawing,.doodles{position:absolute;inset:0}
@@ -242,10 +244,18 @@ h2{font-weight:750;line-height:1.13;letter-spacing:-.048em;font-size:clamp(2.4re
 .row{border-top:1px solid var(--line)}
 .row:last-child{border-bottom:1px solid var(--line)}
 .row-summary{padding:23px 0}
-.row-summary time{font:500 .89rem/1.6 var(--mono);color:var(--muted);min-width:13.6em}
+ .row-summary:has(time){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+ .row-summary:has(time) :is(time,strong){grid-column:1}
+ .row-summary:has(time) .icon{grid-column:2;grid-row:1 / 3}
+ .row-summary time{white-space:normal}
+ .cv-detail h4{font-size:1.02rem;line-height:1.65;color:var(--ink);margin:0 0 6px;font-weight:650}
+ .cv-detail h4::first-letter{color:var(--orange)}
+ .cv-detail p+h4{margin-top:20px}
+ .cv-detail p{overflow-wrap:anywhere;text-wrap:pretty}
+.row-summary time{font-size:.89rem;line-height:1.6;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .row-summary strong{font-size:clamp(1.04rem,1.35vw,1.35rem);flex:1;font-weight:600}
 .row-summary[aria-expanded=true] .icon{color:var(--orange)}
-.cv-detail{padding:0 46px 26px 0;animation:show .25s ease-out}
+.cv-detail{padding:0 20px 26px 0;animation:show .25s ease-out}
 footer{background:#ebeae3;padding-top:clamp(60px,7vw,110px)}
 .contact-grid{grid-template-columns:1fr 1fr;align-items:center;margin-bottom:clamp(60px,7vw,110px)}
 footer h2{display:flex;align-items:center;font-size:clamp(3.75rem,7vw,7.5rem)}
@@ -310,11 +320,11 @@ dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
  .roles em{margin-inline:.5em}
  .art{width:min(51%,calc(var(--stage)*1.06));right:-1.5%}
  .location{font-size:.94rem}
- .actions{gap:13px}
- .actions .pill{padding:0 23px}
+ .actions{gap:10px}
+ .actions .pill{padding:0 clamp(13px,1.6vw,19px);gap:7px}
  .works-grid{gap:35px 19px}
  .cv-grid{grid-template-columns:32% 63%;gap:5%}
- .row-summary time{min-width:12.5em;font-size:.84rem}
+ .row-summary time{font-size:.875rem}
  .photo{gap:14px}
  .lab-layout{gap:4%;grid-template-columns:1.15fr 1fr}
  .lab-row>button{padding-block:18px}
@@ -335,8 +345,9 @@ dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
  .roles em{margin-inline:.41em}
  .intro .eyebrow{font-size:.76rem}
  .location{font-size:.9rem;margin-top:10px}
- .actions{margin-top:29px}
- .actions .pill{font-size:.93rem;min-height:48px;padding-inline:18px;gap:8px}
+ .actions{margin-top:29px;gap:8px}
+ .actions .pill{font-size:.9rem;min-height:46px;padding-inline:clamp(8px,1.24vw,14px);gap:5px}
+ .actions .icon,.actions .lab-link .icon{width:16px;height:16px}
  .app{font-size:3.45vw}
  .pr{font-size:2.95vw}
  .works-grid{grid-template-columns:repeat(2,1fr)}
@@ -386,9 +397,8 @@ dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
  .roles{font-size:clamp(.85rem,4vw,1.16rem)}
  .roles em{margin:0 .51em}
  .location{margin-top:9px;font-size:.9rem}
- .actions{margin-top:24px;gap:13px}
- .actions .pill{font-size:.9rem;min-height:46px;padding-inline:21px}
- .actions .icon{width:17px;height:17px}
+ .actions{margin-top:24px;gap:clamp(6px,2vw,12px)}
+ .actions .pill{flex:1 1 0;min-width:max-content;max-width:140px;padding-inline:5px;min-height:46px;font-size:.9rem;gap:5px}
  .art{position:relative;margin:clamp(20px,3.5svh,38px) auto 0;right:auto;width:min(98%,50svh,435px);aspect-ratio:1.14}
  .portrait{top:-10%;width:150%}
  .sun{width:84%;left:8%;top:16%}
@@ -435,12 +445,10 @@ dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
  .contact-grid{grid-template-columns:1fr;gap:30px}
  .contact-grid p{font-size:1rem;margin-top:16px}
  .addresses a{font-size:clamp(1.27rem,6.2vw,1.7rem)}
- .tabs{gap:clamp(20px,7vw,35px)}
+ .tabs{gap:clamp(11px,4vw,28px)}
  .tabs button{font-size:1rem}
- .row-summary{display:grid;grid-template-columns:1fr auto;gap:5px;padding-block:19px}
- .row-summary time{grid-column:1;font-size:.85rem}
- .row-summary strong{grid-column:1;font-size:1.08rem}
- .row-summary .icon{grid-column:2;grid-row:1/3}
+ .row-summary{padding-block:19px}
+ .row-summary strong{font-size:1.08rem}
  .cv-detail{padding:0 0 22px}
  .signature{gap:12px;justify-content:space-between}
  .signature .brand{scale:.78}
@@ -470,7 +478,8 @@ dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
  .photo p{font-size:.88rem}
 }
 @media(max-width:365px){
- .actions .pill{padding-inline:15px}
+ .actions .pill{padding-inline:4px;min-height:44px}
+ .actions .icon{display:none}
  .filters button{font-size:.835rem}
  .filters sup{margin-left:2px}
  .roles em{margin-inline:.36em}
