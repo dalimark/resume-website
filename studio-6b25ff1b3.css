@@ -100,7 +100,11 @@ h1 img{width:58%;height:auto}
 .frame{flex:none;width:var(--frame);border-inline:2px solid #20201f;position:relative;overflow:hidden;cursor:inherit;height:100%;touch-action:pan-y pinch-zoom}
 .frame img,.cover img,.preview,.lab-poster img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.72,.14,1),opacity .32s;pointer-events:none}
 .frame img{filter:saturate(.92)}
-.frame-label{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;gap:8px;font-size:.94rem;font-weight:600;background:#100f0c62;opacity:0;transition:opacity .25s}
+.frame-type{position:absolute;bottom:9px;left:9px;display:grid;place-items:center;width:26px;height:26px;color:white;background:#10100fba;border-radius:50%;transition:opacity .2s}
+.frame-type .icon{width:14px;height:14px}
+.frame:focus-visible .frame-type{opacity:0}
+@media(hover:hover){.film-window:not(.dragging) .frame:hover .frame-type{opacity:0}}
+.frame-label{display:flex;padding:0 10px;position:absolute;inset:0;align-items:center;justify-content:center;gap:8px;font-size:.94rem;font-weight:600;background:#100f0c62;opacity:0;transition:opacity .25s}
 .frame:focus-visible{outline-offset:-4px;outline-color:#fff}
 .film-window.dragging{cursor:grabbing}
 .needle{z-index:4;position:absolute;left:50%;width:2px;background:var(--orange);top:4px;bottom:1px;pointer-events:none;box-shadow:0 0 2px #46261844}
@@ -260,6 +264,9 @@ dialog[open]{animation:show .2s ease-out}
 dialog::backdrop{background:#10100fcd;backdrop-filter:blur(10px)}
 .viewer-top,.viewer-bottom{justify-content:space-between;padding:15px 23px;gap:22px}
 .viewer-top{position:sticky;top:0;z-index:3;background:#1b1b19}
+#viewer.from-strip #dismiss{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;padding:0 13px;border-radius:30px;font-size:.875rem}
+#viewer.from-strip #dismiss .icon{width:16px;height:16px}
+.viewer-bottom:has(.switch[hidden]) .note{max-width:100%}
 .viewer-top h2{font-size:1.2rem;font-weight:560;letter-spacing:0;line-height:1.45;-webkit-text-stroke:0}
 .round{background:#ffffff13;color:white;flex:none}
 .display{position:relative;background:black;display:flex;justify-content:center;align-items:center}

@@ -9,7 +9,6 @@ const pointer = matchMedia('(hover: hover) and (pointer: fine)');
 const phone = matchMedia('(max-width:760px)');
 const pad = n=>String(n).padStart(2,'0');
 const films = {
- reel:['作品精选 · Showreel','精选','00:33','梁铭健 · JUMK','城市影像、角色动画、访谈、动态图形与游戏视觉。','sails'],
  sea:['珠海来信','AI 影像','00:30','城市艺术宣传片 · 破弧版','以一封信串起渔女、情侣路和日月贝。用 Astra 6.3 经过三轮分镜与转场调整，让海浪、折扇和邮票接力换景。','sea'],
  baby:['宝贝日常 · 忘带手表','AI 影像','01:42','3D 连载动画 · 第 1 集','四集原创动画中的第一集。用角色三视图、场景编号和声纹参考，让森森一家在不同时间、不同地点保持一致。','baby'],
  yang:['南山科普说','科普访谈','01:16','杨子峰访谈 · 拍摄与后期','负责现场布景、拍摄和后期制作，结合示意动画、动态字幕条与调色，交付访谈成片。','yang'],
@@ -26,7 +25,7 @@ const films = {
  tunnel:['40L 竞速 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','用 AE 制作速度感与纵深感，配合竞速玩法的模式入口。','tunnel'],
  tsd:['TSD 专项训练 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','将发光材质、方块运动与背景光轨组合成训练模式的循环动画。','tsd']
 };
-const library = Object.keys(films).filter(k=>!['reel','tunnel','tsd'].includes(k));
+const library = Object.keys(films).filter(k=>!['tunnel','tsd'].includes(k));
 const gameSet=['game','tunnel','tsd'];
 const albums = {
  sea:['珠海来信 · 分镜',[['zhuhai_yunu','渔女捧起晨光'],['zhuhai_12frames','全片十二帧分镜总览']]],
@@ -54,7 +53,6 @@ const albums = {
   ['pgc_collage','15 档 PGC 电竞栏目与自办赛事 Logo 合集']
  ]]
 };
-const chapter = [[0,'sea'],[6.5,'girl'],[10,'mom'],[11.5,'baby'],[14,'yang'],[15.5,'zhang'],[17,'yang'],[18,'yin'],[19.5,'vaccine'],[21,'lung'],[22.5,'dance'],[26,'tunnel'],[27.5,'tsd'],[28.5,'sea']];
 const header=$('#header'), nav=$('#nav'), menu=$('#menu');
 function toggleMenu(open){
  nav.classList.toggle('open',open);
@@ -116,11 +114,11 @@ sound.onclick=()=>{music=!music;syncMusic()};
 document.addEventListener('visibilitychange',syncMusic);
 // The editing timeline is one long strip. Dragging the strip and scrubbing the ruler both work.
 const line=$('.timeline'), strip=$('.strip'), filmWindow=$('.film-window'), ticks=$('.ticks'), moving=$('#moving');
-const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','tsd'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang']];
+const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','sprint'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang'],['flu','flu'],['yin','yin'],['lung','lung']];
 const frameHTML=frames.map(([id,cover],i)=>{
  const isAlbum=id==='guitu'||id==='pgc';
  const title=id==='guitu'?'归途 · 场景设定':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):films[id][0];
- return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-label">'+icon(isAlbum?'stack':'play')+title+'</span></button>';
+ return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-type" aria-hidden="true">'+icon(isAlbum?'stack':'play')+'</span><span class="frame-label">'+icon(isAlbum?'stack':'play')+title+'</span></button>';
 }).join('');
 strip.innerHTML=frameHTML.repeat(3);
 ticks.innerHTML=Array.from({length:24},(_,i)=>'<div><span>00:'+pad(Math.floor(i*3/60))+':'+pad(i*3%60)+'</span></div>').join('');
@@ -147,19 +145,26 @@ function measure(){
  period=unit*frames.length;offset=pos*unit;activeOffset=-1;place();
 }
 measure();new ResizeObserver(measure).observe(filmWindow);
+// Give visitors time to find the same frame after dragging or closing a project.
+let resumeTimer=0;
+function holdStrip(){
+ cancelAnimationFrame(anim);anim=0;
+ clearTimeout(resumeTimer);
+ resumeTimer=setTimeout(()=>{resumeTimer=0;run()},2800);
+}
 function move(time){
  if(!loop||!inView||hovered||drag||viewer.open||strip.querySelector(':focus-visible')){anim=0;return}
  offset+=Math.min(45,time-lastTime)*.022;lastTime=time;place();anim=requestAnimationFrame(move);
 }
 function run(){
- if(anim||!loop||!inView||hovered||drag||viewer.open)return;
+ if(anim||resumeTimer||!loop||!inView||hovered||drag||viewer.open)return;
  lastTime=performance.now();anim=requestAnimationFrame(move);
 }
 function motionLabel(){
  moving.title=loop?'暂停作品滚动':'自动滚动作品';
  moving.setAttribute('aria-label',moving.title);moving.innerHTML=icon(loop?'pause':'play');
 }
-moving.onclick=()=>{loop=!loop;motionLabel();run()};
+moving.onclick=()=>{clearTimeout(resumeTimer);resumeTimer=0;loop=!loop;motionLabel();run()};
 reduced.addEventListener('change',()=>{loop=!reduced.matches;motionLabel();run()});
 motionLabel();
 filmWindow.onpointerenter=e=>{if(e.pointerType==='mouse')hovered=true};
@@ -198,18 +203,20 @@ function stopDrag(e){
  }
  if(drag.ruler)$('.needle').style.left='50%';
  if(press&&strip.contains(document.activeElement))document.activeElement.blur();
+ if(press||drag.ruler)holdStrip();
  drag=null;filmWindow.classList.remove('dragging');run();
 }
 window.addEventListener('pointerup',stopDrag);
 window.addEventListener('pointercancel',stopDrag);
 strip.onclick=e=>{
  const b=e.target.closest('.frame');if(!b||(press&&e.detail))return;
+ timelineTrigger=b;
  const [id,cover]=frames[Number(b.dataset.slot)];
  if(id==='guitu'||id==='pgc')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
- else playFilm(id,library);
+ else playFilm(id);
 };
 filmWindow.addEventListener('wheel',e=>{
- if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey){e.preventDefault();offset+=e.deltaX;place()}
+ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey){e.preventDefault();holdStrip();offset+=e.deltaX;place()}
 },{passive:false});
 // Works
 const catalog=$('#catalog'), filters=$('.filters'), more=$('#allWorks');
@@ -270,9 +277,9 @@ $$('[data-view]').forEach(b=>b.onclick=()=>{
  catalog.classList.toggle('list',b.dataset.view==='list');renderWorks();
 });
 renderWorks();
-// Cinema. The solo reel links to the full film matching its current time.
+// Cinema and project galleries
 const viewer=$('#viewer'),display=$('.display'),related=$('#related');
-let playlist=[], position=0, album='', lastTrigger;
+let playlist=[], position=0, album='', lastTrigger, timelineTrigger=null;
 function clearMedia(){
  const v=$('video',display);
  if(v){v.onended=v.onerror=v.ontimeupdate=null;v.pause();v.removeAttribute('src');v.load()}
@@ -286,7 +293,11 @@ function openViewer(title,sub,desc){
  $('.switch').hidden=len<2;$('#count').textContent=pad(position+1)+' / '+pad(len);
  if(!viewer.open){
   const lv=$('#labScreen video');if(lv)lv.pause();
-  lastTrigger=document.activeElement;viewer.showModal();
+  lastTrigger=timelineTrigger||document.activeElement;
+  viewer.classList.toggle('from-strip',!!timelineTrigger);
+  $('#dismiss span').hidden=!timelineTrigger;
+  $('#dismiss').setAttribute('aria-label',timelineTrigger?'返回时间线':'关闭');
+  viewer.showModal();
   document.body.classList.add('lock');syncMusic();
  }
  viewer.scrollTop=0;
@@ -309,18 +320,9 @@ function playFilm(id,queue){
   const a=document.createElement('a');a.href=v.src;a.textContent='视频未能加载，打开 MP4 文件';a.target='_blank';a.rel='noopener';related.append(a);
  };
  display.append(v);v.play().catch(()=>{});
- if(id==='reel'){
-  let now='sea';
-  const b=linkButton('观看《珠海来信》',()=>playFilm(now,gameSet.includes(now)?gameSet:library));
-  v.ontimeupdate=()=>{
-   const current=chapter.filter(p=>v.currentTime>=p[0]).pop();
-   if(current&&current[1]!==now){now=current[1];b.innerHTML=icon('play')+'观看《'+films[now][0]+'》'}
-  };
- }
  if(albums[id])linkButton(id==='sea'?'查看分镜':'角色与场景',()=>showAlbum(id),'stack');
  if(gameSet.includes(id)&&queue!==gameSet)linkButton('浏览游戏动效',()=>playFilm('tunnel',gameSet),'stack');
  if(gameSet.includes(id))v.loop=id!=='game';
- if(id!=='reel')linkButton('播放 33 秒选集',()=>playFilm('reel'));
 }
 function showPicture(id,caption){
  const b=document.createElement('button');b.setAttribute('aria-label','放大图片');b.className='zoom';b.type='button';
@@ -337,7 +339,7 @@ function showAlbum(id,index=0){
  const [title,items]=albums[id];const [img,caption]=items[position];
  const hint=id==='pgc'?'点击画面可放大查看细节，支持键盘左右方向键或下方箭头切换全部 '+items.length+' 张直播与赛事视觉。':'';
  openViewer(title,caption,hint);showPicture(img,caption);
- if(films[id]&&id!=='pgc')linkButton('播放作品',()=>playFilm(id,library));
+ if(films[id]&&id!=='pgc')linkButton('播放作品',()=>playFilm(id,timelineTrigger ? [id] : library));
 }
 function navigate(step){
  if(album){const size=albums[album][1].length;if(size>1)showAlbum(album,(position+size+step)%size)}
@@ -364,9 +366,9 @@ viewer.onclick=e=>{
 viewer.onclose=()=>{
  clearMedia();document.body.classList.remove('lock');syncMusic();
  const lv=$('#labScreen video');if(lv)lv.play().catch(()=>{});
+ if(timelineTrigger){holdStrip();timelineTrigger=null}
  lastTrigger?.focus({preventScroll:true});run();
 };
-$$('[data-film]').forEach(b=>b.onclick=()=>playFilm(b.dataset.film));
 new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;run()}).observe(line);
 // Behind the scenes — Upgraded Editorial AI Lab
 const pipelineData=[
