@@ -14,15 +14,15 @@ const films = {
  baby:['宝贝日常 · 忘带手表','AI 影像','01:42','3D 连载动画 · 第 1 集','四集原创动画中的第一集。用角色三视图、场景编号和声纹参考，让森森一家在不同时间、不同地点保持一致。','baby'],
  yang:['南山科普说','科普访谈','01:16','杨子峰访谈 · 拍摄与后期','负责现场布景、拍摄和后期制作，结合示意动画、动态字幕条与调色，交付访谈成片。','yang'],
  vaccine:['疫苗的前世今生','MG 动画','01:55','科普动画 · 信息可视化','把历史资料、时间线和角色动画放在同一个故事里，独立完成分层设计、关键帧动画与转场。','vaccine'],
- dance:['萌鸡 What a Day','AI 影像','00:33','音乐动画 · 创意二创','围绕音乐节拍编排群舞，用不同光线和场景衔接同一组角色的动作。','dance'],
+ pgc:['大型赛事、PGC 节目与政务联播','直播统筹','19 图','虎牙直播 · 演播厅与大型活动视觉包装','统筹 LPL 夏季赛/季后赛观赛场、2020 MSC 季中杯、英雄联盟手游战神杯、云顶之弈设计师专访及 2021 国家网络安全宣传周政务联播等十余档重磅直播视觉。','pgc_01'],
  game:['俄罗斯方块竞技训练','独立开发','00:58','iOS 真机回放 · 独立开发','一人完成玩法策划、界面动效和回放系统，迭代超过 100 次。内含 12 种玩法、224 关课程，视频记录了 53.27 秒完成 40 行的过程。','tunnel','sprint'],
+ dance:['萌鸡 What a Day','AI 影像','00:33','音乐动画 · 创意二创','围绕音乐节拍编排群舞，用不同光线和场景衔接同一组角色的动作。','dance'],
  girl:['小花的故事','AI 影像','00:27','医学科普 · 动画短片','从家人的视角讲小花的就医故事。统一人物与病房场景，完成分镜、动态生成和后期精修。','girl'],
  zhang:['睿呼吸早行动','科普访谈','01:02','张文宏访谈 · 剪辑与包装','围绕流感主题剪辑访谈，结合主持人提问、专家解读和时间线图形，梳理节目节奏。','zhang'],
  mom:['妈妈的守护','AI 影像','03:12','医学科普 · 微电影','从脚本拆解与角色定妆开始，生成分镜画面，再用 After Effects 修复画面中的文字和细节。','mom'],
  flu:['感冒流感分不清','MG 动画','03:09','系列科普 · 角色动效','通过家庭情景与角色对话引出主题，用分层工程和可复用转场统一系列动画的视觉风格。','flu'],
  yin:['疫去安来','科普访谈','02:37','印根权访谈 · 节目制作','将生活场景、演播室对谈与图形讲解串联起来，完成剪辑、字幕校对、调色和包装。','yin'],
  lung:['慢阻肺早筛新武器','MG 动画','03:04','产品演示 · 动态图形','为便携式肺功能仪设计演示画面，结合人物动效、数据图表和实拍素材完成信息编排。','lung'],
- pgc:['电竞赛事与节目','直播统筹','图集','虎牙直播、YY 欢聚时代、星游传媒','参与策划、制作和统筹的 15 档电竞节目与赛事视觉。','pgc_collage'],
  tunnel:['40L 竞速 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','用 AE 制作速度感与纵深感，配合竞速玩法的模式入口。','tunnel'],
  tsd:['TSD 专项训练 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','将发光材质、方块运动与背景光轨组合成训练模式的循环动画。','tsd']
 };
@@ -32,7 +32,27 @@ const albums = {
  sea:['珠海来信 · 分镜',[['zhuhai_yunu','渔女捧起晨光'],['zhuhai_12frames','全片十二帧分镜总览']]],
  baby:['宝贝日常 · 角色与场景',[['baby_scene','室内乐园全景'],['baby_sensen','森森的角色三视图'],['baby_cat','小猫豆丁'],['baby_char','妈妈的服装与造型'],['baby_dad','爸爸的角色三视图'],['baby_dining','清晨的家庭餐厅'],['baby_room','夜灯下的儿童房'],['baby_beach','第四集的海边外景']]],
  guitu:['归途 · 短剧筹备',[['guitu_scene','剪辑工位与调色台'],['guitu_char','阿远的面部与全身设定'],['guitu_chen','陈主任的职场造型'],['guitu_lin','林慧的角色三视图'],['guitu_s01','开场的谈话室'],['guitu_s04','主任办公室'],['guitu_s12','访谈演播棚'],['guitu_s10','日光下的街道']]],
- pgc:['电竞赛事与节目',[['pgc_collage','15 档电竞节目与赛事视觉']]]
+ pgc:['大型赛事、PGC 节目与政务联播',[
+  ['pgc_01','2021 LPL 夏季赛《登场破万象》· 演播主 KV'],
+  ['pgc_02','2021 国家网络安全宣传周（番禺网信办 / 公安分局 × 虎牙）政务联播 KV'],
+  ['pgc_03','英雄联盟手游《战神杯》先锋邀请赛 · 赛事主 KV'],
+  ['pgc_04','《天涯明月刀手游·剑荡八荒》演播厅解说席视觉包装'],
+  ['pgc_05','2020 LPL / LCK 季中杯（MSC）· 赛事循环 KV'],
+  ['pgc_06','LPL 季后赛《虎牙观赛场》· 官方观赛场主 KV'],
+  ['pgc_07','《云顶之弈·光明与黑暗》首席设计师（Riot Mort）独家解读直播 KV'],
+  ['pgc_08','云顶之弈《神棋之战·第五季》光明与黑暗传说对决 KV'],
+  ['pgc_09','虎牙竞速月《QQ 飞车平台挑战赛》· 赛事主 KV'],
+  ['pgc_10','火影忍者手游《超影之巅·大师赛》虎牙联赛总决赛主 KV'],
+  ['pgc_11','火影忍者手游《超影之巅·大师赛》直播循环纯净版 KV'],
+  ['pgc_12','首届虎牙王者荣耀 SOLO 赛《诸神争霸》· 赛事主 KV'],
+  ['pgc_13','MDNF《虎牙武尊杯》· 赛事直播间主 KV'],
+  ['pgc_14','《联盟键盘侠》PGC 栏目演播厅等待画面包装'],
+  ['pgc_15','《黎明觉醒》超级游戏人策划面对面 · 直播专题 KV'],
+  ['pgc_16','狼人杀《红狼杯》主播对抗赛 · 赛事主 KV'],
+  ['pgc_17','《街头霸王》格斗赛事专题 · 直播主 KV'],
+  ['pgc_18','《数码宝贝：新世纪》官方直播专题 KV'],
+  ['pgc_collage','15 档 PGC 电竞栏目与自办赛事 Logo 合集']
+ ]]
 };
 const chapter = [[0,'sea'],[6.5,'girl'],[10,'mom'],[11.5,'baby'],[14,'yang'],[15.5,'zhang'],[17,'yang'],[18,'yin'],[19.5,'vaccine'],[21,'lung'],[22.5,'dance'],[26,'tunnel'],[27.5,'tsd'],[28.5,'sea']];
 const header=$('#header'), nav=$('#nav'), menu=$('#menu');
@@ -96,10 +116,11 @@ sound.onclick=()=>{music=!music;syncMusic()};
 document.addEventListener('visibilitychange',syncMusic);
 // The editing timeline is one long strip. Dragging the strip and scrubbing the ruler both work.
 const line=$('.timeline'), strip=$('.strip'), filmWindow=$('.film-window'), ticks=$('.ticks'), moving=$('#moving');
-const frames=[['guitu','guitu_s12'],['sea','sails'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['game','tsd'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang']];
+const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','tsd'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang']];
 const frameHTML=frames.map(([id,cover],i)=>{
- const title=id==='guitu'?'归途 · 场景设定':films[id][0];
- return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-label">'+icon(id==='guitu'?'stack':'play')+title+'</span></button>';
+ const isAlbum=id==='guitu'||id==='pgc';
+ const title=id==='guitu'?'归途 · 场景设定':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):films[id][0];
+ return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-label">'+icon(isAlbum?'stack':'play')+title+'</span></button>';
 }).join('');
 strip.innerHTML=frameHTML.repeat(3);
 ticks.innerHTML=Array.from({length:24},(_,i)=>'<div><span>00:'+pad(Math.floor(i*3/60))+':'+pad(i*3%60)+'</span></div>').join('');
@@ -184,7 +205,7 @@ window.addEventListener('pointercancel',stopDrag);
 strip.onclick=e=>{
  const b=e.target.closest('.frame');if(!b||(press&&e.detail))return;
  const [id,cover]=frames[Number(b.dataset.slot)];
- if(id==='guitu')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
+ if(id==='guitu'||id==='pgc')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
  else playFilm(id,library);
 };
 filmWindow.addEventListener('wheel',e=>{
@@ -274,10 +295,10 @@ function linkButton(name,fn,ico='play'){
  const b=document.createElement('button');b.type='button';b.innerHTML=icon(ico)+name;b.onclick=fn;related.append(b);return b;
 }
 function playFilm(id,queue){
+ if(id==='pgc'){showAlbum('pgc',0);return}
  album='';playlist=queue?.includes(id)?queue:[id];position=playlist.indexOf(id);
  const [title,,,sub,text,cover,media]=films[id];
  openViewer(title,sub,text);
- if(id==='pgc'){showPicture('pgc_collage',title);return}
  const v=document.createElement('video');
  v.controls=true;v.playsInline=true;v.setAttribute('aria-label',title);
  v.poster=url(cover);
@@ -314,7 +335,8 @@ function showPicture(id,caption){
 function showAlbum(id,index=0){
  album=id;position=Math.max(0,index);
  const [title,items]=albums[id];const [img,caption]=items[position];
- openViewer(title,caption,'');showPicture(img,caption);
+ const hint=id==='pgc'?'点击画面可放大查看细节，支持键盘左右方向键或下方箭头切换全部 '+items.length+' 张直播与赛事视觉。':'';
+ openViewer(title,caption,hint);showPicture(img,caption);
  if(films[id]&&id!=='pgc')linkButton('播放作品',()=>playFilm(id,library));
 }
 function navigate(step){
@@ -491,7 +513,7 @@ const cv={
  jobs:[
   ['2026.09 — 至今','AIGC 创作与独立开发','独立制作城市宣传片《珠海来信》和四集 3D 动画《宝贝日常》，筹备写实短剧《归途》。','开发医学访谈字幕校对和长视频拆条工具，也独立完成了竞技训练游戏与个人作品集网站。'],
   ['2025.07 — 2026.09','广东省呼吸与健康学会','负责《南山科普说》《疫去安来》《睿呼吸早行动》《岭航行动》等栏目的布景拍摄、剪辑、视觉包装和字幕校对。对接郑劲平、杨子峰、张文宏等专家，参与钟南山院士配套科普影片剪辑。','搭建 MG 动画工程模板和质检流程，独立制作慢阻肺、疫苗、流感与小儿哮喘系列科普内容，尝试用 AI 制作医学微电影。'],
-  ['2017.07 — 2022.12','虎牙直播','编导并制作《王者秘笈》《吃鸡切克闹》《云顶之巅》等主播教学栏目，负责访谈、游戏试玩和宣传片制作。','担任直播节目与大型赛事项目经理，从布景拍摄、现场导播到字幕和推流，协调内外团队完成开播。'],
+  ['2017.07 — 2022.12','虎牙直播','编导并制作王者荣耀《王者秘笈》、和平精英《吃鸡切克闹》、云顶之弈《云顶之巅》等主播教学栏目，统筹主播访谈、游戏试玩与宣传片制作。','担任大型直播节目与自办赛事 PM，统筹 2021 LPL 夏季赛/季后赛虎牙观赛场、2020 MSC 季中杯、英雄联盟手游《战神杯》、云顶之弈《神棋之战》及设计师独家专访、天涯明月刀《剑荡八荒》、QQ 飞车平台挑战赛等十余档 PGC 节目与视觉包装，并承接 2021 国家网络安全宣传周政务联播；全流程把控布景拍摄、现场导播、字幕与推流执行。'],
   ['2016.03 — 2017.03','娱加娱乐传媒','担任千万粉丝主播骚男的专属后期，负责教学、对局集锦和娱乐三类栏目，从脚本策划到特效调色独立完成。视频平均播放量达 80 万。'],
   ['2014.02 — 2016.03','YY 欢聚时代','独立制作手游电竞综艺，撰写脚本、协调演员、组织拍摄和剪辑，同时制作 MG 动画、访谈和游戏资讯。'],
   ['2013.03 — 2014.02','星游 SCNTV 传媒','主导百期游戏资讯 MG 栏目《东周刊》，单期平均播放量超过 100 万。参与英雄联盟与 Dota 2 线下赛事策划。'],
