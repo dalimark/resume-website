@@ -215,6 +215,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
    cover: 'studio-sim-cover.jpg',
    href: isLocal ? './studio-sim/index.html' : '/threejs/studio-sim',
    displayUrl: 'jumkkk.com/threejs/studio-sim',
+   cta: '进入 3D 演播厅体验',
+   opsHint: '取景器内支持拖拽摇移与滚轮变焦',
    shortcuts: [
     ['拖拽 / 单击', '从左侧器材库放置设备'],
     ['左 / 右 / 滚轮', '旋转 / 平移 / 缩放舞台'],
@@ -222,6 +224,28 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
     ['1 / 2 / 3', '总控 / 全屏取景 / 多机'],
     ['H', '显示 / 隐藏辅助线'],
     ['D / Del', '复制 / 删除 · Esc 退出']
+   ]
+  },
+  {
+   id: 'train-track-sandbox',
+   num: '02',
+   status: 'LIVE · 3D WEBGL',
+   category: '3D 亲子沙盘 · 北欧木质玩具',
+   date: '2026.12',
+   title: '小小木轨列车 — 3D 木质轨道搭建沙盘',
+   lead: '按真实 BRIO / IKEA 木轨 1:1 比例建模的 3D 列车沙盘。支持 17 种木质轨道与互动机关、12 种小镇摆件及 5 大世界主题切换，支持口令与链接跨设备分享存档。',
+   cover: 'train-track-cover.jpg',
+   href: isLocal ? './train-track-sandbox/index.html' : '/threejs/train-track-sandbox',
+   displayUrl: 'jumkkk.com/threejs/train-track-sandbox',
+   cta: '进入木轨沙盘体验',
+   opsHint: '支持桌面端拖拽与平板触屏「点哪放哪」',
+   shortcuts: [
+    ['拖拽 / 单击', '木轨自动磁吸或一键接龙'],
+    ['点红色扳手', '切换左右分叉道岔方向'],
+    ['沙盘 / 火车 / 跟拍', '顶部切换三种观车视角'],
+    ['右侧 5 大主题', '阳光 / 樱花 / 秋日 / 冰雪 / 星夜'],
+    ['底部操控台', '调速 / 嘟嘟鸣笛 / 换车厢'],
+    ['口令存取', '复制 TRAIN1 口令跨设备还原']
    ]
   }
  ];
@@ -244,14 +268,14 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
      <h3>${p.title}</h3>
      <p class="exp-lead">${p.lead}</p>
      <div class="ops-box">
-      <div class="ops-head"><span>CONTROLS · 操作说明</span><small>取景器内支持拖拽摇移与滚轮变焦</small></div>
+      <div class="ops-head"><span>CONTROLS · 操作说明</span><small>${p.opsHint || ''}</small></div>
       <div class="shortcuts">
        ${p.shortcuts.map(([k, l]) => `<span class="kbd"><code>${k}</code><span>${l}</span></span>`).join('')}
       </div>
      </div>
      <div class="exp-actions">
       <a class="pill accent" href="${p.href}" target="_blank" rel="noopener">
-       <svg class="icon"><use href="#cube"/></svg>进入 3D 演播厅体验
+       <svg class="icon"><use href="#cube"/></svg>${p.cta || '进入 3D 体验'}
        <svg class="icon"><use href="#arrow-up-right"/></svg>
       </a>
       <a class="pill ghost" href="${p.href}">当前窗口打开</a>
