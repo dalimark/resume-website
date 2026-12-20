@@ -115,12 +115,11 @@ document.addEventListener('visibilitychange',syncMusic);
 // The editing timeline is one long strip. Dragging the strip and scrubbing the ruler both work.
 const line=$('.timeline'), strip=$('.strip'), filmWindow=$('.film-window'), ticks=$('.ticks'), moving=$('#moving');
 const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','sprint'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang'],['flu','flu'],['yin','yin'],['lung','lung']];
-const wfIds=new Set(['sea','guitu','baby','edit','game']);
 const frameHTML=frames.map(([id,cover],i)=>{
- const isWf=wfIds.has(id);
+ const isWf=id==='guitu';
  const isAlbum=id==='pgc';
  const ico=isWf?'nodes':isAlbum?'stack':'play';
- const title=id==='guitu'?'归途 · 完整工作流':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):isWf?(films[id][0]+' · 工作流'):films[id][0];
+ const title=id==='guitu'?'归途 · 完整工作流':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):films[id][0];
  return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-type" aria-hidden="true">'+icon(ico)+'</span><span class="frame-label">'+icon(ico)+title+'</span></button>';
 }).join('');
 strip.innerHTML=frameHTML.repeat(3);
@@ -215,7 +214,7 @@ strip.onclick=e=>{
  const b=e.target.closest('.frame');if(!b||(press&&e.detail))return;
  timelineTrigger=b;
  const [id,cover]=frames[Number(b.dataset.slot)];
- if(wfIds.has(id))openWorkflow(id);
+ if(id==='guitu')openWorkflow('guitu');
  else if(id==='pgc')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
  else playFilm(id);
 };
@@ -306,8 +305,9 @@ function openViewer(title,sub,desc){
  }
  viewer.scrollTop=0;
 }
-function linkButton(name,fn,ico='play'){
- const b=document.createElement('button');b.type='button';b.innerHTML=icon(ico)+name;b.onclick=fn;related.append(b);return b;
+const filmToWf={sea:'sea',baby:'baby',game:'game',tunnel:'game',tsd:'game',yang:'edit',zhang:'edit'};
+function linkButton(name,fn,ico='play',primary=false){
+ const b=document.createElement('button');b.type='button';if(primary)b.className='primary-act';b.innerHTML=icon(ico)+name;b.onclick=fn;related.append(b);return b;
 }
 function playFilm(id,queue){
  if(id==='pgc'){showAlbum('pgc',0);return}
@@ -324,6 +324,16 @@ function playFilm(id,queue){
   const a=document.createElement('a');a.href=v.src;a.textContent='视频未能加载，打开 MP4 文件';a.target='_blank';a.rel='noopener';related.append(a);
  };
  display.append(v);v.play().catch(()=>{});
+ const wfKey=filmToWf[id];
+ if(wfKey&&!$('#wfModal')?.open){
+  linkButton('查看完整工作流',()=>{
+   const keepStrip=timelineTrigger;
+   timelineTrigger=null;
+   viewer.close();
+   timelineTrigger=keepStrip;
+   openWorkflow(wfKey);
+  },'nodes',true);
+ }
  if(albums[id])linkButton(id==='sea'?'查看分镜':'角色与场景',()=>showAlbum(id),'stack');
  if(gameSet.includes(id)&&queue!==gameSet)linkButton('浏览游戏动效',()=>playFilm('tunnel',gameSet),'stack');
  if(gameSet.includes(id))v.loop=id!=='game';
@@ -507,7 +517,7 @@ $$('.lab-row').forEach((row,i)=>{
  if(id==='edit'){add('观看完整工作流',()=>openWorkflow('edit'),'nodes',true);add('看落地访谈作品',()=>playFilm('yang',inGroup('科普访谈')),'play')}
  if(id==='game'){add('全屏看 53 秒真机回放',()=>playFilm('game',gameSet),'play',true);add('观看完整工作流',()=>openWorkflow('game'),'nodes')}
 });
-openLab(0);
+moveStage();labPreview('sea',0);
 // Interactive LibTV-style Node Workflow Viewer (5 AI Lab projects)
 const wfModal=$('#wfModal'), wfViewport=$('#wfViewport'), wfStage=$('#wfStage'), wfWires=$('#wfWires'), wfNodes=$('#wfNodes'), wfZoomVal=$('#wfZoomVal');
 const workflows={
