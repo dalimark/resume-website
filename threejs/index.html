@@ -75,37 +75,24 @@ main{flex:1;padding:clamp(40px,5.2vw,68px) 0 clamp(64px,7vw,96px)}
 .idx-tag{background:#121210cf;color:#d6d5ce;border:1px solid #ffffff1c;padding:6px 11px;border-radius:99px;font:600 .72rem/1 var(--mono)}
 .media-launch{position:absolute;left:16px;bottom:16px}
 
-.exp-info{padding:28px 30px;display:flex;flex-direction:column;gap:16px}
+.exp-info{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
 .exp-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .exp-kicker span{font:600 .72rem/1 var(--mono);letter-spacing:.08em;color:var(--orange);text-transform:uppercase}
 .exp-kicker small{font:500 .72rem/1 var(--mono);color:#97968e}
-.exp-info h3{font-size:clamp(1.45rem,2.1vw,1.95rem);font-weight:720;line-height:1.25;letter-spacing:-.02em;color:#fff}
-.exp-lead{font-size:.94rem;color:#c7c6bf;line-height:1.78}
-.tech-row{display:flex;flex-wrap:wrap;gap:7px}
-.tech-row span{font:500 .74rem/1.3 var(--mono);color:#e4e3dc;background:#2a2a26;border:1px solid #3f3f39;padding:5px 10px;border-radius:7px}
-.exp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:6px}
-.exp-actions .pill{min-height:46px;padding:0 22px;font-size:.93rem}
+.exp-info h3{font-size:clamp(1.38rem,1.95vw,1.82rem);font-weight:720;line-height:1.25;letter-spacing:-.02em;color:#fff}
+.exp-lead{font-size:.91rem;color:#c7c6bf;line-height:1.72}
+.ops-box{background:#161614;border:1px solid var(--dark-line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:9px}
+.ops-head{display:flex;align-items:center;justify-content:space-between;font:600 .72rem/1 var(--mono);color:#a5a49c;letter-spacing:.06em}
+.ops-head span{color:var(--orange)}
+.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kbd{display:flex;align-items:center;gap:7px;font-size:.77rem;color:#d6d5ce;background:#22221f;border:1px solid #353530;padding:6px 9px;border-radius:8px;min-width:0}
+.kbd code{font:700 .71rem/1 var(--mono);color:var(--orange);white-space:nowrap}
+.kbd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:auto;padding-top:4px}
+.exp-actions .pill{min-height:44px;padding:0 20px;font-size:.9rem}
 .exp-actions .pill.ghost{border-color:#4b4b44;color:#efeee8;background:#262622}
-
-/* Feature Matrix inside dark card */
-.exp-body{border-top:1px solid var(--dark-line);padding:24px 30px 26px;background:#171715}
-.exp-subbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.exp-subbar strong{font-size:.92rem;font-weight:650;color:#f3f2ec}
-.exp-subbar span{font:500 .74rem/1.3 var(--mono);color:#97968e}
-.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.feat-item{background:var(--dark-card);border:1px solid var(--dark-line);border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;gap:6px}
-.feat-item small{font:600 .7rem/1 var(--mono);color:var(--orange);letter-spacing:.08em}
-.feat-item b{font-size:.92rem;font-weight:650;color:#fff;line-height:1.35}
-.feat-item p{font-size:.82rem;color:#b8b7b0;line-height:1.6}
-
-/* Presets & Shortcuts Footer Strip */
-.exp-meta-strip{margin-top:16px;padding-top:16px;border-top:1px dashed #33332d;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.shortcuts label{font:600 .72rem/1 var(--mono);color:#9a9991;margin-right:4px}
-.kbd{display:inline-flex;align-items:center;gap:5px;font-size:.77rem;color:#d6d5ce;background:#252521;border:1px solid #3a3a34;padding:4px 9px;border-radius:7px}
-.kbd code{font:700 .72rem/1 var(--mono);color:var(--orange)}
-.url-chip{font:500 .76rem/1 var(--mono);color:#a8a7a0}
-.url-chip a{color:#f2f1ec;text-decoration:underline;text-underline-offset:4px}
+.url-chip{font:500 .74rem/1.3 var(--mono);color:#97968e;width:100%}
+.url-chip a{color:#e6e5de;text-decoration:underline;text-underline-offset:4px}
 
 /* Upcoming Slot */
 .next-slot{border:1.5px dashed #c8c7be;border-radius:20px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#f3f2ec;flex-wrap:wrap}
@@ -130,7 +117,6 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
  .hero-inner{grid-template-columns:1fr;gap:22px}
  .exp-top{grid-template-columns:1fr}
  .exp-media{border-right:0;border-bottom:1px solid var(--dark-line);aspect-ratio:16/10;min-height:0}
- .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
  .nav{height:66px}
@@ -138,8 +124,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
  .hero-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
  .stat-box{padding:11px 12px}
  .stat-box b{font-size:1.15rem}
- .exp-info,.exp-body{padding:20px 18px}
- .feat-grid{grid-template-columns:1fr}
+ .exp-info{padding:20px 18px}
+ .shortcuts{grid-template-columns:1fr}
  .next-slot{padding:18px}
 }
 </style>
@@ -225,26 +211,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
    category: '3D 交互实验 · 虚拟演播室',
    date: '2026.12',
    title: 'StudioSim — 虚拟演播室机位与布光模拟器',
-   lead: '纯前端 3D 演播室机位与布光模拟器。在浏览器里自由摆放摄像机、镜头、灯具、提词板与背景墙，实时预览多机位取景画面与光影效果，并支持导出线下场地施工单与 JSON 场景存档。',
+   lead: '纯前端 3D 演播室机位与布光模拟器。自由摆放多款机身/镜头、物理灯具、提词板与背景墙，实时监看多机位取景与光影，并支持导出施工单与 JSON 存档。',
    cover: 'studio-sim-cover.jpg',
    href: isLocal ? './studio-sim/index.html' : '/threejs/studio-sim',
    displayUrl: 'jumkkk.com/threejs/studio-sim',
-   tags: ['Three.js 0.176', 'React 19', 'TypeScript', 'WebGL 多机位', '实时布光'],
-   features: [
-    ['01 · 搭建与操纵', '拖拽放置 + 3D 操纵杆', '左侧器材库支持直接拖拽到地面或点击添加，选中后可用 3D 操纵杆移动/旋转，也支持俯视图切换与右侧精确数值微调。'],
-    ['02 · 机位与镜头', '7 款机身 × 9 款镜头切换', '内置 A7M5 / FX3 / R5 II / Z8 / 富士 X-H2S (1.5×) 等机身与多款定焦/变焦镜头，切换时 3D 模型与实时视野角度同步变化。'],
-    ['03 · 多机位监看', '画中画 / 全屏取景 / 多机分割', '右下角画中画实时刷新当前机位画面；全屏取景带安全框与时间码，支持画面内直接拖拽摇移云台和滚轮无级变焦。'],
-    ['04 · 物理布光', '4 类灯具 · 色温与吊装切换', '包含平板灯、菲涅尔聚光灯、八角柔光箱与 RGB 灯管，支持 2700K–8000K 色温、RGB 滤色、实时阴影及落地架/顶桁架吊装切换。'],
-    ['05 · 场景与道具', '5 套预设 + 实时提词板', '自带双人访谈、暗面播客、桌面带货、绿幕站播与空白棚预设；提词板支持实时输入文稿显示在 3D 屏幕上，可切坐姿/站姿替身。'],
-    ['06 · 存档与导出', '施工单导出 + JSON 读写', '自动保存至浏览器本地缓存，支持一键生成并复制 Markdown 场地与灯光施工单，也可导出/导入 JSON 方案文件。']
-   ],
    shortcuts: [
-    ['左键 / 右键 / 滚轮', '旋转 / 平移 / 缩放舞台'],
-    ['W / E', '移动 / 旋转设备'],
-    ['1 / 2 / 3', '总控 / 全屏取景 / 多机监看'],
-    ['H', '辅助线开关'],
-    ['D / Del', '复制 / 删除'],
-    ['Esc', '退出取景 / 取消选中']
+    ['拖拽 / 单击', '从左侧器材库放置设备'],
+    ['左 / 右 / 滚轮', '旋转 / 平移 / 缩放舞台'],
+    ['W / E', '移动 / 旋转选中物体'],
+    ['1 / 2 / 3', '总控 / 全屏取景 / 多机'],
+    ['H', '显示 / 隐藏辅助线'],
+    ['D / Del', '复制 / 删除 · Esc 退出']
    ]
   }
  ];
@@ -266,30 +243,20 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
      <div class="exp-kicker"><span>${p.category}</span><small>${p.date}</small></div>
      <h3>${p.title}</h3>
      <p class="exp-lead">${p.lead}</p>
-     <div class="tech-row">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+     <div class="ops-box">
+      <div class="ops-head"><span>CONTROLS · 操作说明</span><small>取景器内支持拖拽摇移与滚轮变焦</small></div>
+      <div class="shortcuts">
+       ${p.shortcuts.map(([k, l]) => `<span class="kbd"><code>${k}</code><span>${l}</span></span>`).join('')}
+      </div>
+     </div>
      <div class="exp-actions">
       <a class="pill accent" href="${p.href}" target="_blank" rel="noopener">
        <svg class="icon"><use href="#cube"/></svg>进入 3D 演播厅体验
        <svg class="icon"><use href="#arrow-up-right"/></svg>
       </a>
       <a class="pill ghost" href="${p.href}">当前窗口打开</a>
+      <div class="url-chip">直达：<a href="${p.href}" target="_blank" rel="noopener">${p.displayUrl}</a></div>
      </div>
-    </div>
-   </div>
-   <div class="exp-body">
-    <div class="exp-subbar">
-     <strong>核心功能模块</strong>
-     <span>100% 客户端 WebGL 实时渲染 · 支持桌面端与移动端</span>
-    </div>
-    <div class="feat-grid">
-     ${p.features.map(([k, t, d]) => `<div class="feat-item"><small>${k}</small><b>${t}</b><p>${d}</p></div>`).join('')}
-    </div>
-    <div class="exp-meta-strip">
-     <div class="shortcuts">
-      <label>快捷键</label>
-      ${p.shortcuts.map(([k, l]) => `<span class="kbd"><code>${k}</code>${l}</span>`).join('')}
-     </div>
-     <div class="url-chip">直达链接：<a href="${p.href}" target="_blank" rel="noopener">${p.displayUrl}</a></div>
     </div>
    </div>
   </article>
