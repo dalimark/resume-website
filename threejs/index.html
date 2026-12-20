@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
-<meta name="description" content="梁铭健 JUMK · Three.js 3D 创意实验室。收录自研 WebGL / Three.js 交互作品，包含 StudioSim 虚拟演播室机位与布光模拟器。">
+<meta name="description" content="JUMK Three.js 3D 创意实验室。收录自研 Three.js / WebGL 互动小实验与 3D 网页作品。">
 <title>JUMK Three.js Lab — 3D 创意实验室</title>
 <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
 <style>
@@ -179,7 +179,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
   <div>
    <div class="eyebrow"><span></span>THREE.JS · WEBGL CREATIVE SANDBOX</div>
    <h1>3D 创意<em>实验室</em></h1>
-   <p class="hero-desc">用来沉淀和上线各种 Three.js / WebGL 互动创意与实战工具——把 15 年演播厅统筹、摄影布光与视觉设计的真实经验，变成浏览器里即开即玩的 3D 应用。</p>
+   <p class="hero-desc">随手收录各种 Three.js / WebGL 脑洞与 3D 互动小实验，打开浏览器就能直接体验。</p>
   </div>
   <div class="hero-stats" aria-label="实验室概览">
    <div class="stat-box"><b id="statCount">01<em>+</em></b><small>已上线 3D 项目</small></div>
@@ -222,28 +222,29 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
    id: 'studio-sim',
    num: '01',
    status: 'LIVE · 3D WEBGL',
-   category: '广电演播预演工具 · 3D 虚拟演播室',
+   category: '3D 交互实验 · 虚拟演播室',
    date: '2026.12',
    title: 'StudioSim — 虚拟演播室机位与布光模拟器',
-   lead: '面向导演、灯光师与直播间搭建团队的纯前端 3D 预演工具。在正式搭棚前即可在浏览器里自由摆放机位、镜头、专业灯具、提词板与背景幕墙，实时监看多机位真实取景与光影，并一键导出可直接指导线下搭棚的「实景复刻施工单」。',
+   lead: '纯前端 3D 演播室机位与布光模拟器。在浏览器里自由摆放摄像机、镜头、灯具、提词板与背景墙，实时预览多机位取景画面与光影效果，并支持导出线下场地施工单与 JSON 场景存档。',
    cover: 'studio-sim-cover.jpg',
    href: isLocal ? './studio-sim/index.html' : '/threejs/studio-sim',
    displayUrl: 'jumkkk.com/threejs/studio-sim',
-   tags: ['Three.js 0.176', 'React 19', 'TypeScript', '多视口实时监看', 'PCFSoft 物理布光', '单文件零依赖'],
+   tags: ['Three.js 0.176', 'React 19', 'TypeScript', 'WebGL 多机位', '实时布光'],
    features: [
-    ['01 · 相机与镜头库', '7 款机身 × 9 款镜头真实 FOV', '支持 Sony A7M5 / FX3 / Canon R5 II / Nikon Z8 / 富士 X-H2S (APS-C 1.5×) 与 GM 定焦/变焦镜头热切换，3D 外观与取景视场实时联动。'],
-    ['02 · 多机位导播监看', 'PiP 画中画 + 全屏 HUD + 分割监看', '单 WebGLRenderer 多视口实时渲染，支持 60fps 悬浮 PGM 监视器、红灯 Tally / SMPTE 时间码安全框，及取景框内直接摇移与滚轮变焦。'],
-    ['03 · 演播物理布光', '4 类灯具 · 2700K–8000K · 桁架吊装', '内置 LED 平板、菲涅尔聚光灯、八角柔光箱与 RGB 氛围灯管；支持真实色温、RGB 滤色与 4.65m 顶桁架吊装切换，彻底杜绝灯架穿帮。'],
-    ['04 · 5 套实拍预设', '0 遮挡 0 穿帮数学校验', '内置旗舰双人访谈棚、电影暗面播客棚、电商带货双机位棚、XR 绿幕站播抠像棚与空白棚，开箱即可直接演练或微调。'],
-    ['05 · 道具与提词系统', '低位实时提词板 + 坐/站受光替身', '支持实时编辑 3D 提词屏文稿、切换坐姿(1.24m)/站姿(1.64m)受光替身检验伦勃朗光与头顶留白，配 5 种宽幅演播背景墙。'],
-    ['06 · 线下施工交付', '一键导出实景复刻施工单', '自动测算线下最小场地长宽高，汇总机位坐标/焦段/倾角与灯光施工表，自动校验绿幕防溢色距离并支持 Markdown 一键复制与 JSON 存档。']
+    ['01 · 搭建与操纵', '拖拽放置 + 3D 操纵杆', '左侧器材库支持直接拖拽到地面或点击添加，选中后可用 3D 操纵杆移动/旋转，也支持俯视图切换与右侧精确数值微调。'],
+    ['02 · 机位与镜头', '7 款机身 × 9 款镜头切换', '内置 A7M5 / FX3 / R5 II / Z8 / 富士 X-H2S (1.5×) 等机身与多款定焦/变焦镜头，切换时 3D 模型与实时视野角度同步变化。'],
+    ['03 · 多机位监看', '画中画 / 全屏取景 / 多机分割', '右下角画中画实时刷新当前机位画面；全屏取景带安全框与时间码，支持画面内直接拖拽摇移云台和滚轮无级变焦。'],
+    ['04 · 物理布光', '4 类灯具 · 色温与吊装切换', '包含平板灯、菲涅尔聚光灯、八角柔光箱与 RGB 灯管，支持 2700K–8000K 色温、RGB 滤色、实时阴影及落地架/顶桁架吊装切换。'],
+    ['05 · 场景与道具', '5 套预设 + 实时提词板', '自带双人访谈、暗面播客、桌面带货、绿幕站播与空白棚预设；提词板支持实时输入文稿显示在 3D 屏幕上，可切坐姿/站姿替身。'],
+    ['06 · 存档与导出', '施工单导出 + JSON 读写', '自动保存至浏览器本地缓存，支持一键生成并复制 Markdown 场地与灯光施工单，也可导出/导入 JSON 方案文件。']
    ],
    shortcuts: [
-    ['W / E', '移动 / 旋转'],
-    ['1 / 2 / 3', '总控 / 取景 / 多机'],
+    ['左键 / 右键 / 滚轮', '旋转 / 平移 / 缩放舞台'],
+    ['W / E', '移动 / 旋转设备'],
+    ['1 / 2 / 3', '总控 / 全屏取景 / 多机监看'],
     ['H', '辅助线开关'],
     ['D / Del', '复制 / 删除'],
-    ['滚轮', '视角缩放 / 镜头变焦']
+    ['Esc', '退出取景 / 取消选中']
    ]
   }
  ];
@@ -299,8 +300,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
   <div class="next-slot">
    <div class="next-slot-left">
     <small>PROJECT ${nextNum} · IN PROGRESS</small>
-    <strong>更多 Three.js 创意实验持续孵化中</strong>
-    <p>后续新的 3D 场景、Shader 交互与广电可视化工具都将统一收录在此实验室。</p>
+    <strong>更多 3D 脑洞陆续上新中</strong>
+    <p>后面做出的各种 Three.js 小玩意与交互实验都会随手丢进这里。</p>
    </div>
    <span class="next-slot-tag">COMING SOON</span>
   </div>
