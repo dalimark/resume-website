@@ -340,7 +340,25 @@ dialog.wf-dialog[open]{display:flex}
 .kind-char .wf-node-kind{color:#6cc2ff;background:#6cc2ff1a;border:1px solid #6cc2ff40}
 .kind-scene .wf-node-kind{color:#52d69b;background:#52d69b1a;border:1px solid #52d69b40}
 .kind-process .wf-node-kind{color:#c09bff;background:#c09bff1a;border:1px solid #c09bff40}
+.kind-tools{border-style:dashed;border-color:#4d4c45;background:#1a1a18}
+.kind-tools .wf-node-head{background:#21211e}
+.kind-tools .wf-node-kind{color:#ff9c73;background:#ff602618;border:1px solid #ff602648}
 .kind-output .wf-node-kind{color:#fff;background:var(--orange);border:1px solid var(--orange)}
+.wf-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wf-apps.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wf-app-item{display:flex;flex-direction:column;align-items:center;gap:5px}
+.wf-app-ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font:700 .86rem/1 Arial,sans-serif;letter-spacing:-.04em;box-shadow:inset 0 1px 1px #ffffff33,0 4px 10px #00000055;border:1px solid #ffffff1c;position:relative;overflow:hidden}
+.wf-app-ico svg{width:22px;height:22px;display:block}
+.wf-app-name{font:500 .66rem/1.15 var(--mono);color:#c2c1b9;text-align:center;white-space:nowrap}
+.app-ae{background:linear-gradient(145deg,#312969,#12102d);color:#a7a2ff;border-color:#7c75ff55}
+.app-pr{background:linear-gradient(145deg,#3e1966,#17092b);color:#ea77ff;border-color:#d86bff55}
+.app-ps{background:linear-gradient(145deg,#083a61,#001d36);color:#31a8ff;border-color:#31a8ff55}
+.app-dr{background:linear-gradient(145deg,#252836,#12131a);color:#fff;border-color:#ffffff2b}
+.app-c4d{background:linear-gradient(145deg,#194696,#0a1d42);color:#9cc2ff;border-color:#69a3ff55}
+.app-jy{background:linear-gradient(145deg,#2c2c30,#141416);color:#f5f5f2;border-color:#ffffff33}
+.app-py{background:linear-gradient(145deg,#223954,#111d2c);color:#ffd43b;border-color:#4b8bbe66}
+.app-xls{background:linear-gradient(145deg,#1f7646,#0f3d23);color:#e6ffef;border-color:#33c48155}
+.app-gd{background:linear-gradient(145deg,#254463,#122233);color:#7cc8ff;border-color:#478cbf66}
 .wf-node-body{padding:10px 12px 11px;display:flex;flex-direction:column;gap:8px}
 .wf-prompt-box{background:#141412;border:1px solid #2d2d28;border-radius:9px;padding:8px 10px;font-size:.76rem;line-height:1.56;color:#cecdc5;font-family:var(--mono),var(--sans)}
 .wf-desc{font-size:.78rem;line-height:1.55;color:#bcbcb4;margin:0}
@@ -357,6 +375,8 @@ dialog.wf-dialog[open]{display:flex}
 .wf-port{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#262622;border:2px solid #96948a;transform:translateY(-50%);pointer-events:none;transition:border-color .2s,background .2s,transform .2s;z-index:3}
 .wf-port.in{left:-6px}
 .wf-port.out{right:-6px}
+.wf-port.top{left:50%;top:-6px;transform:translateX(-50%)}
+.wf-port.bottom{left:50%;top:auto;bottom:-6px;transform:translateX(-50%)}
 .wf-node.active .wf-port,.wf-node.kind-output .wf-port{border-color:var(--orange);background:var(--orange)}
 .wf-dialog:focus{outline:none}
 .wf-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;background:#1e1e1b;border-top:1px solid #32322d;font-size:.8rem;color:#b2b1a8;flex-shrink:0;flex-wrap:wrap}
