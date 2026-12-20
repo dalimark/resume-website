@@ -10,8 +10,8 @@
 <link rel="canonical" href="https://jumkkk.com/">
 <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
 <link rel="preload" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/portrait.webp" as="image">
-<link rel="stylesheet" href="studio-bf13a1f11.css">
-<script defer src="studio-b1872c67c.js"></script>
+<link rel="stylesheet" href="studio-99bb3d60b.css">
+<script defer src="studio-819ac8145.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="library" width="0" height="0" aria-hidden="true">
@@ -36,6 +36,7 @@
  <symbol id="shine" viewBox="0 0 48 48"><path d="M24 0Q26 21 48 24 26 26 24 48 21 27 0 24 21 21 24 0Z" fill="currentColor"/></symbol>
  <symbol id="gridIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></symbol>
  <symbol id="listIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+ <symbol id="nodes" viewBox="0 0 24 24"><rect x="2.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="2.5" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="15" y="8.75" width="6.5" height="6.5" rx="1.6"/><path d="M9 7.25C12.2 7.25 11.8 12 15 12M9 16.75C12.2 16.75 11.8 12 15 12"/></symbol>
 </svg>
 <a class="skip" href="#works">跳至精选作品</a>
 <header id="header">
@@ -184,6 +185,32 @@
   </div>
  </div>
  <div id="related"></div>
+</dialog>
+<dialog id="wfModal" class="wf-dialog" aria-labelledby="wfTitle">
+ <div class="wf-top">
+  <div class="wf-title-group">
+   <span class="wf-badge">WORKFLOW CANVAS</span>
+   <h2 id="wfTitle">完整工作流</h2>
+  </div>
+  <div class="wf-tabs" id="wfTabs" role="tablist" aria-label="切换项目工作流"></div>
+  <div class="wf-tools">
+   <button type="button" class="wf-tool" id="wfOut" aria-label="缩小画布" title="缩小">−</button>
+   <span id="wfZoomVal">100%</span>
+   <button type="button" class="wf-tool" id="wfIn" aria-label="放大画布" title="放大">+</button>
+   <button type="button" class="wf-tool wf-fit" id="wfFit" aria-label="适应画面" title="适应画面">适应</button>
+   <button class="round" aria-label="关闭工作流" type="button" id="wfClose"><svg class="icon"><use href="#close"/></svg></button>
+  </div>
+ </div>
+ <div class="wf-viewport" id="wfViewport">
+  <div class="wf-stage" id="wfStage">
+   <svg class="wf-wires" id="wfWires" aria-hidden="true"></svg>
+   <div class="wf-nodes" id="wfNodes"></div>
+  </div>
+ </div>
+ <div class="wf-foot">
+  <span id="wfSummary"></span>
+  <span class="wf-hint">拖拽画布平移 · 滚轮/按钮缩放 · 悬停节点高亮上下游连线 · 点击图片或视频节点可高清预览</span>
+ </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript 浏览视频作品和履历详情。<a href="梁铭健-个人简历.pdf">查看 PDF 简历</a></noscript>

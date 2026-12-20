@@ -364,8 +364,11 @@ viewer.onclick=e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();
 };
 viewer.onclose=()=>{
- clearMedia();document.body.classList.remove('lock');syncMusic();
- const lv=$('#labScreen video');if(lv)lv.play().catch(()=>{});
+ clearMedia();
+ if(!$('#wfModal')?.open){
+  document.body.classList.remove('lock');syncMusic();
+  const lv=$('#labScreen video');if(lv)lv.play().catch(()=>{});
+ }
  if(timelineTrigger){holdStrip();timelineTrigger=null}
  lastTrigger?.focus({preventScroll:true});run();
 };
@@ -497,13 +500,319 @@ $$('.lab-row').forEach((row,i)=>{
  function add(text,func,symbol,primary=false){
   const b=document.createElement('button');b.type='button';if(primary)b.className='primary-act';b.innerHTML=icon(symbol)+text;b.onclick=func;controls.append(b);
  }
- if(id==='sea'){add('播放 30 秒成片',()=>playFilm('sea',library),'play',true);add('浏览十二帧与主视觉',()=>showAlbum('sea'),'stack')}
- if(id==='guitu')add('全屏浏览全部 8 张资产',()=>showAlbum('guitu'),'stack',true);
- if(id==='baby'){add('播放第 1 集成片',()=>playFilm('baby',library),'play',true);add('全屏浏览全部 8 张资产',()=>showAlbum('baby'),'stack')}
- if(id==='edit'){add('查看字幕校对流程',()=>labPreview('edit',0),'stack',true);add('查看 9 大拆条清单',()=>labPreview('edit',1),'stack');add('看落地访谈作品',()=>playFilm('yang',inGroup('科普访谈')),'play')}
- if(id==='game'){add('全屏看 53 秒真机回放',()=>playFilm('game',gameSet),'play',true);add('切看循环动效卡',()=>labPreview('game',1),'stack')}
+ if(id==='sea'){add('播放 30 秒成片',()=>playFilm('sea',library),'play',true);add('观看完整工作流',()=>openWorkflow('sea'),'nodes')}
+ if(id==='guitu')add('观看完整工作流',()=>openWorkflow('guitu'),'nodes',true);
+ if(id==='baby'){add('播放第 1 集成片',()=>playFilm('baby',library),'play',true);add('观看完整工作流',()=>openWorkflow('baby'),'nodes')}
+ if(id==='edit'){add('观看完整工作流',()=>openWorkflow('edit'),'nodes',true);add('看落地访谈作品',()=>playFilm('yang',inGroup('科普访谈')),'play')}
+ if(id==='game'){add('全屏看 53 秒真机回放',()=>playFilm('game',gameSet),'play',true);add('观看完整工作流',()=>openWorkflow('game'),'nodes')}
 });
 openLab(0);
+// Interactive LibTV-style Node Workflow Viewer (5 AI Lab projects)
+const wfModal=$('#wfModal'), wfViewport=$('#wfViewport'), wfStage=$('#wfStage'), wfWires=$('#wfWires'), wfNodes=$('#wfNodes'), wfTabs=$('#wfTabs'), wfZoomVal=$('#wfZoomVal');
+const workflows={
+ sea:{
+  tab:'珠海来信',
+  title:'《珠海来信（破弧版）》· Astra 6.3 三轮精修工作流',
+  summary:'<strong>核心链路：</strong>创意命题与首轮诊断 → 主视觉与 12 帧重构 → Astra 6.3 动态生成 + AE 精修 → 30 秒商用成片',
+  cols:['01 · 命题与诊断','02 · 视觉与分镜定调','03 · 动态生成与精修','04 · 商用成片'],
+  nodes:[
+   {id:'p1',col:0,kind:'prompt',badge:'PROMPT',title:'创意命题指令',prompt:'“以一封寄给珠海的信串联渔女、情侣路与日月贝，青绿金箔电影质感，拒绝单轮抽卡拼贴。”',chips:['城市宣传片','视觉锚点']},
+   {id:'p2',col:0,kind:'prompt',badge:'DIAGNOSIS',title:'首轮实测与破弧诊断',prompt:'“Astra 6.3 一句话直出节奏松散 → 拆解出『折扇 / 信封 / 海浪』破弧接力转场，启动三轮导演级打磨。”',chips:['Astra 6.3 实测','三轮重构']},
+   {id:'m1',col:1,kind:'scene',badge:'KEY VISUAL',title:'主视觉 · 渔女捧起晨光',img:'zhuhai_yunu',action:()=>showAlbum('sea',0),cta:'放大主视觉'},
+   {id:'m2',col:1,kind:'scene',badge:'STORYBOARD',title:'全片 12 帧分镜总览',img:'zhuhai_12frames',action:()=>showAlbum('sea',1),cta:'放大 12 帧'},
+   {id:'pr1',col:2,kind:'process',badge:'GENERATE',title:'Astra 6.3 逐镜动态生成',desc:'按 12 帧分镜精确控制运镜速度、海浪弧线与折扇/邮票接力转场节奏。',chips:['运镜控速','转场接力']},
+   {id:'pr2',col:2,kind:'process',badge:'POST SOP',title:'AE + DaVinci 后期精修',desc:'统一全片青绿胶片色温、消除文字局部变形、音效与字幕节奏卡点。',chips:['AE 精修','达芬奇调色']},
+   {id:'out',col:3,kind:'output',badge:'VIDEO',title:'成片 · 珠海来信（破弧版）',img:'sails',isVideo:true,action:()=>playFilm('sea',library),cta:'播放 00:30 成片',desc:'三轮打磨交付的高艺术水准城市艺术宣传片。'}
+  ],
+  edges:[['p1','m1'],['p1','m2'],['p2','m2'],['m1','pr1'],['m2','pr1'],['m1','pr2'],['m2','pr2'],['pr1','out'],['pr2','out']]
+ },
+ guitu:{
+  tab:'归途短剧',
+  title:'《归途》· 9:16 真人短剧双轨分镜与资产流',
+  summary:'<strong>核心链路：</strong>角色与场景 Prompt → 角色三视图卡 + 编号写实场景卡 → 双轨分镜 SOP 汇流 → 54 项视频生成管线',
+  cols:['01 · 提示词输入','02 · 角色卡 & 场景卡','03 · 双轨分镜 SOP','04 · 资产库总览'],
+  nodes:[
+   {id:'pc',col:0,kind:'prompt',badge:'CHAR',title:'角色定妆 Prompt（10 套）',prompt:'“30 岁资深剪辑师阿远，写实电影光影与皮肤纹理；正/侧/背三视图锁死五官、发型与职场着装一致性。”',chips:['三视图锁脸','10 套角色卡']},
+   {id:'ps',col:0,kind:'prompt',badge:'SCENE',title:'场景编号 Prompt（S01–S12）',prompt:'“现实主义实拍布光，9:16 竖屏构图安全区规范；按剪辑台、谈话室、办公室、演播棚与街景编号复用。”',chips:['9:16 构图','12 套写实场景']},
+   {id:'c1',col:1,kind:'char',badge:'CHARACTER',title:'主角 · 阿远三视图',img:'guitu_char',action:()=>showAlbum('guitu',1),cta:'放大三视图'},
+   {id:'c2',col:1,kind:'char',badge:'CHARACTERS',title:'配角 · 陈主任 & 林慧',pair:[['guitu_chen','陈主任',()=>showAlbum('guitu',2)],['guitu_lin','林慧',()=>showAlbum('guitu',3)]]},
+   {id:'s1',col:1,kind:'scene',badge:'SCENES A',title:'S00 剪辑台 & S01 谈话室',pair:[['guitu_scene','剪辑工位',()=>showAlbum('guitu',0)],['guitu_s01','谈话室',()=>showAlbum('guitu',4)]]},
+   {id:'s2',col:1,kind:'scene',badge:'SCENES B',title:'S04 办公室 & S10 街景',pair:[['guitu_s04','办公室',()=>showAlbum('guitu',5)],['guitu_s10','日光街道',()=>showAlbum('guitu',7)]]},
+   {id:'sop1',col:2,kind:'process',badge:'DIRECTOR',title:'导演读戏脚本（111 镜）',desc:'逐镜定义景别、演员调度、声音设计与 9:16 竖屏构图安全区，对齐影视工业拍片标准。',chips:['8 分钟全片','111 镜头']},
+   {id:'sop2',col:2,kind:'process',badge:'AI SHEET',title:'AI 提示词 Excel（54 任务）',desc:'把角色卡编号与场景卡编号精确映射到 54 个视频生成任务，避免抽卡跑偏。',chips:['54 视频任务','资产编号映射']},
+   {id:'out',col:3,kind:'output',badge:'DELIVERY',title:'筹备交付 · 演播棚定妆',img:'guitu_s12',action:()=>showAlbum('guitu',0),cta:'全屏浏览全部 8 张资产',desc:'已完成核心角色定妆、12 处场景定妆与完整双轨分镜表，进入动态生成阶段。'}
+  ],
+  edges:[['pc','c1'],['pc','c2'],['ps','s1'],['ps','s2'],['c1','sop1'],['c2','sop1'],['c1','sop2'],['c2','sop2'],['s1','sop1'],['s2','sop1'],['s1','sop2'],['s2','sop2'],['sop1','out'],['sop2','out']]
+ },
+ baby:{
+  tab:'宝贝日常',
+  title:'《宝贝日常》· 4 集 3D 连载动画资产复用流',
+  summary:'<strong>核心链路：</strong>角色与场景 Prompt + 声纹锁 → 角色三视图 & 编号场景卡 → 多图参考生视频 + AE 精修 → 4 集成片交付',
+  cols:['01 · 设定与提示词','02 · 角色卡 & 场景卡','03 · 动态生成与精修','04 · 连载成片'],
+  nodes:[
+   {id:'pc',col:0,kind:'prompt',badge:'VOICE',title:'角色 Prompt + 声纹锁',prompt:'“温润 3D 绘本渲染质感，固定『三回合平行重复』开场公式，一家四口提前绑定专属声纹参考音频。”',chips:['三回合公式','声纹克隆']},
+   {id:'ps',col:0,kind:'prompt',badge:'SCENE SPEC',title:'13+ 处编号场景规范',prompt:'“按居家、乐园、幼儿园、海边与早/晚时段统一色温光影，跨 4 集直接调用，人物光影不跑偏。”',chips:['跨集复用','色温统一']},
+   {id:'c1',col:1,kind:'char',badge:'HERO CHAR',title:'主角 · 森森 & 萌宠豆丁',pair:[['baby_sensen','森森三视图',()=>showAlbum('baby',1)],['baby_cat','小猫豆丁',()=>showAlbum('baby',2)]]},
+   {id:'c2',col:1,kind:'char',badge:'FAMILY',title:'家庭 · 妈妈 & 爸爸三视图',pair:[['baby_char','妈妈造型',()=>showAlbum('baby',3)],['baby_dad','爸爸三视图',()=>showAlbum('baby',4)]]},
+   {id:'s1',col:1,kind:'scene',badge:'SCENES A',title:'室内乐园 & 海边外景',pair:[['baby_scene','室内乐园',()=>showAlbum('baby',0)],['baby_beach','海边外景',()=>showAlbum('baby',7)]]},
+   {id:'s2',col:1,kind:'scene',badge:'SCENES B',title:'清晨餐厅 & 夜灯儿童房',pair:[['baby_dining','清晨餐厅',()=>showAlbum('baby',5)],['baby_room','儿童房',()=>showAlbum('baby',6)]]},
+   {id:'pr1',col:2,kind:'process',badge:'MULTI-REF',title:'多图参考动态分镜生成',desc:'将对应角色三视图与场景卡共同连线输入视频模型，确保不同集数下五官、着装与光影高度一致。',chips:['人物+场景锁死','4 集连载']},
+   {id:'pr2',col:2,kind:'process',badge:'AE POLISH',title:'声纹配音 + AE 逐帧精修',desc:'合成角色声纹对白与环境音效，在 AE 中修复局部穿帮与文字细节，统一全片调色交付。',chips:['声纹同步','AE 质检']},
+   {id:'out',col:3,kind:'output',badge:'EP01 VIDEO',title:'成片 · 宝贝日常 第 1 集',img:'baby',isVideo:true,action:()=>playFilm('baby',library),cta:'播放 01:42 成片',desc:'以真实家庭日常为蓝本独立完结 4 集 3D 连载动画。'}
+  ],
+  edges:[['pc','c1'],['pc','c2'],['ps','s1'],['ps','s2'],['c1','pr1'],['c2','pr1'],['s1','pr1'],['s2','pr1'],['c1','pr2'],['s1','pr2'],['pr1','out'],['pr2','out']]
+ },
+ edit:{
+  tab:'后期 Agent',
+  title:'后期剪辑 AI Agent · 医学字幕校对 v3 & 智能拆条流',
+  summary:'<strong>核心链路：</strong>原始访谈 SRT 双轨输入 → 离线三轮防幻觉质检 + Python 自动切段拆条 → 知识库沉淀与 9 大施工表 → 权威访谈成片',
+  cols:['01 · 原稿输入','02 · Agent 核心引擎','03 · 标准化交付物','04 · 实战成片'],
+  nodes:[
+   {id:'i1',col:0,kind:'prompt',badge:'INPUT A',title:'访谈原始 SRT + 医学大纲',prompt:'“导入专家口播粗转字幕与当期疾病/药名/机构清单；全离线运行，禁止联网臆造医学结论。”',chips:['全离线防幻觉','医学术语表']},
+   {id:'i2',col:0,kind:'prompt',badge:'INPUT B',title:'长访谈 SRT + Python 切段',prompt:'“srt_segments.py 按静默间隔自动切分语义段落，免去一线后期人工逐行听记找切点。”',chips:['Python 切段','跨机可移植']},
+   {id:'a1',col:1,kind:'process',badge:'AGENT V3',title:'字幕校对 Agent（三轮）',desc:'300 条滑窗逐轮核对：① 术语/剂量/同音错字 ② 无标点空格规范 ③ 去无实义语气词保留专家原口语。',chips:['300 条滑窗','保留原口语']},
+   {id:'a2',col:1,kind:'process',badge:'AGENT V1.0',title:'长视频智能拆条 Agent',desc:'按短视频叙事逻辑提炼高光卖点，严禁句中剪防画面跳点，并自动联动本地空镜素材库。',chips:['整句删减','空镜库联动']},
+   {id:'d1',col:2,kind:'scene',badge:'EXCEL KB',title:'人工裁决 + 知识库回流',desc:'存疑词条强制写入待确认表绝不跳过；人工裁决后输出最终版 SRT，生效词条自动沉淀进唯一知识库越用越准。',chips:['待确认.xlsx','知识库自进化']},
+   {id:'d2',col:2,kind:'scene',badge:'9 SHEETS',title:'一键生成 9 大施工表',desc:'封面标题 / 节拍拆解 / 整句删减 / 串联审读 / 空镜卡点 / 新找素材 / 分级花字 / 3 类特效 / 9:16 竖屏版式。',chips:['9 大交付表','粗剪大提速']},
+   {id:'out',col:3,kind:'output',badge:'VIDEO',title:'实战交付 · 权威医学访谈',img:'yang',isVideo:true,action:()=>playFilm('yang',inGroup('科普访谈')),cta:'播放《南山科普说》',desc:'已稳定应用于《南山科普说》《睿呼吸早行动》常态化制作。'}
+  ],
+  edges:[['i1','a1'],['a1','d1'],['i2','a2'],['a2','d2'],['d1','out'],['d2','out']]
+ },
+ game:{
+  tab:'俄罗斯方块',
+  title:'俄罗斯方块竞技训练游戏 · 一人全能开发工作流',
+  summary:'<strong>核心链路：</strong>PM 策划与 AI 资产统筹 → AE 循环动效卡 + 自研按键内录引擎 → Godot 4.6 跨平台集成 → iOS 真机 40L 实录',
+  cols:['01 · PM 与资产策划','02 · 动效与核心模块','03 · 集成与真机部署','04 · 真机实录'],
+  nodes:[
+   {id:'p1',col:0,kind:'prompt',badge:'PM SPEC',title:'产品规格与 224 关架构',prompt:'“为自己打造的竞技训练工具逐步演进为完整产品：12 种模式、224 关交互课程，AI 协同推进 100+ 次构建迭代。”',chips:['12 玩法','224 关课程','100+ 迭代']},
+   {id:'p2',col:0,kind:'prompt',badge:'ASSETS',title:'AI 底图 × PS/AE 资产统筹',prompt:'“一人兼任美术、后期与音效：统筹海量图/视/动/音素材，AI 生成赛博底图后经 AE/PS 精修 Y2K 发光动效。”',chips:['一人多职','海量资产统筹']},
+   {id:'m1',col:1,kind:'scene',badge:'AE LOOP',title:'40L 竞速 · 循环动效卡',img:'tunnel',isVideo:true,action:()=>playFilm('tunnel',gameSet),cta:'播放动效卡'},
+   {id:'m2',col:1,kind:'scene',badge:'AE LOOP',title:'TSD 专项 · 发光动效卡',img:'tsd',isVideo:true,action:()=>playFilm('tsd',gameSet),cta:'播放动效卡'},
+   {id:'m3',col:1,kind:'process',badge:'ENGINE',title:'自研按键回放与内录系统',desc:'精确记录每帧按键输入序列，支持倍速回放与果冻消行特效还原，一键导出高帧率战绩视频。',chips:['逐帧回放','果冻特效']},
+   {id:'pkg',col:2,kind:'process',badge:'BUILD',title:'Godot 4.6 集成 + iOS 真机',desc:'将 10+ 套循环视频组件、定制音效与 224 关课程打包至 iOS 真机稳定运行，验证一人打通软硬件/游戏独立开发闭环。',chips:['GPU 视频组件','iOS 真机']},
+   {id:'out',col:3,kind:'output',badge:'40L RECORD',title:'真机实录 · 40L 53.27 秒',img:'sprint',isVideo:true,action:()=>playFilm('game',gameSet),cta:'播放 53 秒真机回放',desc:'读取手机真实 40L 53.27 秒纪录直接渲染输出。'}
+  ],
+  edges:[['p1','m3'],['p2','m1'],['p2','m2'],['m1','pkg'],['m2','pkg'],['m3','pkg'],['pkg','out']]
+ }
+};
+
+let wfId='sea', wfScale=1, wfTx=0, wfTy=0, wfStageW=1200, wfStageH=640, wfDrag=null, wfEdgeData=[];
+
+function applyWfTransform(){
+ wfStage.style.transform='translate3d('+wfTx.toFixed(1)+'px,'+wfTy.toFixed(1)+'px,0) scale('+wfScale.toFixed(3)+')';
+ wfZoomVal.textContent=Math.round(wfScale*100)+'%';
+}
+function fitWorkflow(){
+ const vw=wfViewport.clientWidth||1100, vh=wfViewport.clientHeight||640;
+ const pad=28;
+ wfScale=Math.max(.42,Math.min(1.04,(vw-pad*2)/wfStageW,(vh-pad*2)/wfStageH));
+ wfTx=(vw-wfStageW*wfScale)/2;
+ wfTy=(vh-wfStageH*wfScale)/2;
+ applyWfTransform();
+}
+function zoomWorkflow(factor){
+ const vw=wfViewport.clientWidth||1100, vh=wfViewport.clientHeight||640;
+ const next=Math.max(.42,Math.min(1.5,wfScale*factor));
+ const ratio=next/wfScale;
+ wfTx=vw/2-(vw/2-wfTx)*ratio;
+ wfTy=vh/2-(vh/2-wfTy)*ratio;
+ wfScale=next;
+ applyWfTransform();
+}
+function setWfFocus(nodeId){
+ if(!nodeId){
+  wfStage.classList.remove('has-focus');
+  $$('.wf-node,.wf-edge,.wf-edge-flow',wfStage).forEach(el=>el.classList.remove('active'));
+  return;
+ }
+ const activeNodes=new Set([nodeId]);
+ const activeEdges=new Set();
+ let q=[nodeId];
+ while(q.length){
+  const cur=q.shift();
+  wfEdgeData.forEach((e,i)=>{
+   if(e.to===cur){activeEdges.add(i);if(!activeNodes.has(e.from)){activeNodes.add(e.from);q.push(e.from)}}
+  });
+ }
+ q=[nodeId];
+ while(q.length){
+  const cur=q.shift();
+  wfEdgeData.forEach((e,i)=>{
+   if(e.from===cur){activeEdges.add(i);if(!activeNodes.has(e.to)){activeNodes.add(e.to);q.push(e.to)}}
+  });
+ }
+ wfStage.classList.add('has-focus');
+ $$('.wf-node',wfNodes).forEach(el=>el.classList.toggle('active',activeNodes.has(el.dataset.id)));
+ $$('[data-edge]',wfWires).forEach(el=>el.classList.toggle('active',activeEdges.has(Number(el.dataset.edge))));
+}
+
+function renderWorkflow(id){
+ wfId=id;
+ const wf=workflows[id];
+ $('#wfTitle').textContent=wf.title;
+ $('#wfSummary').innerHTML=wf.summary;
+ wfTabs.innerHTML=Object.entries(workflows).map(([k,v])=>'<button type="button" role="tab" aria-selected="'+(k===id)+'" data-wf="'+k+'">'+v.tab+'</button>').join('');
+ $$('button',wfTabs).forEach(b=>b.onclick=()=>renderWorkflow(b.dataset.wf));
+
+ wfStage.classList.remove('has-focus');
+ wfNodes.innerHTML='';
+ wfWires.innerHTML='';
+
+ const colW=280, colGap=84, padX=34, topPad=50, rowGap=18, botPad=30;
+ const colCount=wf.cols.length;
+ const inSet=new Set(wf.edges.map(e=>e[1])), outSet=new Set(wf.edges.map(e=>e[0]));
+
+ wf.cols.forEach((label,c)=>{
+  const h=document.createElement('div');
+  h.className='wf-col-label';
+  h.style.left=(padX+c*(colW+colGap))+'px';
+  h.style.width=colW+'px';
+  h.innerHTML='<i></i>'+label;
+  wfNodes.append(h);
+ });
+
+ const nodeEls={};
+ const byCol=Array.from({length:colCount},()=>[]);
+ wf.nodes.forEach(n=>{
+  const el=document.createElement('article');
+  el.className='wf-node kind-'+n.kind;
+  el.dataset.id=n.id;
+  el.style.width=colW+'px';
+  let body='';
+  if(n.prompt) body+='<div class="wf-prompt-box">'+n.prompt+'</div>';
+  if(n.img){
+   const pillCls=n.kind==='output'?'wf-media-pill accent-pill':'wf-media-pill';
+   body+='<button type="button" class="wf-media-btn" data-act="single" aria-label="'+(n.cta||n.title)+'"><img src="'+url(n.img)+'" alt="'+n.title+'" draggable="false"><span class="wf-media-cap"><span class="'+pillCls+'">'+icon(n.isVideo?'play':'stack')+(n.cta||'预览')+'</span></span></button>';
+  }
+  if(n.pair){
+   body+='<div class="wf-pair">'+n.pair.map(([imgKey,cap],pi)=>'<button type="button" class="wf-media-btn" data-act="pair" data-pi="'+pi+'" aria-label="查看'+cap+'"><img src="'+url(imgKey)+'" alt="'+cap+'" draggable="false"><span class="wf-media-cap"><span class="wf-media-pill">'+cap+'</span></span></button>').join('')+'</div>';
+  }
+  if(n.desc) body+='<p class="wf-desc">'+n.desc+'</p>';
+  if(n.chips) body+='<div class="wf-chips">'+n.chips.map(c=>'<span>'+c+'</span>').join('')+'</div>';
+  el.innerHTML='<div class="wf-node-head"><span class="wf-node-title">'+n.title+'</span><span class="wf-node-kind">'+n.badge+'</span></div><div class="wf-node-body">'+body+'</div>'+(inSet.has(n.id)?'<i class="wf-port in" aria-hidden="true"></i>':'')+(outSet.has(n.id)?'<i class="wf-port out" aria-hidden="true"></i>':'');
+
+  if(n.action){
+   const btn=$('[data-act="single"]',el);
+   if(btn)btn.onclick=e=>{e.stopPropagation();n.action()};
+  }
+  if(n.pair){
+   $$('[data-act="pair"]',el).forEach(btn=>{
+    const pi=Number(btn.dataset.pi);
+    btn.onclick=e=>{e.stopPropagation();n.pair[pi][2]()};
+   });
+  }
+  el.onpointerenter=()=>{if(pointer.matches)setWfFocus(n.id)};
+  el.onpointerleave=()=>{if(pointer.matches)setWfFocus(null)};
+  el.onclick=e=>{
+   if(e.target.closest('button'))return;
+   setWfFocus(el.classList.contains('active')&&wfStage.classList.contains('has-focus')?null:n.id);
+  };
+  wfNodes.append(el);
+  nodeEls[n.id]=el;
+  byCol[n.col].push(el);
+ });
+
+ const colHeights=byCol.map(list=>list.reduce((sum,el)=>sum+el.offsetHeight,0)+Math.max(0,list.length-1)*rowGap);
+ const maxH=Math.max(...colHeights,360);
+ wfStageW=padX*2+colCount*colW+(colCount-1)*colGap;
+ wfStageH=topPad+maxH+botPad;
+ wfStage.style.width=wfStageW+'px';
+ wfStage.style.height=wfStageH+'px';
+ wfWires.setAttribute('width',wfStageW);
+ wfWires.setAttribute('height',wfStageH);
+ wfWires.setAttribute('viewBox','0 0 '+wfStageW+' '+wfStageH);
+
+ byCol.forEach((list,c)=>{
+  const x=padX+c*(colW+colGap);
+  let y=topPad+(maxH-colHeights[c])/2;
+  list.forEach(el=>{
+   el.style.left=x+'px';
+   el.style.top=Math.round(y)+'px';
+   y+=el.offsetHeight+rowGap;
+  });
+ });
+
+ const svgNS='http://www.w3.org/2000/svg';
+ wfEdgeData=wf.edges.map(([from,to])=>({from,to}));
+ wfEdgeData.forEach((edge,i)=>{
+  const a=nodeEls[edge.from], b=nodeEls[edge.to];
+  if(!a||!b)return;
+  const x1=a.offsetLeft+a.offsetWidth, y1=a.offsetTop+a.offsetHeight/2;
+  const x2=b.offsetLeft, y2=b.offsetTop+b.offsetHeight/2;
+  const sameCol=Math.abs(a.offsetLeft-b.offsetLeft)<10;
+  let d;
+  if(sameCol){
+   const mx=a.offsetLeft+a.offsetWidth/2, sy=a.offsetTop+a.offsetHeight, ty=b.offsetTop;
+   d='M '+mx+' '+sy+' C '+mx+' '+(sy+12)+', '+mx+' '+(ty-12)+', '+mx+' '+ty;
+  }else{
+   const dx=Math.max(46,(x2-x1)*.52);
+   d='M '+x1+' '+y1+' C '+(x1+dx)+' '+y1+', '+(x2-dx)+' '+y2+', '+x2+' '+y2;
+  }
+  const base=document.createElementNS(svgNS,'path');
+  base.setAttribute('d',d);base.setAttribute('class','wf-edge');base.dataset.edge=i;
+  const flow=document.createElementNS(svgNS,'path');
+  flow.setAttribute('d',d);flow.setAttribute('class','wf-edge-flow');flow.dataset.edge=i;
+  wfWires.append(base,flow);
+ });
+ fitWorkflow();
+}
+
+function openWorkflow(id){
+ noPreview();
+ const lv=$('#labScreen video');if(lv)lv.pause();
+ if(!wfModal.open){
+  lastTrigger=document.activeElement;
+  wfModal.setAttribute('tabindex','-1');
+  wfModal.showModal();
+  wfModal.focus({preventScroll:true});
+  document.body.classList.add('lock');
+  syncMusic();
+ }
+ renderWorkflow(id);
+}
+
+wfViewport.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||e.button!==0||!e.isPrimary)return;
+ wfDrag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:wfTx,ty:wfTy,moved:false};
+ wfViewport.classList.add('dragging');
+ wfViewport.setPointerCapture(e.pointerId);
+});
+wfViewport.addEventListener('pointermove',e=>{
+ if(!wfDrag||wfDrag.id!==e.pointerId)return;
+ const dx=e.clientX-wfDrag.x, dy=e.clientY-wfDrag.y;
+ if(Math.abs(dx)>3||Math.abs(dy)>3)wfDrag.moved=true;
+ wfTx=wfDrag.tx+dx; wfTy=wfDrag.ty+dy;
+ applyWfTransform();
+});
+function stopWfDrag(e){
+ if(!wfDrag||wfDrag.id!==e.pointerId)return;
+ if(!wfDrag.moved&&!e.target.closest('.wf-node'))setWfFocus(null);
+ wfDrag=null;wfViewport.classList.remove('dragging');
+}
+wfViewport.addEventListener('pointerup',stopWfDrag);
+wfViewport.addEventListener('pointercancel',stopWfDrag);
+wfViewport.addEventListener('wheel',e=>{
+ e.preventDefault();
+ zoomWorkflow(e.deltaY<0?1.1:.91);
+},{passive:false});
+$('#wfIn').onclick=()=>zoomWorkflow(1.16);
+$('#wfOut').onclick=()=>zoomWorkflow(.86);
+$('#wfFit').onclick=fitWorkflow;
+$('#wfClose').onclick=()=>wfModal.close();
+wfModal.onclick=e=>{
+ if(e.target!==wfModal)return;
+ const r=wfModal.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)wfModal.close();
+};
+wfModal.onclose=()=>{
+ setWfFocus(null);
+ if(!viewer.open){
+  document.body.classList.remove('lock');syncMusic();
+  const lv=$('#labScreen video');if(lv)lv.play().catch(()=>{});
+ }
+ lastTrigger?.focus({preventScroll:true});run();
+};
+window.addEventListener('resize',()=>{if(wfModal.open)fitWorkflow()});
 // Résumé
 const cv={
  jobs:[
