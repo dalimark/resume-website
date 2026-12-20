@@ -28,6 +28,7 @@ const films = {
  esport_dota2:['DOTA2 · WPC 世界职业精英赛','电竞包装','00:56','WPC-ACE · 赛事宣传与包装','世界电子竞技职业精英赛（WPC）赛事包装与宣传短片，结合选手特写剪辑、粗粝字效动效与赛事品牌落版。','esport_dota2'],
  promo_kepu:['南山呼吸健康论坛 · 科普大会宣传片','宣传片','02:12','权威峰会 · 科技视觉与实拍剪辑','融合城市航拍三维科技线框包装、院士及专家多形态科普成果展示与大会实拍，完成大气严谨的峰会宣传片。','promo_kepu'],
  promo_shanhai:['山海胶连 · 青岛研学宣传片','宣传片','00:32','行业峰会 · 动态图形与宣传快剪','广东省定制家居协会 × 正和岛企业领袖青岛研学之旅宣传片，结合城市航拍、动感字效转场与水墨粒子落版。','promo_shanhai'],
+ promo_xianhu:['仙湖植物园 · 英文纪录片','宣传片','07:22','国际科普 · 全景宽银幕纪录片','深圳市中国科学院仙湖植物园英文科普纪录片，融合古植物侏罗纪 CG 场景、航拍生态与中英双语叙事剪辑，适配展馆宽幅银幕放映。','promo_xianhu'],
  tunnel:['40L 竞速 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','用 AE 制作速度感与纵深感，配合竞速玩法的模式入口。','tunnel'],
  tsd:['TSD 专项训练 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','将发光材质、方块运动与背景光轨组合成训练模式的循环动画。','tsd']
 };
@@ -57,6 +58,22 @@ const albums = {
   ['pgc_17','《街头霸王》格斗赛事专题 · 直播主 KV'],
   ['pgc_18','《数码宝贝：新世纪》官方直播专题 KV'],
   ['pgc_collage','15 档 PGC 电竞栏目与自办赛事 Logo 合集']
+ ]],
+ girl:['小花的故事 · 角色与场景',[
+  ['girl_wf_01','小花正/侧/背三视图、6 种表情与精确色卡'],
+  ['girl_wf_02','全员角色身高与造型定妆表（小花/妈妈/爸爸/奶奶/医生）'],
+  ['girl_wf_03','家庭场景 · 温馨客厅定妆'],
+  ['girl_wf_04','家庭场景 · 女婴房间定妆'],
+  ['girl_wf_05','医疗场景 · 医院就诊室定妆'],
+  ['girl_wf_06','医疗场景 · 儿科病房定妆']
+ ]],
+ mom:['妈妈的守护 · 角色与场景',[
+  ['mom_wf_01','全员 9 形态等身定妆表（含豆豆 3个月至 4岁 成长跨度）'],
+  ['mom_wf_02','主角 · 李医生标准角色参考图'],
+  ['mom_wf_03','成长跨度角色 · 豆豆 2 岁全身设定'],
+  ['mom_wf_04','医疗场景 · 儿科候诊走廊与科普海报'],
+  ['mom_wf_05','医疗场景 · 儿科诊室（AE 精修疫苗接种对照表）'],
+  ['mom_wf_06','家庭场景 · 亲子客厅空间定妆']
  ]]
 };
 const header=$('#header'), nav=$('#nav'), menu=$('#menu');
@@ -246,7 +263,7 @@ function startPreview(card){
   const key=card.dataset.work, v=document.createElement('video');
   v.muted=true;v.playsInline=true;v.className='preview';v.setAttribute('aria-hidden','true');
   v.src=url(films[key][6]||key,'mp4');
-  const start={sea:.25,baby:93,yang:31,vaccine:14,dance:17,game:5,girl:5,zhang:56,mom:44,flu:23,yin:82,lung:170,esport_calabiyau:2,esport_kog:5,esport_coa:.4,esport_dota2:22,promo_kepu:6,promo_shanhai:8}[key]||0;
+  const start={sea:.25,baby:93,yang:31,vaccine:14,dance:17,game:5,girl:5,zhang:56,mom:44,flu:23,yin:82,lung:170,esport_calabiyau:2,esport_kog:5,esport_coa:.4,esport_dota2:22,promo_kepu:6,promo_shanhai:8,promo_xianhu:150}[key]||0;
   v.onloadedmetadata=()=>{v.currentTime=start};
   v.ontimeupdate=()=>{if(v.currentTime>start+4||v.ended)v.currentTime=start};
   v.onplaying=()=>v.classList.add('ready');
@@ -311,7 +328,7 @@ function openViewer(title,sub,desc){
  }
  viewer.scrollTop=0;
 }
-const filmToWf={sea:'sea',baby:'baby',game:'game',tunnel:'game',tsd:'game',yang:'edit',zhang:'edit'};
+const filmToWf={sea:'sea',baby:'baby',girl:'girl',mom:'mom',game:'game',tunnel:'game',tsd:'game',yang:'edit',zhang:'edit'};
 function linkButton(name,fn,ico='play',primary=false){
  const b=document.createElement('button');b.type='button';if(primary)b.className='primary-act';b.innerHTML=icon(ico)+name;b.onclick=fn;related.append(b);return b;
 }
@@ -611,6 +628,42 @@ const workflows={
    {id:'out',col:3,kind:'output',badge:'40L RECORD',title:'真机实录 · 40L 53.27 秒',img:'sprint',isVideo:true,action:()=>playFilm('game',gameSet),cta:'播放 53 秒真机回放',desc:'读取手机真实 40L 53.27 秒纪录直接渲染输出。'}
   ],
   edges:[['p1','m3'],['p2','m1'],['p2','m2'],['m1','pkg'],['m2','pkg'],['m3','pkg'],['pkg','out']]
+ },
+ girl:{
+  tab:'小花的故事',
+  title:'《小花的故事》· 医学科普 AI 动画短片工作流',
+  summary:'<strong>核心链路：</strong>就医科普脚本与色卡 Prompt → 小花三视图 + 5 人身高表 + 7 处居家/医院场景 → 10 镜分镜生视频与 AE 精修 → 27 秒成片',
+  cols:['01 · 提示词与设定','02 · 角色卡 & 场景卡','03 · 分镜与后期精修','04 · 科普成片'],
+  nodes:[
+   {id:'pc',col:0,kind:'prompt',badge:'CHAR SPEC',title:'角色与表情色卡 Prompt',prompt:'“2D 暖色绘本风格，输出女婴小花正/侧/背三视图、6 种病程微表情（自然/咳嗽/哭泣/睡觉）及精确 HEX 色卡。”',chips:['6 种微表情','HEX 色卡锁死']},
+   {id:'ps',col:0,kind:'prompt',badge:'SCENE SPEC',title:'居家 + 医院 7 场景规范',prompt:'“以真实就医动线搭建居民楼、客厅、婴儿房、医院外景、走廊、就诊室与儿科病房，保持暖色调绘本笔触统一。”',chips:['7 处连贯场景','真实就医动线']},
+   {id:'c1',col:1,kind:'char',badge:'HERO SHEET',title:'主角 · 小花三视图与表情卡',img:'girl_wf_01',action:()=>showAlbum('girl',0),cta:'放大三视图'},
+   {id:'c2',col:1,kind:'char',badge:'CAST',title:'全员身高比例定妆表（5 人）',img:'girl_wf_02',action:()=>showAlbum('girl',1),cta:'放大全员表'},
+   {id:'s1',col:1,kind:'scene',badge:'HOME',title:'家庭场景 · 客厅 & 女婴房',pair:[['girl_wf_03','客厅',()=>showAlbum('girl',2)],['girl_wf_04','女婴房间',()=>showAlbum('girl',3)]]},
+   {id:'s2',col:1,kind:'scene',badge:'HOSPITAL',title:'医疗场景 · 就诊室 & 病房',pair:[['girl_wf_05','就诊室',()=>showAlbum('girl',4)],['girl_wf_06','儿科病房',()=>showAlbum('girl',5)]]},
+   {id:'pr1',col:2,kind:'process',badge:'10 SHOTS',title:'逐镜分镜定帧 → AI 生视频',desc:'组合对应角色卡与场景卡输出镜头 0–8 共 10 套定帧图与动态视频片段，确保跨镜五官与粉红连体衣零偏移。',chips:['10 镜定帧','人物/场景锁死']},
+   {id:'pr2',col:2,kind:'process',badge:'AE POLISH',title:'配音剪辑 + AE 细节精修',desc:'从家人视角串联就医情绪节奏，完成医学细节核查、调色统一与多格式成片封装。',chips:['医学科普严谨','AE 精修']},
+   {id:'out',col:3,kind:'output',badge:'VIDEO',title:'成片 · 《小花的故事》',img:'girl',isVideo:true,action:()=>playFilm('girl',library),cta:'播放 00:27 成片',desc:'《南山科普说》配套原创医学科普 AI 动画短片。'}
+  ],
+  edges:[['pc','c1'],['pc','c2'],['ps','s1'],['ps','s2'],['c1','pr1'],['c2','pr1'],['s1','pr1'],['s2','pr1'],['c1','pr2'],['s2','pr2'],['pr1','out'],['pr2','out']]
+ },
+ mom:{
+  tab:'妈妈的守护',
+  title:'《妈妈的守护》· 3 分钟医学科普 AI 微电影工业化工作流',
+  summary:'<strong>核心链路：</strong>全片剧本与 18 套角色/场景 Prompt → 9 形态成长等身表 + 18 处医疗/居家场景 → 111 镜/137 片段生成 + AE 文字修复 → 03:12 微电影成片',
+  cols:['01 · 剧本与资产规范','02 · 角色卡 & 场景卡','03 · 批量生成与文字修复','04 · 微电影成片'],
+  nodes:[
+   {id:'pc',col:0,kind:'prompt',badge:'18 CHARS',title:'多角色 & 成长跨度 Prompt',prompt:'“搭建 18 张角色标准图：年轻妈妈、李医生、丈夫、护士，以及主角豆豆从新生儿/3月/1岁/2岁到 4 岁的完整成长跨度。”',chips:['18 张角色图','跨年龄一致性']},
+   {id:'ps',col:0,kind:'prompt',badge:'18 SCENES',title:'18 处医疗与居家场景规范',prompt:'“覆盖儿科候诊走廊、疫苗科普诊室、注射室与温馨居家客厅，提前规划海报与接种对照表信息留白区。”',chips:['18 处精细场景','医疗空间严谨']},
+   {id:'c1',col:1,kind:'char',badge:'CAST SCALE',title:'全员 9 形态等身比例定妆表',img:'mom_wf_01',action:()=>showAlbum('mom',0),cta:'放大等身表'},
+   {id:'c2',col:1,kind:'char',badge:'KEY CAST',title:'主角 · 李医生 & 豆豆 2 岁',pair:[['mom_wf_02','李医生',()=>showAlbum('mom',1)],['mom_wf_03','豆豆 2 岁',()=>showAlbum('mom',2)]]},
+   {id:'s1',col:1,kind:'scene',badge:'CLINIC',title:'儿科候诊走廊 & 科普诊室',pair:[['mom_wf_04','候诊走廊',()=>showAlbum('mom',3)],['mom_wf_05','疫苗诊室',()=>showAlbum('mom',4)]]},
+   {id:'s2',col:1,kind:'scene',badge:'HOME',title:'家庭场景 · 亲子客厅空间',img:'mom_wf_06',action:()=>showAlbum('mom',5),cta:'放大客厅场景'},
+   {id:'pr1',col:2,kind:'process',badge:'111 SHOTS',title:'111 分镜图 × 137 视频片段',desc:'基于角色卡与场景卡批量生成 111 张定帧与 137 条动态视频，叠加 65 条分轨旁白与婴儿/注射环境音效。',chips:['137 视频片段','65 条分轨音画']},
+   {id:'pr2',col:2,kind:'process',badge:'AE FIX SOP',title:'AE 医学文字精修与质检',desc:'重点攻克 AI 生成文字变形痛点：在 AE 中逐镜重绘疫苗接种对照表与科普展板文字，确保零错别字、符合学会严谨标准。',chips:['文字零变形','逐帧质检']},
+   {id:'out',col:3,kind:'output',badge:'MICRO FILM',title:'成片 · 《妈妈的守护》',img:'mom',isVideo:true,action:()=>playFilm('mom',library),cta:'播放 03:12 微电影',desc:'《疫去安来》系列原创医学科普 AI 微电影第 1 期。'}
+  ],
+  edges:[['pc','c1'],['pc','c2'],['ps','s1'],['ps','s2'],['c1','pr1'],['c2','pr1'],['s1','pr1'],['s2','pr1'],['s1','pr2'],['s2','pr2'],['pr1','out'],['pr2','out']]
  }
 };
 
