@@ -89,7 +89,7 @@ h1 img{width:58%;height:auto}
 .pr{left:3%;bottom:10.6%;rotate:-14deg;width:12.7%;font-size:clamp(1.8rem,min(2.8vw,calc(var(--stage)*.069)),3rem);animation-delay:-3s}
 @keyframes drift{from{translate:0 -4px}to{translate:0 6px}}
 /* Film editor */
-.timeline{position:relative;background:#20201f;color:white;isolation:isolate;height:var(--track);padding-bottom:7px;overflow:hidden}
+.timeline{position:relative;z-index:3;background:#20201f;color:white;isolation:isolate;height:var(--track);padding-bottom:7px;overflow:hidden}
 .ruler{height:35px;position:relative;display:flex;align-items:start;overflow:hidden}
 #moving{display:grid;place-items:center;width:46px;height:35px;position:relative;z-index:2;color:white;background:#20201f}
 #moving .icon{width:15px;height:15px}
