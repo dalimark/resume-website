@@ -74,6 +74,16 @@ const albums = {
   ['mom_wf_04','医疗场景 · 儿科候诊走廊与科普海报'],
   ['mom_wf_05','医疗场景 · 儿科诊室（AE 精修疫苗接种对照表）'],
   ['mom_wf_06','家庭场景 · 亲子客厅空间定妆']
+ ]],
+ dance:['萌鸡 What a Day · 角色、道具与群舞构图',[
+  ['dance_wf_01','主角 · 宝贝正/侧/背三视图'],
+  ['dance_wf_02','联动角色 · 萌鸡小队与双松鼠 6 角色群像'],
+  ['dance_wf_07','定制道具 · 正确（✓）/ 错误（✕）举牌（用于替换原片不适宜儿童的抽烟镜头）'],
+  ['dance_wf_08','场景二创意替换 · 萌鸡与宝贝举牌演绎（健康正向替代原抽烟画面）'],
+  ['dance_wf_03','基础场景 · 萌鸡大树洞森林空镜'],
+  ['dance_wf_04','开场定帧 · 路灯长椅独舞构图'],
+  ['dance_wf_05','场景三定帧 · 大树洞 7 人同步森林齐舞'],
+  ['dance_wf_06','终场定帧 · 复古红墙棋盘格舞台大合舞']
  ]]
 };
 const header=$('#header'), nav=$('#nav'), menu=$('#menu');
@@ -328,7 +338,7 @@ function openViewer(title,sub,desc){
  }
  viewer.scrollTop=0;
 }
-const filmToWf={sea:'sea',baby:'baby',girl:'girl',mom:'mom',game:'game',tunnel:'game',tsd:'game',yang:'edit',zhang:'edit'};
+const filmToWf={sea:'sea',baby:'baby',dance:'dance',girl:'girl',mom:'mom',game:'game',tunnel:'game',tsd:'game',yang:'edit',zhang:'edit'};
 function linkButton(name,fn,ico='play',primary=false){
  const b=document.createElement('button');b.type='button';if(primary)b.className='primary-act';b.innerHTML=icon(ico)+name;b.onclick=fn;related.append(b);return b;
 }
@@ -664,6 +674,24 @@ const workflows={
    {id:'out',col:3,kind:'output',badge:'MICRO FILM',title:'成片 · 《妈妈的守护》',img:'mom',isVideo:true,action:()=>playFilm('mom',library),cta:'播放 03:12 微电影',desc:'《疫去安来》系列原创医学科普 AI 微电影第 1 期。'}
   ],
   edges:[['pc','c1'],['pc','c2'],['ps','s1'],['ps','s2'],['c1','pr1'],['c2','pr1'],['s1','pr1'],['s2','pr1'],['s1','pr2'],['s2','pr2'],['pr1','out'],['pr2','out']]
+ },
+ dance:{
+  tab:'萌鸡 What a Day',
+  title:'《萌鸡 What a Day》· 儿童向二创改编与动作迁移工作流',
+  summary:'<strong>核心链路：</strong>主角 3D 化 + 儿童向内容把关（定制 ✓/✕ 举牌替换原抽烟镜头）→ 角色/道具/群舞定帧 → 动作迁移与 AE 踩点 → 00:33 成片',
+  cols:['01 · 设定与内容把关','02 · 角色、道具与定帧','03 · 动作迁移与合成','04 · 音乐动画成片'],
+  nodes:[
+   {id:'pc',col:0,kind:'prompt',badge:'CHAR UNIFY',title:'主角转 3D + IP 群像融合',prompt:'“将真实宝宝转化为 3D 动画主角，统一毛发与柔和漫反射质感，无缝融入《萌鸡小队》与双松鼠 6 角色群像世界。”',chips:['宝宝 3D 三视图','跨 IP 材质统一']},
+   {id:'pm',col:0,kind:'prompt',badge:'KID-SAFE',title:'儿童向改编 + 动捕去背景',prompt:'“主动替换原 MV 中不适宜儿童的抽烟画面，定制『正确 ✓ / 错误 ✕』举牌道具正向二创；同时对 4 段舞步参考视频做背景模糊去干扰。”',chips:['替换抽烟镜头','正向创意把关','去背景动捕']},
+   {id:'c1',col:1,kind:'char',badge:'CAST',title:'主角三视图 & 萌鸡 6 角色',pair:[['dance_wf_01','宝贝三视图',()=>showAlbum('dance',0)],['dance_wf_02','萌鸡群像',()=>showAlbum('dance',1)]]},
+   {id:'prop',col:1,kind:'char',badge:'PROP FIX',title:'对错举牌道具 → 替代抽烟镜头',pair:[['dance_wf_07','✓/✕ 举牌道具',()=>showAlbum('dance',2)],['dance_wf_08','替换后实景',()=>showAlbum('dance',3)]],desc:'给小孩的二创坚决规避成人抽烟镜头，以趣味对错举牌完成儿童友好改编。',chips:['内容安全把关','道具定向注入']},
+   {id:'s1',col:1,kind:'scene',badge:'SCENES 1-2',title:'树洞空镜 & 路灯独舞定帧',pair:[['dance_wf_03','树洞空镜',()=>showAlbum('dance',4)],['dance_wf_04','路灯独舞',()=>showAlbum('dance',5)]]},
+   {id:'s2',col:1,kind:'scene',badge:'SCENES 3-4',title:'森林齐舞 & 红墙棋盘格舞台',pair:[['dance_wf_05','森林齐舞',()=>showAlbum('dance',6)],['dance_wf_06','红墙舞台',()=>showAlbum('dance',7)]]},
+   {id:'pr1',col:2,kind:'process',badge:'MOTION AI',title:'定帧 + 道具注入 + 动作迁移',desc:'将角色卡、对错举牌替换镜头与模糊去背景动作参考视频联动输入，批量生成整齐划一的 7 人同步群舞片段。',chips:['7 人同步齐舞','动作精准迁移']},
+   {id:'pr2',col:2,kind:'process',badge:'AE EDIT',title:'AE 踩点剪辑与光影换景',desc:'在 AE 工程中按 Jumpstyle 鼓点精确卡拍，实现夜灯独舞、举牌互动、阳光森林到复古红墙舞台的丝滑动作接力。',chips:['AE 踩点工程','动作接力换景']},
+   {id:'out',col:3,kind:'output',badge:'VIDEO',title:'成片 · 《萌鸡 What a Day》',img:'dance',isVideo:true,action:()=>playFilm('dance',library),cta:'播放 00:33 成片',desc:'兼顾儿童内容安全与高燃节奏卡点的创意二创成片。'}
+  ],
+  edges:[['pc','c1'],['pc','prop'],['pm','prop'],['pm','s1'],['pm','s2'],['c1','pr1'],['prop','pr1'],['s1','pr1'],['s2','pr1'],['prop','pr2'],['s2','pr2'],['pr1','out'],['pr2','out']]
  }
 };
 
