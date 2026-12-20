@@ -115,10 +115,13 @@ document.addEventListener('visibilitychange',syncMusic);
 // The editing timeline is one long strip. Dragging the strip and scrubbing the ruler both work.
 const line=$('.timeline'), strip=$('.strip'), filmWindow=$('.film-window'), ticks=$('.ticks'), moving=$('#moving');
 const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','sprint'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang'],['flu','flu'],['yin','yin'],['lung','lung']];
+const wfIds=new Set(['sea','guitu','baby','edit','game']);
 const frameHTML=frames.map(([id,cover],i)=>{
- const isAlbum=id==='guitu'||id==='pgc';
- const title=id==='guitu'?'归途 · 场景设定':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):films[id][0];
- return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-type" aria-hidden="true">'+icon(isAlbum?'stack':'play')+'</span><span class="frame-label">'+icon(isAlbum?'stack':'play')+title+'</span></button>';
+ const isWf=wfIds.has(id);
+ const isAlbum=id==='pgc';
+ const ico=isWf?'nodes':isAlbum?'stack':'play';
+ const title=id==='guitu'?'归途 · 完整工作流':id==='pgc'?(cover==='pgc_01'?'LPL 夏季赛 · 直播 KV':'剑荡八荒 · 解说席包装'):isWf?(films[id][0]+' · 工作流'):films[id][0];
+ return '<button class="frame" type="button" data-slot="'+i+'" tabindex="-1" aria-label="'+title+'"><img fetchpriority="'+(i<7?'auto':'low')+'" draggable="false" src="'+url(cover)+'" alt=""><span class="frame-type" aria-hidden="true">'+icon(ico)+'</span><span class="frame-label">'+icon(ico)+title+'</span></button>';
 }).join('');
 strip.innerHTML=frameHTML.repeat(3);
 ticks.innerHTML=Array.from({length:24},(_,i)=>'<div><span>00:'+pad(Math.floor(i*3/60))+':'+pad(i*3%60)+'</span></div>').join('');
@@ -153,11 +156,11 @@ function holdStrip(){
  resumeTimer=setTimeout(()=>{resumeTimer=0;run()},2800);
 }
 function move(time){
- if(!loop||!inView||hovered||drag||viewer.open||strip.querySelector(':focus-visible')){anim=0;return}
+ if(!loop||!inView||hovered||drag||viewer.open||$('#wfModal')?.open||strip.querySelector(':focus-visible')){anim=0;return}
  offset+=Math.min(45,time-lastTime)*.022;lastTime=time;place();anim=requestAnimationFrame(move);
 }
 function run(){
- if(anim||resumeTimer||!loop||!inView||hovered||drag||viewer.open)return;
+ if(anim||resumeTimer||!loop||!inView||hovered||drag||viewer.open||$('#wfModal')?.open)return;
  lastTime=performance.now();anim=requestAnimationFrame(move);
 }
 function motionLabel(){
@@ -212,7 +215,8 @@ strip.onclick=e=>{
  const b=e.target.closest('.frame');if(!b||(press&&e.detail))return;
  timelineTrigger=b;
  const [id,cover]=frames[Number(b.dataset.slot)];
- if(id==='guitu'||id==='pgc')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
+ if(wfIds.has(id))openWorkflow(id);
+ else if(id==='pgc')showAlbum(id,albums[id][1].findIndex(a=>a[0]===cover));
  else playFilm(id);
 };
 filmWindow.addEventListener('wheel',e=>{
@@ -431,10 +435,9 @@ function labPreview(id,index=0){
  if(id==='edit'){
   const v=editViews[index]||editViews[0];
   const stageHTML=v.type==='video'
-   ?'<button type="button" class="lab-poster" aria-label="播放'+v.caption+'"><img loading="lazy" src="'+url(v.cover)+'" alt="'+v.caption+'"><span class="stage-badge"><i></i>实战业务验证</span><span class="play-icon">'+icon('play')+'播放访谈成片</span></button>'
+   ?'<div class="lab-poster"><img loading="lazy" src="'+url(v.cover)+'" alt="'+v.caption+'"><span class="stage-badge"><i></i>实战业务验证</span></div>'
    :agentBoardHTML(v.type);
   screenArea.innerHTML=stageHTML+'<div class="frame-row pills">'+editViews.map((it,n)=>'<button type="button" aria-pressed="'+(index===n)+'">'+pad(n+1)+' · '+it.tab+'</button>').join('')+'</div><div class="stage-bar"><p class="stage-caption">'+v.caption+'</p></div>';
-  if(v.type==='video')$('.lab-poster',screenArea).onclick=()=>playFilm(v.movie,inGroup('科普访谈'));
   $$('.frame-row button',screenArea).forEach((b,n)=>b.onclick=()=>labPreview(id,n));
   return;
  }
@@ -443,9 +446,8 @@ function labPreview(id,index=0){
   const mediaHTML=reduced.matches
    ?'<img loading="lazy" src="'+url(v.poster)+'" alt="'+v.caption+'">'
    :'<video src="'+url(v.video,'mp4')+'" poster="'+url(v.poster)+'" autoplay muted loop playsinline webkit-playsinline preload="metadata"></video>';
-  screenArea.innerHTML='<button type="button" class="lab-poster" aria-label="全屏播放'+v.caption+'">'+mediaHTML+'<span class="stage-badge"><i></i>'+v.badge+'</span><span class="stage-count">'+pad(index+1)+' / '+pad(gameViews.length)+'</span><span class="play-icon">'+icon('play')+'全屏观看</span></button><div class="frame-row pills">'+gameViews.map((it,n)=>'<button type="button" aria-pressed="'+(index===n)+'">'+it.tab+'</button>').join('')+'</div><div class="stage-bar"><p class="stage-caption">'+v.caption+'</p><div class="stage-arrows"><button type="button" class="prev" aria-label="上一个">'+icon('chev')+'</button><button type="button" class="next" aria-label="下一个">'+icon('chev')+'</button></div></div>';
+  screenArea.innerHTML='<div class="lab-poster">'+mediaHTML+'<span class="stage-badge"><i></i>'+v.badge+'</span><span class="stage-count">'+pad(index+1)+' / '+pad(gameViews.length)+'</span></div><div class="frame-row pills">'+gameViews.map((it,n)=>'<button type="button" aria-pressed="'+(index===n)+'">'+it.tab+'</button>').join('')+'</div><div class="stage-bar"><p class="stage-caption">'+v.caption+'</p><div class="stage-arrows"><button type="button" class="prev" aria-label="上一个">'+icon('chev')+'</button><button type="button" class="next" aria-label="下一个">'+icon('chev')+'</button></div></div>';
   const vid=$('video',screenArea);if(vid)vid.play().catch(()=>{});
-  $('.lab-poster',screenArea).onclick=()=>playFilm(v.movie,gameSet);
   $$('.frame-row button',screenArea).forEach((b,n)=>b.onclick=()=>labPreview(id,n));
   $('.stage-arrows .prev',screenArea).onclick=()=>labPreview(id,(index+gameViews.length-1)%gameViews.length);
   $('.stage-arrows .next',screenArea).onclick=()=>labPreview(id,(index+1)%gameViews.length);
@@ -453,8 +455,7 @@ function labPreview(id,index=0){
  }
  const items=albums[id][1], [src,caption]=items[index]||items[0];
  const showArrows=items.length>1;
- screenArea.innerHTML='<button type="button" class="lab-poster" aria-label="放大查看'+caption+'"><img loading="lazy" src="'+url(src)+'" alt="'+caption+'"><span class="stage-count">'+pad(index+1)+' / '+pad(items.length)+'</span><span class="play-icon">'+icon('stack')+'点击放大浏览</span></button><div class="frame-row">'+items.map(([key,c],n)=>'<button type="button" aria-label="'+c+'" aria-pressed="'+(index===n)+'"><img loading="lazy" src="'+url(key)+'" alt=""></button>').join('')+'</div><div class="stage-bar"><p class="stage-caption">'+caption+'</p>'+(showArrows?'<div class="stage-arrows"><button type="button" class="prev" aria-label="上一张">'+icon('chev')+'</button><button type="button" class="next" aria-label="下一张">'+icon('chev')+'</button></div>':'')+'</div>';
- $('.lab-poster',screenArea).onclick=()=>showAlbum(id,index);
+ screenArea.innerHTML='<div class="lab-poster"><img loading="lazy" src="'+url(src)+'" alt="'+caption+'"><span class="stage-count">'+pad(index+1)+' / '+pad(items.length)+'</span></div><div class="frame-row">'+items.map(([key,c],n)=>'<button type="button" aria-label="'+c+'" aria-pressed="'+(index===n)+'"><img loading="lazy" src="'+url(key)+'" alt=""></button>').join('')+'</div><div class="stage-bar"><p class="stage-caption">'+caption+'</p>'+(showArrows?'<div class="stage-arrows"><button type="button" class="prev" aria-label="上一张">'+icon('chev')+'</button><button type="button" class="next" aria-label="下一张">'+icon('chev')+'</button></div>':'')+'</div>';
  const bar=$('.frame-row',screenArea);bar.scrollLeft=pos;
  $$('.frame-row button',screenArea).forEach((b,n)=>b.onclick=()=>{
   const focus=b.matches(':focus-visible');labPreview(id,n);
@@ -508,7 +509,7 @@ $$('.lab-row').forEach((row,i)=>{
 });
 openLab(0);
 // Interactive LibTV-style Node Workflow Viewer (5 AI Lab projects)
-const wfModal=$('#wfModal'), wfViewport=$('#wfViewport'), wfStage=$('#wfStage'), wfWires=$('#wfWires'), wfNodes=$('#wfNodes'), wfTabs=$('#wfTabs'), wfZoomVal=$('#wfZoomVal');
+const wfModal=$('#wfModal'), wfViewport=$('#wfViewport'), wfStage=$('#wfStage'), wfWires=$('#wfWires'), wfNodes=$('#wfNodes'), wfZoomVal=$('#wfZoomVal');
 const workflows={
  sea:{
   tab:'珠海来信',
@@ -651,8 +652,6 @@ function renderWorkflow(id){
  const wf=workflows[id];
  $('#wfTitle').textContent=wf.title;
  $('#wfSummary').innerHTML=wf.summary;
- wfTabs.innerHTML=Object.entries(workflows).map(([k,v])=>'<button type="button" role="tab" aria-selected="'+(k===id)+'" data-wf="'+k+'">'+v.tab+'</button>').join('');
- $$('button',wfTabs).forEach(b=>b.onclick=()=>renderWorkflow(b.dataset.wf));
 
  wfStage.classList.remove('has-focus');
  wfNodes.innerHTML='';
@@ -809,6 +808,7 @@ wfModal.onclose=()=>{
  if(!viewer.open){
   document.body.classList.remove('lock');syncMusic();
   const lv=$('#labScreen video');if(lv)lv.play().catch(()=>{});
+  if(timelineTrigger){holdStrip();timelineTrigger=null}
  }
  lastTrigger?.focus({preventScroll:true});run();
 };
