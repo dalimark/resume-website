@@ -22,6 +22,12 @@ const films = {
  flu:['感冒流感分不清','MG 动画','03:09','系列科普 · 角色动效','通过家庭情景与角色对话引出主题，用分层工程和可复用转场统一系列动画的视觉风格。','flu'],
  yin:['疫去安来','科普访谈','02:37','印根权访谈 · 节目制作','将生活场景、演播室对谈与图形讲解串联起来，完成剪辑、字幕校对、调色和包装。','yin'],
  lung:['慢阻肺早筛新武器','MG 动画','03:04','产品演示 · 动态图形','为便携式肺功能仪设计演示画面，结合人物动效、数据图表和实拍素材完成信息编排。','lung'],
+ esport_calabiyau:['卡拉彼丘嘉年华 · 主 KV 包装','电竞包装','00:10','全国高校赛 · 动态主 KV','为《卡拉彼丘嘉年华全国高校赛》打造的动态主视觉包装，融合角色立绘分层动效、海浪光影与赛事主标题动画。','esport_calabiyau'],
+ esport_kog:['王者荣耀全国赛 · 舞美大屏包装','电竞包装','00:17','天美电竞 · 舞台多屏联动视觉','覆盖主舞台 LED 巨幕、选手立柱屏与对战 KV 的多屏联动包装，以霓虹光轨强化线下总决赛现场氛围。','esport_kog'],
+ esport_coa:['晶核全民冠军赛 · 赛事转场','电竞包装','00:03','COC 赛事 · 高能动态转场','高冲击力红蓝撞色波点图形与赛事徽标动态转场，适配导播台直播画面高速切换。','esport_coa'],
+ esport_dota2:['DOTA2 · WPC 世界职业精英赛','电竞包装','00:56','WPC-ACE · 赛事宣传与包装','世界电子竞技职业精英赛（WPC）赛事包装与宣传短片，结合选手特写剪辑、粗粝字效动效与赛事品牌落版。','esport_dota2'],
+ promo_kepu:['南山呼吸健康论坛 · 科普大会宣传片','宣传片','02:12','权威峰会 · 科技视觉与实拍剪辑','融合城市航拍三维科技线框包装、院士及专家多形态科普成果展示与大会实拍，完成大气严谨的峰会宣传片。','promo_kepu'],
+ promo_shanhai:['山海胶连 · 青岛研学宣传片','宣传片','00:32','行业峰会 · 动态图形与宣传快剪','广东省定制家居协会 × 正和岛企业领袖青岛研学之旅宣传片，结合城市航拍、动感字效转场与水墨粒子落版。','promo_shanhai'],
  tunnel:['40L 竞速 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','用 AE 制作速度感与纵深感，配合竞速玩法的模式入口。','tunnel'],
  tsd:['TSD 专项训练 · 动效卡','独立开发','00:04','游戏视觉 · 循环动效','将发光材质、方块运动与背景光轨组合成训练模式的循环动画。','tsd']
 };
@@ -114,7 +120,7 @@ sound.onclick=()=>{music=!music;syncMusic()};
 document.addEventListener('visibilitychange',syncMusic);
 // The editing timeline is one long strip. Dragging the strip and scrubbing the ruler both work.
 const line=$('.timeline'), strip=$('.strip'), filmWindow=$('.film-window'), ticks=$('.ticks'), moving=$('#moving');
-const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['pgc','pgc_04'],['game','sprint'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang'],['flu','flu'],['yin','yin'],['lung','lung']];
+const frames=[['guitu','guitu_s12'],['sea','sails'],['pgc','pgc_01'],['baby','baby'],['esport_kog','esport_kog'],['guitu','guitu_scene'],['dance','dance'],['vaccine','vaccine'],['promo_kepu','promo_kepu'],['pgc','pgc_04'],['game','sprint'],['girl','night'],['yang','yang'],['mom','mom'],['sea','zhuhai_yunu'],['girl','girl'],['dance','magic'],['zhang','zhang'],['flu','flu'],['yin','yin'],['lung','lung']];
 const frameHTML=frames.map(([id,cover],i)=>{
  const isWf=id==='guitu';
  const isAlbum=id==='pgc';
@@ -223,7 +229,7 @@ filmWindow.addEventListener('wheel',e=>{
 },{passive:false});
 // Works
 const catalog=$('#catalog'), filters=$('.filters'), more=$('#allWorks');
-const groups=['全部','AI 影像','科普访谈','MG 动画','直播统筹','独立开发'];
+const groups=['全部','AI 影像','科普访谈','MG 动画','电竞包装','宣传片','直播统筹','独立开发'];
 let selected='全部',full=false,currentWorks=library,previewTimer,previewCard=null;
 const inGroup=key=>library.filter(id=>key==='全部'||films[id][1]===key);
 filters.innerHTML=groups.map(g=>'<button type="button" data-group="'+g+'">'+g+'<sup>'+inGroup(g).length+'</sup></button>').join('');
@@ -240,7 +246,7 @@ function startPreview(card){
   const key=card.dataset.work, v=document.createElement('video');
   v.muted=true;v.playsInline=true;v.className='preview';v.setAttribute('aria-hidden','true');
   v.src=url(films[key][6]||key,'mp4');
-  const start={sea:.25,baby:93,yang:31,vaccine:14,dance:17,game:5,girl:5,zhang:56,mom:44,flu:23,yin:82,lung:170}[key]||0;
+  const start={sea:.25,baby:93,yang:31,vaccine:14,dance:17,game:5,girl:5,zhang:56,mom:44,flu:23,yin:82,lung:170,esport_calabiyau:2,esport_kog:5,esport_coa:.4,esport_dota2:22,promo_kepu:6,promo_shanhai:8}[key]||0;
   v.onloadedmetadata=()=>{v.currentTime=start};
   v.ontimeupdate=()=>{if(v.currentTime>start+4||v.ended)v.currentTime=start};
   v.onplaying=()=>v.classList.add('ready');
@@ -337,6 +343,7 @@ function playFilm(id,queue){
  if(albums[id])linkButton(id==='sea'?'查看分镜':'角色与场景',()=>showAlbum(id),'stack');
  if(gameSet.includes(id)&&queue!==gameSet)linkButton('浏览游戏动效',()=>playFilm('tunnel',gameSet),'stack');
  if(gameSet.includes(id))v.loop=id!=='game';
+ if(id==='esport_coa'||id==='esport_calabiyau')v.loop=true;
 }
 function showPicture(id,caption){
  const b=document.createElement('button');b.setAttribute('aria-label','放大图片');b.className='zoom';b.type='button';
