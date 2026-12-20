@@ -49,8 +49,9 @@ nav a[aria-current]:after{transform:translateX(-50%) scaleX(1)}
 .outline{border-color:#a3a39b}
 .pill:active,.round:active{transform:scale(.96)}
 /* Opening frame */
-#home{scroll-margin-top:0;overflow:clip}
-.stage{display:flex;align-items:center;height:var(--stage);position:relative}
+#home{scroll-margin-top:0;overflow:clip;position:relative}
+#heroNet{position:absolute;inset:0 0 var(--track) 0;width:100%;height:calc(100% - var(--track));pointer-events:none;z-index:1;display:block}
+.stage{display:flex;align-items:center;height:var(--stage);position:relative;z-index:2}
 .intro{width:52%;position:relative;z-index:3;padding-bottom:2.25%}
 .eyebrow{gap:14px;font-family:var(--mono);font-size:.84rem;letter-spacing:.148em;font-weight:600;line-height:1.5}
 .eyebrow span{width:35px;height:3px;border-radius:1px;background:var(--orange)}

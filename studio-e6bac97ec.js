@@ -114,6 +114,165 @@ $('#home').addEventListener('pointermove',e=>{
  art.style.setProperty('--y',((e.clientY/innerHeight-.5)*16)+'px');
 });
 $('#home').onpointerleave=()=>{art.style.removeProperty('--x');art.style.removeProperty('--y')};
+// Editorial magnetic constellation canvas in Hero whitespace
+(() => {
+ const canvas=$('#heroNet'), home=$('#home'), vw=$('#viewer'), wm=$('#wfModal');
+ if(!canvas||!home)return;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ let W=0, H=0, dpr=1, pts=[], ripples=[], visible=true, raf=0;
+ const mouse={x:-9999,y:-9999,active:false};
+
+ function initPts(){
+  const area=W*H;
+  const count=Math.max(26,Math.min(68,Math.round(area/15500)));
+  pts=Array.from({length:count},(_,i)=>({
+   x:Math.random()*W,
+   y:Math.random()*H,
+   vx:(Math.random()-.5)*.46,
+   vy:(Math.random()-.5)*.46,
+   r:i%5===0?2.8:1.9+Math.random()*1.1,
+   accent:i%5===0
+  }));
+ }
+ function resize(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  W=r.width; H=r.height;
+  canvas.width=Math.round(W*dpr);
+  canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!pts.length)initPts();
+  else pts.forEach(p=>{p.x=Math.min(W,Math.max(0,p.x));p.y=Math.min(H,Math.max(0,p.y))});
+  if(reduced.matches)draw(false);
+ }
+ function draw(step=true){
+  ctx.clearRect(0,0,W,H);
+  const linkDist=Math.min(148,Math.max(105,W*.105));
+  const grabDist=Math.min(220,Math.max(150,W*.155));
+  const softRing=36;
+
+  if(step){
+   for(const p of pts){
+    if(mouse.active){
+     const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
+     if(d>softRing&&d<grabDist){
+      const pull=(1-d/grabDist)*.055;
+      p.vx+=(dx/d)*pull;
+      p.vy+=(dy/d)*pull;
+     }else if(d>0&&d<=softRing){
+      const push=(1-d/softRing)*.032;
+      p.vx-=(dx/d)*push;
+      p.vy-=(dy/d)*push;
+     }
+    }
+    p.vx*=.986; p.vy*=.986;
+    const sp=Math.hypot(p.vx,p.vy);
+    if(sp<.14){p.vx+=(Math.random()-.5)*.06;p.vy+=(Math.random()-.5)*.06}
+    else if(sp>2.4){p.vx=p.vx/sp*2.4;p.vy=p.vy/sp*2.4}
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<8){p.x=8;p.vx=Math.abs(p.vx)}
+    else if(p.x>W-8){p.x=W-8;p.vx=-Math.abs(p.vx)}
+    if(p.y<8){p.y=8;p.vy=Math.abs(p.vy)}
+    else if(p.y>H-8){p.y=H-8;p.vy=-Math.abs(p.vy)}
+   }
+  }
+
+  // Node-to-node warm ink hairlines
+  ctx.lineWidth=1;
+  for(let i=0;i<pts.length;i++){
+   const a=pts[i];
+   for(let j=i+1;j<pts.length;j++){
+    const b=pts[j];
+    const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<linkDist){
+     const alpha=(1-d/linkDist)*(a.accent||b.accent?.22:.16);
+     ctx.strokeStyle=a.accent&&b.accent?'rgba(255,96,38,'+(alpha*1.35).toFixed(3)+')':'rgba(25,25,23,'+alpha.toFixed(3)+')';
+     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+   }
+  }
+
+  // Magnetic mouse web lines + glow
+  let snapped=0;
+  if(mouse.active){
+   for(const p of pts){
+    const d=Math.hypot(mouse.x-p.x,mouse.y-p.y);
+    if(d<grabDist){
+     snapped++;
+     const t=1-d/grabDist;
+     ctx.strokeStyle='rgba(255,96,38,'+(t*.62).toFixed(3)+')';
+     ctx.lineWidth=1+t*.9;
+     ctx.beginPath();ctx.moveTo(mouse.x,mouse.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    }
+   }
+   if(snapped){
+    ctx.strokeStyle='rgba(255,96,38,.78)';
+    ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(mouse.x,mouse.y,4.6,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='rgba(255,96,38,.14)';
+    ctx.beginPath();ctx.arc(mouse.x,mouse.y,13,0,Math.PI*2);ctx.fill();
+   }
+  }
+
+  // Click ripples
+  for(let i=ripples.length-1;i>=0;i--){
+   const rp=ripples[i];
+   rp.r+=4.4; rp.a*=.93;
+   if(rp.a<.02){ripples.splice(i,1);continue}
+   ctx.strokeStyle='rgba(255,96,38,'+rp.a.toFixed(3)+')';
+   ctx.lineWidth=1.4;
+   ctx.beginPath();ctx.arc(rp.x,rp.y,rp.r,0,Math.PI*2);ctx.stroke();
+  }
+
+  // Draw nodes
+  for(const p of pts){
+   const near=mouse.active&&Math.hypot(mouse.x-p.x,mouse.y-p.y)<grabDist;
+   ctx.fillStyle=near?'rgba(255,96,38,.92)':p.accent?'rgba(255,96,38,.56)':'rgba(25,25,23,.28)';
+   ctx.beginPath();ctx.arc(p.x,p.y,near?p.r+1.1:p.r,0,Math.PI*2);ctx.fill();
+  }
+ }
+
+ function loopNet(){
+  if(!visible||reduced.matches||document.hidden||vw?.open||wm?.open){raf=0;return}
+  draw(true);
+  raf=requestAnimationFrame(loopNet);
+ }
+ function startNet(){
+  if(!raf&&visible&&!reduced.matches&&!document.hidden&&!vw?.open&&!wm?.open)raf=requestAnimationFrame(loopNet);
+ }
+
+ home.addEventListener('pointermove',e=>{
+  if(!pointer.matches&&e.pointerType==='mouse')return;
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left, y=e.clientY-r.top;
+  if(y>=0&&y<=r.height&&x>=0&&x<=r.width){mouse.x=x;mouse.y=y;mouse.active=true;startNet()}
+  else mouse.active=false;
+ },{passive:true});
+ home.addEventListener('pointerleave',()=>{mouse.active=false});
+ home.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,.timeline'))return;
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left, y=e.clientY-r.top;
+  if(y<0||y>r.height)return;
+  ripples.push({x,y,r:6,a:.55});
+  for(const p of pts){
+   const dx=p.x-x, dy=p.y-y, d=Math.hypot(dx,dy);
+   if(d>1&&d<220){const f=(1-d/220)*2.8;p.vx+=(dx/d)*f;p.vy+=(dy/d)*f}
+  }
+  startNet();
+ });
+
+ resize();
+ new ResizeObserver(resize).observe(canvas);
+ new IntersectionObserver(en=>{visible=en[0].isIntersecting;if(visible)startNet()}).observe(home);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)startNet()});
+ reduced.addEventListener('change',()=>{if(reduced.matches)draw(false);else startNet()});
+ vw?.addEventListener('close',startNet);
+ wm?.addEventListener('close',startNet);
+ startNet();
+})();
 let timer;
 function toast(s){
  clearTimeout(timer);$('#toast').textContent=s;$('#toast').classList.add('show');
