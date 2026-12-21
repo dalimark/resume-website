@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="description" content="JUMK 微缩景观盒 · 7 个可交互 Three.js 3D 手办世界合集。">
+<title>微缩景观盒 · 7 个 3D 手办世界 — JUMK Three.js Lab</title>
+<link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
+<style>
+:root{
+ --paper:#f8f7f3;--ink:#191917;--orange:#ff6026;--muted:#676862;--line:#dcdcd5;
+ --dark:#1b1b19;--dark-line:#353530;--wrap:min(90%,1280px);
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+.wrap{width:var(--wrap);margin:0 auto}
+.icon{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;flex:none}
+header{position:sticky;top:0;z-index:20;background:#f8f7f3eb;backdrop-filter:blur(10px);border-bottom:1px solid #19191712}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:flex-end;line-height:1}
+.brand svg{width:92px;height:24px}
+.brand span{width:7px;height:7px;background:var(--orange);border-radius:50%;margin-left:1px;margin-bottom:1px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 18px;border-radius:99px;font-size:.88rem;font-weight:600;border:1.5px solid #b4b4ac;transition:background .2s,color .2s,border-color .2s}
+.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero{padding:clamp(34px,4.5vw,56px) 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 .76rem/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.eyebrow span{width:26px;height:3px;border-radius:2px;background:var(--orange)}
+h1{margin-top:12px;font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:760;letter-spacing:-.03em;line-height:1.12}
+h1 em{font-style:normal;color:var(--orange)}
+.sub{margin-top:12px;color:var(--muted);font-size:.96rem;max-width:66ch}
+main{flex:1;padding:34px 0 72px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--dark);color:var(--paper);border:1px solid #30302b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 20px 44px #19191722}
+.thumb{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;border-bottom:1px solid var(--dark-line)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.15,1)}
+.card:hover .thumb img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;font:700 .7rem/1 var(--mono);color:#fff;background:#121210df;border:1px solid #ffffff24;padding:5px 10px;border-radius:99px}
+.tag{position:absolute;top:12px;right:12px;font:600 .7rem/1 var(--mono);color:var(--orange);background:#121210df;border:1px solid #ff602655;padding:5px 10px;border-radius:99px}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-size:1.14rem;font-weight:700;color:#fff}
+.body p{font-size:.84rem;color:#bcbcb4;line-height:1.62;flex:1}
+.go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:650;color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wordmark" viewBox="0 0 132 34">
+  <g fill="currentColor" transform="translate(6 0) skewX(-10)">
+   <path d="M0 19H9V21Q9 25 13 25T17 21V2H27V20Q27 33 13 33Q0 33 0 21Z"/>
+   <path d="M29 2H39V20Q39 25 43.5 25T48 20V2H58V20Q58 33 43.5 33T29 20Z"/>
+   <path d="M60 32V2H73L78 17L83 2H96V32H87V15L81 32H74.5L69 15V32Z"/>
+   <path d="M98 32V2H108V13L118 2H130L117 15L126 32H115L110 21L108 23V32Z"/>
+  </g>
+ </symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+</svg>
+<header>
+ <div class="wrap nav">
+  <div class="brand-row">
+   <a class="brand" id="backLabBrand" href="/threejs" aria-label="返回 3D 创意实验室"><svg aria-hidden="true"><use href="#wordmark"/></svg><span></span></a>
+  </div>
+  <a class="pill" id="backLabBtn" href="/threejs"><svg class="icon"><use href="#back"/></svg>返回 3D 实验室</a>
+ </div>
+</header>
+<section class="hero">
+ <div class="wrap">
+  <div class="eyebrow"><span></span>MINI WORLD BOX · 7 DIORAMAS</div>
+  <h1>微缩景观盒 · <em>7 个手办世界</em></h1>
+  <p class="sub">选择一个主题即可进入对应 3D 微缩景观。均支持左键旋转、滚轮缩放、点击地标看故事卡、1–4 视角预设以及昼夜 / 四季 / 天气 / 声景实时切换。</p>
+ </div>
+</section>
+<main>
+ <div class="wrap"><div class="grid" id="grid"></div></div>
+</main>
+<footer>
+ <div class="wrap foot"><span>JUMK · Three.js Mini World Box</span><a id="footLink" href="/threejs">jumkkk.com/threejs</a></div>
+</footer>
+<script>
+'use strict';
+(() => {
+ const isLocal = location.protocol === 'file:';
+ const backHref = isLocal ? '../index.html' : '/threejs';
+ document.getElementById('backLabBrand').href = backHref;
+ document.getElementById('backLabBtn').href = backHref;
+ document.getElementById('footLink').href = backHref;
+ const WORLDS = [
+  ['01','ancient-water-town','江南古镇','水乡戏台','22 座江南古建、7000+ 片立体青瓦、梨园古戏台、三处推门入内实景、翡翠滴胶运河与三座地下石窖。'],
+  ['02','modern-metro-city','现代都会社区','双层地铁','7 栋现代住宅与樱花喷泉花园、4 间推门底商，地下双层剖面呈现 B1 停车场/站厅闸机与 B2 进站列车。'],
+  ['03','storybook-brook-town','童话溪畔小镇','山谷叠瀑','双层阶梯欧式木筋村落、旋转木帆风车与飞瀑深潭，5 座建筑支持村民推门采买与三座地下工坊。'],
+  ['04','coastal-fishing-village','海滨灯塔渔村','灯塔海湾','悬崖红白旋转光束灯塔、金沙滩与透明翡翠海湾、四翼木风车与摇橹渔舟，剖面藏有双海事地窖。'],
+  ['05','forest-camp-creek','秘境森林露营','篝火溪瀑','红杉巨松与暖光串灯吊床、石圈动态篝火、弧形木桥与翠绿滴胶飞瀑深潭，剖面藏红狐地穴与储藏窖。'],
+  ['06','sunny-pastoral-ranch','阳光田园牧场','谷仓萌宠','红瓦大谷仓与木质牧舍双推门入内、旋转水车与滴胶溪流、有机菜园与萌宠群，剖面设奶酪与果酒窖。'],
+  ['07','sunny-campus-school','阳光校园','操场校舍','三层红檐教学楼、推门图书室与小卖部、塑胶跑道足球场与露天篮球场，剖面藏地下乒乓球馆与实验室。']
+ ];
+ document.getElementById('grid').innerHTML = WORLDS.map(([num, slug, name, tag, desc]) => {
+  const href = isLocal ? `./${slug}/index.html` : `/threejs/mini-world-box/${slug}`;
+  const img = isLocal ? `./covers/${slug}.jpg` : `/threejs/mini-world-box/covers/${slug}.jpg`;
+  return `
+   <a class="card" href="${href}" target="_blank" rel="noopener">
+    <div class="thumb">
+     <img loading="lazy" src="${img}" alt="${name} 3D 微缩预览">
+     <span class="badge">WORLD ${num}</span>
+     <span class="tag">${tag}</span>
+    </div>
+    <div class="body">
+     <h2>${name}</h2>
+     <p>${desc}</p>
+     <span class="go">进入 3D 世界<svg class="icon"><use href="#arrow"/></svg></span>
+    </div>
+   </a>`;
+ }).join('');
+})();
+</script>
+</body>
+</html>
