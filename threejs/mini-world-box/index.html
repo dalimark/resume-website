@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
-<meta name="description" content="JUMK 微缩景观盒 · 9 个可交互 Three.js 3D 手办世界合集。">
-<title>微缩景观盒 · 9 个 3D 手办世界 — JUMK Three.js Lab</title>
+<meta name="description" content="JUMK 微缩景观盒 · 11 个可交互 Three.js 3D 手办世界合集。">
+<title>微缩景观盒 · 11 个 3D 手办世界 — JUMK Three.js Lab</title>
 <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
 <style>
 :root{
@@ -77,8 +77,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
 </header>
 <section class="hero">
  <div class="wrap">
-  <div class="eyebrow"><span></span>MINI WORLD BOX · 9 DIORAMAS</div>
-  <h1>微缩景观盒 · <em>9 个手办世界</em></h1>
+  <div class="eyebrow"><span></span>MINI WORLD BOX · 11 DIORAMAS</div>
+  <h1>微缩景观盒 · <em>11 个手办世界</em></h1>
   <p class="sub">选择一个主题即可进入对应 3D 微缩景观。均支持左键旋转、滚轮缩放、点击地标看故事卡、1–4 视角预设以及昼夜 / 四季 / 天气 / 声景实时切换。</p>
  </div>
 </section>
@@ -105,7 +105,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
   ['06','sunny-pastoral-ranch','阳光田园牧场','谷仓萌宠','红瓦大谷仓与木质牧舍双推门入内、旋转水车与滴胶溪流、有机菜园与萌宠群，剖面设奶酪与果酒窖。'],
   ['07','sunny-campus-school','阳光校园','操场校舍','三层红檐教学楼、推门图书室与小卖部、塑胶跑道足球场与露天篮球场，剖面藏地下乒乓球馆与实验室。'],
   ['08','splash-water-park','欢乐水上乐园','螺旋滑道','螺旋水滑梯塔、双人竞速滑道、懒人漂流河与白浪瀑布造浪池，配两座推门亭屋及造浪机房/泳具地下剖面。'],
-  ['09','tropical-resort-island','热带海岛度假村','翡翠海岛','360° 翡翠滴胶珊瑚海、U 型茅草别墅与崖顶无边泳池、跨海高脚水上屋与观景塔，剖面藏珊瑚秘洞与朗姆酒窖。']
+  ['09','tropical-resort-island','热带海岛度假村','翡翠海岛','360° 翡翠滴胶珊瑚海、U 型茅草别墅与崖顶无边泳池、跨海高脚水上屋与观景塔，剖面藏珊瑚秘洞与朗姆酒窖。'],
+  ['10','cyberpunk-neon-city','赛博霓虹雨城','霓虹轻轨','新星主塔与全息屏塔楼、高架发光轻轨与悬浮飞行车、3 处推门赛博街铺与滴胶倒影水池，剖面藏义体黑市与量子反应炉机房。'],
+  ['11','floating-sky-island','天空浮岛圣域','云海飞艇','中央悬浮白石城堡与烘焙小屋、左崖风车飞瀑与右崖旋转木马灯塔、空中邮局与巡航飞艇，剖面藏水磨地窖与以太晶矿秘室。']
  ];
  document.getElementById('grid').innerHTML = WORLDS.map(([num, slug, name, tag, desc]) => {
   const href = isLocal ? `./${slug}/index.html` : `/threejs/mini-world-box/${slug}`;
