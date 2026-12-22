@@ -11,6 +11,28 @@
 </style>
   </head>
   <body>
+<style id="mwb-loader-style">
+#mwb-loader{position:fixed;inset:0;z-index:99999;background:#161513;color:#f5f4ef;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .42s ease,visibility .42s ease}
+#mwb-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.mwb-ld-box{width:min(360px,86vw);text-align:center}
+.mwb-ld-kicker{font:600 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;color:#ff6026;text-transform:uppercase;margin-bottom:10px}
+.mwb-ld-title{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em;margin-bottom:18px}
+.mwb-ld-track{position:relative;height:6px;width:100%;border-radius:99px;background:#2b2a26;overflow:hidden;border:1px solid #3c3b35}
+.mwb-ld-bar{position:absolute;inset:0 auto 0 0;width:82%;border-radius:99px;background:linear-gradient(90deg,#ff6026,#ff9357);transform-origin:left center;animation:mwbGrow 4.8s cubic-bezier(.16,.84,.28,1) forwards}
+.mwb-ld-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:mwbSweep 1.15s linear infinite}
+#mwb-loader.ready .mwb-ld-bar{animation:none;width:100%;transition:width .24s ease-out}
+.mwb-ld-sub{margin-top:12px;font-size:12.5px;color:#a5a49c;letter-spacing:.02em}
+@keyframes mwbGrow{0%{transform:scaleX(.08)}35%{transform:scaleX(.46)}75%{transform:scaleX(.84)}100%{transform:scaleX(.95)}}
+@keyframes mwbSweep{0%{transform:translateX(-100%)}100%{transform:translateX(140%)}}
+</style>
+<div id="mwb-loader" role="status" aria-live="polite">
+ <div class="mwb-ld-box">
+  <div class="mwb-ld-kicker">MINI WORLD BOX · WEBGL 3D</div>
+  <div class="mwb-ld-title">江南古镇 · 微缩水乡</div>
+  <div class="mwb-ld-track"><div class="mwb-ld-bar"></div></div>
+  <div class="mwb-ld-sub" id="mwb-ld-sub">正在加载并烘焙 3D 光照与微缩场景…</div>
+ </div>
+</div>
     <div id="app"></div>
   <script>var $v=Object.defineProperty;var Kv=($n,sn,En)=>sn in $n?$v($n,sn,{enumerable:!0,configurable:!0,writable:!0,value:En}):$n[sn]=En;var ee=($n,sn,En)=>Kv($n,typeof sn!="symbol"?sn+"":sn,En);(function(){"use strict";/**
  * @license
@@ -4823,5 +4845,27 @@ varying vec3 vLeafWNorm;`).replace("#include <worldpos_vertex>",`#include <world
     <div class="hud-story-desc"></div>
   `;const s=n.querySelector(".hud-story-title"),o=n.querySelector(".hud-story-sub"),r=n.querySelector(".hud-story-desc");n.querySelector(".hud-story-close").onclick=()=>t.closeStory(),i.appendChild(n);const a=document.createElement("button");a.className="hud-restore-btn",a.textContent="显示控制栏 (H)",a.onclick=()=>t.toggleUi(),i.appendChild(a);const c=new Map,l=(G,X,st)=>{let ut=c.get(G);ut||(ut=new Map,c.set(G,ut));const Y=ut.get(X)??[];Y.push(st),ut.set(X,Y)},h=Xi.map(G=>({value:String(G.id),text:`${G.id}${G.label.slice(0,2)}`,mobileText:G.label.slice(0,2),title:`视角 ${G.id}：${G.label} (快捷键 ${G.id})`,onClick:()=>t.goToPreset(G.id)})),f=[{value:"day",text:"白",title:"白天暖阳",onClick:()=>t.setTimeMode("day")},{value:"sunset",text:"暮",title:"落日余晖",onClick:()=>t.setTimeMode("sunset")},{value:"night",text:"夜",title:"古镇夜色",onClick:()=>t.setTimeMode("night")}],u=[{value:"spring",text:"春",title:"暮春桃韵",onClick:()=>t.setSeason("spring")},{value:"summer",text:"夏",title:"盛夏荷风",onClick:()=>t.setSeason("summer")},{value:"autumn",text:"秋",title:"金秋枫韵",onClick:()=>t.setSeason("autumn")},{value:"winter",text:"冬",title:"初冬雪霁",onClick:()=>t.setSeason("winter")}],d=[{value:"clear",text:"晴",title:"晴朗",onClick:()=>t.setWeather("clear")},{value:"windy",text:"风",title:"微风拂柳",onClick:()=>t.setWeather("windy")},{value:"rain",text:"雨",title:"江南细雨",onClick:()=>t.setWeather("rain")},{value:"snow",text:"雪",title:"初冬飘雪（仅冬季可用）",onClick:()=>t.setWeather("snow")}],m=[{value:"low",text:"低",title:"低画质（流畅省电）",onClick:()=>t.setQuality("low")},{value:"medium",text:"中",title:"中画质（均衡推荐）",onClick:()=>t.setQuality("medium")},{value:"high",text:"高",title:"高画质（精细阴影+泛光）",onClick:()=>t.setQuality("high")}],v=[],g=[],p=G=>{const X=(ot,xt,mt)=>{const pt=document.createElement("button");return pt.className=G,pt.textContent=ot,pt.title=xt,pt.onclick=mt,pt},st=X("音效","切换水乡环境声景（纯代码合成）",()=>t.toggleSound()),ut=X("暂停","暂停 / 继续 (Space)",()=>t.togglePause()),Y=X("重置","重置视角 (R)",()=>t.resetCamera()),Q=X("隐藏","隐藏界面 (H)",()=>t.toggleUi()),vt=X("全屏","全屏切换 (F)",()=>t.toggleFullscreen());return v.push(st),g.push(ut),[st,ut,Y,Q,vt]},M=document.createElement("div");M.className="hud-dock",i.appendChild(M);const x=(G,X)=>{const st=document.createElement("div");st.className="hud-pills",X.forEach(ut=>{const Y=document.createElement("button");Y.className="hud-btn",Y.textContent=ut.text,Y.title=ut.title,Y.onclick=ut.onClick,st.appendChild(Y),l(G,ut.value,Y)}),M.appendChild(st)},_=()=>{const G=document.createElement("span");G.className="hud-sep",M.appendChild(G)};x("preset",h),_(),x("time",f),_(),x("season",u),_(),x("weather",d),_(),x("quality",m),_();const T=document.createElement("div");T.className="hud-pills",T.append(...p("hud-btn")),M.appendChild(T);let S=!1;const R=document.createElement("div");R.className="hud-mobile-sheet",i.appendChild(R);const A=(G,X,st,ut)=>{const Y=document.createElement("div");Y.className="hud-sheet-row";const Q=document.createElement("span");Q.className="hud-sheet-label",Q.textContent=G,Y.appendChild(Q);const vt=document.createElement("div");vt.className=`hud-sheet-grid cols-${ut}`,st.forEach(ot=>{const xt=document.createElement("button");xt.className="hud-sheet-btn",xt.textContent=ot.mobileText??ot.text,xt.title=ot.title,xt.onclick=ot.onClick,vt.appendChild(xt),l(X,ot.value,xt)}),Y.appendChild(vt),R.appendChild(Y)};A("视角","preset",h,4),A("季节","season",u,4),A("天气","weather",d,4),A("画质","quality",m,3);const y=document.createElement("div");y.className="hud-sheet-row";const w=document.createElement("span");w.className="hud-sheet-label",w.textContent="工具";const b=document.createElement("div");b.className="hud-sheet-grid cols-5",b.append(...p("hud-sheet-btn")),y.append(w,b),R.appendChild(y);const C=document.createElement("div");C.className="hud-mobile-bar",i.appendChild(C);const P=document.createElement("button");P.className="hud-mbar-btn hud-mbar-cycle",P.title="点击切换下一个视角",P.onclick=()=>{const G=t.state.activePreset%Xi.length+1;t.goToPreset(G)},C.appendChild(P);const F=document.createElement("span");F.className="hud-sep",C.appendChild(F);const L=document.createElement("div");L.className="hud-pills",f.forEach(G=>{const X=document.createElement("button");X.className="hud-mbar-btn",X.textContent=G.text,X.title=G.title,X.onclick=G.onClick,L.appendChild(X),l("time",G.value,X)}),C.appendChild(L);const O=document.createElement("span");O.className="hud-sep",C.appendChild(O);const H=document.createElement("button");H.className="hud-mbar-btn hud-mbar-more",H.textContent="更多 ▴";const k=G=>{S=G,R.classList.toggle("is-open",S),H.classList.toggle("is-active",S),H.textContent=S?"收起 ▾":"更多 ▴"};H.onclick=()=>k(!S),C.appendChild(H),i.addEventListener("pointerdown",G=>{if(!S)return;const X=G.target;!R.contains(X)&&!C.contains(X)&&k(!1)}),window.addEventListener("keydown",G=>{G.target instanceof HTMLInputElement||G.target instanceof HTMLTextAreaElement||(G.key>="1"&&G.key<="4"?t.goToPreset(Number(G.key)):G.code==="Space"?(G.preventDefault(),t.togglePause()):G.key==="r"||G.key==="R"?t.resetCamera():G.key==="h"||G.key==="H"?t.toggleUi():(G.key==="f"||G.key==="F")&&t.toggleFullscreen())});const W=G=>{var vt;const X=(ot,xt)=>{const mt=c.get(ot);mt&&mt.forEach((pt,Gt)=>{const Ft=Gt===xt;pt.forEach(Tt=>Tt.classList.toggle("is-active",Ft))})};X("preset",String(G.activePreset)),X("time",G.timeMode),X("season",G.season),X("weather",G.weather),X("quality",G.quality);const st=Xi.find(ot=>ot.id===G.activePreset)??Xi[0];P.textContent=`${st.label.slice(0,2)} ↻`;const ut=((vt=c.get("weather"))==null?void 0:vt.get("snow"))??[],Y=G.season==="winter";ut.forEach(ot=>{ot.disabled=!Y,ot.classList.toggle("is-disabled",!Y),ot.title=Y?"初冬飘雪（地面生积雪）":"仅冬季可切换飘雪"}),v.forEach(ot=>{ot.classList.toggle("is-active",G.soundEnabled),ot.textContent=G.soundEnabled?"音开":"音效"}),g.forEach(ot=>{ot.textContent=G.paused?"继续":"暂停",ot.classList.toggle("is-active",G.paused)}),G.uiHidden&&S&&k(!1),M.classList.toggle("is-hidden",G.uiHidden),C.classList.toggle("is-hidden",G.uiHidden),e.classList.toggle("is-hidden",G.uiHidden),a.classList.toggle("is-visible",G.uiHidden);const Q=!!G.activeStory&&!G.uiHidden;n.classList.toggle("is-visible",Q),G.activeStory&&(s.textContent=G.activeStory.title,o.textContent=G.activeStory.subtitle,r.textContent=G.activeStory.description)};return W(t.state),W}const nl=document.getElementById("app");if(!nl)throw new Error("Missing #app container");let Pr=null;const Zv=new Xv(nl,i=>{Pr==null||Pr(i)});Pr=Yv(nl,Zv)})();
 </script>
-  </body>
+  <script>
+(function(){
+ var el=document.getElementById('mwb-loader'), sub=document.getElementById('mwb-ld-sub');
+ if(!el)return;
+ var done=false;
+ function finish(){
+  if(done)return; done=true;
+  if(sub)sub.textContent='场景就绪';
+  el.classList.add('ready');
+  setTimeout(function(){el.classList.add('done');setTimeout(function(){el.remove();var st=document.getElementById('mwb-loader-style');if(st)st.remove()},460)},140);
+ }
+ function waitCanvas(){
+  if(document.querySelector('#app canvas')){
+   requestAnimationFrame(function(){requestAnimationFrame(finish)});
+  }else{
+   setTimeout(waitCanvas,60);
+  }
+ }
+ waitCanvas();
+ setTimeout(finish,10000);
+})();
+</script>
+</body>
 </html>
