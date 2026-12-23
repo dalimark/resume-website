@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
-<meta name="description" content="JUMK 微缩景观盒 · 11 个可交互 Three.js 3D 手办世界合集。">
-<title>微缩景观盒 · 11 个 3D 手办世界 — JUMK Three.js Lab</title>
+<meta name="description" content="JUMK 微缩景观盒 · 16 个可交互 Three.js 3D 手办世界合集。">
+<title>微缩景观盒 · 16 个 3D 手办世界 — JUMK Three.js Lab</title>
 <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
 <style>
 :root{
@@ -77,8 +77,8 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
 </header>
 <section class="hero">
  <div class="wrap">
-  <div class="eyebrow"><span></span>MINI WORLD BOX · 11 DIORAMAS</div>
-  <h1>微缩景观盒 · <em>11 个手办世界</em></h1>
+  <div class="eyebrow"><span></span>MINI WORLD BOX · 16 DIORAMAS</div>
+  <h1>微缩景观盒 · <em>16 个手办世界</em></h1>
   <p class="sub">选择一个主题即可进入对应 3D 微缩景观。均支持左键旋转、滚轮缩放、点击地标看故事卡、1–4 视角预设以及昼夜 / 四季 / 天气 / 声景实时切换。</p>
  </div>
 </section>
@@ -107,7 +107,12 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
   ['08','splash-water-park','欢乐水上乐园','螺旋滑道','螺旋水滑梯塔、双人竞速滑道、懒人漂流河与白浪瀑布造浪池，配两座推门亭屋及造浪机房/泳具地下剖面。'],
   ['09','tropical-resort-island','热带海岛度假村','翡翠海岛','360° 翡翠滴胶珊瑚海、U 型茅草别墅与崖顶无边泳池、跨海高脚水上屋与观景塔，剖面藏珊瑚秘洞与朗姆酒窖。'],
   ['10','cyberpunk-neon-city','赛博霓虹雨城','霓虹轻轨','新星主塔与全息屏塔楼、高架发光轻轨与悬浮飞行车、3 处推门赛博街铺与滴胶倒影水池，剖面藏义体黑市与量子反应炉机房。'],
-  ['11','floating-sky-island','天空浮岛圣域','云海飞艇','中央悬浮白石城堡与烘焙小屋、左崖风车飞瀑与右崖旋转木马灯塔、空中邮局与巡航飞艇，剖面藏水磨地窖与以太晶矿秘室。']
+  ['11','floating-sky-island','天空浮岛圣域','云海飞艇','中央悬浮白石城堡与烘焙小屋、左崖风车飞瀑与右崖旋转木马灯塔、空中邮局与巡航飞艇，剖面藏水磨地窖与以太晶矿秘室。'],
+  ['12','fantasy-dungeon-depths','奇幻地下城秘境','熔岩暗河','多层洞窟双堡垒与矮人铁匠铺三处推门入内、双石拱桥跨碧蓝滴胶暗河与冒险小队，岩层剖面流淌熔岩并藏晶矿秘窟与符文圣殿。'],
+  ['13','wasteland-outpost','末日废土据点','荒原哨所','坚守瞭望塔与高台报废客车、可推门集装箱舱与废土便利店、下沉修车篝火营地与滴胶蓄水池，剖面藏避难物资库与滤水泵房。'],
+  ['14','candy-sweet-kingdom','糖果甜点王国','果冻姜饼','多层海绵蛋糕与发光软糖底座、3 座可推门糖霜姜饼屋、奶油巧克力山与苏打蓝果冻河曲奇拱桥，剖面藏焦糖烘焙工坊与晶糖密室。'],
+  ['15','wonderland-theme-park','奇幻游乐园','摩天飞车','星梦摩天轮、旋转木马、童话城堡云霄飞车与碰碰车赛场，配音乐喷泉滴胶池与 3 处推门建筑，剖面藏摩天轮动力机房与喷泉泵站。'],
+  ['16','safari-wildlife-zoo','萌趣动物园','瀑布萌宠','翠瀑天鹅湖、猛兽虎穴、熊猫岩洞、草食牧场与长颈鹿棕熊苑五大栖息地，配滴胶锦鲤池、3 处推门木屋与过滤室/配餐间地下剖面。']
  ];
  document.getElementById('grid').innerHTML = WORLDS.map(([num, slug, name, tag, desc]) => {
   const href = isLocal ? `./${slug}/index.html` : `/threejs/mini-world-box/${slug}`;
