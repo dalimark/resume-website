@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
-<meta name="description" content="JUMK 微缩景观盒 · 16 个可交互 Three.js 3D 手办世界合集。">
-<title>微缩景观盒 · 16 个 3D 手办世界 — JUMK Three.js Lab</title>
+<meta name="description" content="JUMK 微缩世界 · 广州塔珠江两岸满配 3D 互动沙盘。">
+<title>微缩世界 · 广州塔珠江两岸 — JUMK Three.js Lab</title>
 <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg">
 <style>
 :root{
@@ -36,7 +36,7 @@ h1{margin-top:12px;font-size:clamp(1.9rem,3.6vw,3.1rem);font-weight:760;letter-s
 h1 em{font-style:normal;color:var(--orange)}
 .sub{margin-top:12px;color:var(--muted);font-size:.96rem;max-width:66ch}
 main{flex:1;padding:34px 0 72px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:minmax(0,680px);gap:22px}
 .card{background:var(--dark);color:var(--paper);border:1px solid #30302b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,border-color .22s,box-shadow .22s}
 .card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 20px 44px #19191722}
 .thumb{position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;border-bottom:1px solid var(--dark-line)}
@@ -44,14 +44,12 @@ main{flex:1;padding:34px 0 72px}
 .card:hover .thumb img{transform:scale(1.04)}
 .badge{position:absolute;top:12px;left:12px;font:700 .7rem/1 var(--mono);color:#fff;background:#121210df;border:1px solid #ffffff24;padding:5px 10px;border-radius:99px}
 .tag{position:absolute;top:12px;right:12px;font:600 .7rem/1 var(--mono);color:var(--orange);background:#121210df;border:1px solid #ff602655;padding:5px 10px;border-radius:99px}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h2{font-size:1.14rem;font-weight:700;color:#fff}
-.body p{font-size:.84rem;color:#bcbcb4;line-height:1.62;flex:1}
-.go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:650;color:var(--orange)}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.body h2{font-size:1.22rem;font-weight:700;color:#fff}
+.body p{font-size:.88rem;color:#bcbcb4;line-height:1.68;flex:1}
+.go{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:650;color:var(--orange)}
 footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:var(--muted)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -77,9 +75,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
 </header>
 <section class="hero">
  <div class="wrap">
-  <div class="eyebrow"><span></span>MINI WORLD BOX · 16 DIORAMAS</div>
-  <h1>微缩景观盒 · <em>16 个手办世界</em></h1>
-  <p class="sub">选择一个主题即可进入对应 3D 微缩景观。均支持左键旋转、滚轮缩放、点击地标看故事卡、1–4 视角预设以及昼夜 / 四季 / 天气 / 声景实时切换。</p>
+  <div class="eyebrow"><span></span>MINI WORLD BOX · COLLECTOR EDITION</div>
+  <h1>微缩世界 · <em>广州塔珠江两岸</em></h1>
+  <p class="sub">基于 Blender 精模 + Draco 压缩与自定义 WebGL2 着色器打造的 1:100 广州塔微缩世界，支持 24 组视角/搭乘模式、3 种时段、6 种广州天气、6 彩蛋沙盘寻宝与空间声景。</p>
  </div>
 </section>
 <main>
@@ -97,22 +95,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
  document.getElementById('backLabBtn').href = backHref;
  document.getElementById('footLink').href = backHref;
  const WORLDS = [
-  ['01','ancient-water-town','江南古镇','水乡戏台','22 座江南古建、7000+ 片立体青瓦、梨园古戏台、三处推门入内实景、翡翠滴胶运河与三座地下石窖。'],
-  ['02','modern-metro-city','现代都会社区','双层地铁','7 栋现代住宅与樱花喷泉花园、4 间推门底商，地下双层剖面呈现 B1 停车场/站厅闸机与 B2 进站列车。'],
-  ['03','storybook-brook-town','童话溪畔小镇','山谷叠瀑','双层阶梯欧式木筋村落、旋转木帆风车与飞瀑深潭，5 座建筑支持村民推门采买与三座地下工坊。'],
-  ['04','coastal-fishing-village','海滨灯塔渔村','灯塔海湾','悬崖红白旋转光束灯塔、金沙滩与透明翡翠海湾、四翼木风车与摇橹渔舟，剖面藏有双海事地窖。'],
-  ['05','forest-camp-creek','秘境森林露营','篝火溪瀑','红杉巨松与暖光串灯吊床、石圈动态篝火、弧形木桥与翠绿滴胶飞瀑深潭，剖面藏红狐地穴与储藏窖。'],
-  ['06','sunny-pastoral-ranch','阳光田园牧场','谷仓萌宠','红瓦大谷仓与木质牧舍双推门入内、旋转水车与滴胶溪流、有机菜园与萌宠群，剖面设奶酪与果酒窖。'],
-  ['07','sunny-campus-school','阳光校园','操场校舍','三层红檐教学楼、推门图书室与小卖部、塑胶跑道足球场与露天篮球场，剖面藏地下乒乓球馆与实验室。'],
-  ['08','splash-water-park','欢乐水上乐园','螺旋滑道','螺旋水滑梯塔、双人竞速滑道、懒人漂流河与白浪瀑布造浪池，配两座推门亭屋及造浪机房/泳具地下剖面。'],
-  ['09','tropical-resort-island','热带海岛度假村','翡翠海岛','360° 翡翠滴胶珊瑚海、U 型茅草别墅与崖顶无边泳池、跨海高脚水上屋与观景塔，剖面藏珊瑚秘洞与朗姆酒窖。'],
-  ['10','cyberpunk-neon-city','赛博霓虹雨城','霓虹轻轨','新星主塔与全息屏塔楼、高架发光轻轨与悬浮飞行车、3 处推门赛博街铺与滴胶倒影水池，剖面藏义体黑市与量子反应炉机房。'],
-  ['11','floating-sky-island','天空浮岛圣域','云海飞艇','中央悬浮白石城堡与烘焙小屋、左崖风车飞瀑与右崖旋转木马灯塔、空中邮局与巡航飞艇，剖面藏水磨地窖与以太晶矿秘室。'],
-  ['12','fantasy-dungeon-depths','奇幻地下城秘境','熔岩暗河','多层洞窟双堡垒与矮人铁匠铺三处推门入内、双石拱桥跨碧蓝滴胶暗河与冒险小队，岩层剖面流淌熔岩并藏晶矿秘窟与符文圣殿。'],
-  ['13','wasteland-outpost','末日废土据点','荒原哨所','坚守瞭望塔与高台报废客车、可推门集装箱舱与废土便利店、下沉修车篝火营地与滴胶蓄水池，剖面藏避难物资库与滤水泵房。'],
-  ['14','candy-sweet-kingdom','糖果甜点王国','果冻姜饼','多层海绵蛋糕与发光软糖底座、3 座可推门糖霜姜饼屋、奶油巧克力山与苏打蓝果冻河曲奇拱桥，剖面藏焦糖烘焙工坊与晶糖密室。'],
-  ['15','wonderland-theme-park','奇幻游乐园','摩天飞车','星梦摩天轮、旋转木马、童话城堡云霄飞车与碰碰车赛场，配音乐喷泉滴胶池与 3 处推门建筑，剖面藏摩天轮动力机房与喷泉泵站。'],
-  ['16','safari-wildlife-zoo','萌趣动物园','瀑布萌宠','翠瀑天鹅湖、猛兽虎穴、熊猫岩洞、草食牧场与长颈鹿棕熊苑五大栖息地，配滴胶锦鲤池、3 处推门木屋与过滤室/配餐间地下剖面。']
+  ['01','canton-tower','广州塔微缩世界','珠江两岸满配','涵盖小蛮腰动态 LED 灯光、海心桥、猎德大桥、珠江新城、双层地下地铁剖面与 24 组沉浸搭乘视角，支持 6 种广州天气、沙盘寻宝、夜景放烟花与烫金明信片拍照。']
  ];
  document.getElementById('grid').innerHTML = WORLDS.map(([num, slug, name, tag, desc]) => {
   const href = isLocal ? `./${slug}/index.html` : `/threejs/mini-world-box/${slug}`;
@@ -127,7 +110,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:.84rem;color:va
     <div class="body">
      <h2>${name}</h2>
      <p>${desc}</p>
-     <span class="go">进入 3D 世界<svg class="icon"><use href="#arrow"/></svg></span>
+     <span class="go">进入广州塔微缩世界<svg class="icon"><use href="#arrow"/></svg></span>
     </div>
    </a>`;
  }).join('');

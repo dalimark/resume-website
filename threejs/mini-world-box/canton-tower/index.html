@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/threejs/mini-world-box/canton-tower/" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>广州塔微缩世界 · 珠江两岸满配沙盘</title>
+    <link rel="icon" type="image/svg+xml" href="https://jumk-1455880023.cos.ap-guangzhou.myqcloud.com/jumk-studio-v1/mark.svg" />
+    <script type="module" crossorigin src="./assets/index-D4pNJC16.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-B1jR6yl0.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BX9s6PKk.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+      <div id="shutter-flash" class="shutter-flash"></div>
+
+      <!-- Elegant Museum Collector Loading Screen -->
+      <div id="loader-screen" class="loader-screen">
+        <div class="loader-card">
+          <div class="loader-badge">PEARL RIVER 1:100 COLLECTOR EDITION</div>
+          <h1 class="loader-title">广州塔微缩世界</h1>
+          <p id="loader-status" class="loader-status">正在加载珠江两岸 3D 沙盘…</p>
+          <div class="loader-bar-track">
+            <div id="loader-bar-fill" class="loader-bar-fill"></div>
+          </div>
+          <div id="loader-percent" class="loader-percent">0%</div>
+        </div>
+      </div>
+
+      <!-- Unified Collapsible Touch-First Glassmorphic HUD -->
+      <div id="hud-root" class="hud-root">
+        <!-- Top-Left Title & FPS -->
+        <div class="glass-panel top-left">
+          <div class="title-main">广州塔微缩世界 · 珠江两岸满配沙盘</div>
+          <div class="title-sub">
+            <span id="hint-text">拖拽旋转 · 双指缩放 · 点电车/游船/地铁触发彩蛋 · 夜景点击天空放烟花</span>
+            <span id="fps-badge" class="fps-badge">60 FPS · WebGL2</span>
+          </div>
+        </div>
+
+        <!-- Top-Center Floating Easter-Egg / Treasure Toast -->
+        <div id="hud-toast" class="glass-panel hud-toast hidden"></div>
+
+        <!-- Top-Right Postcard Photo + Hide UI Pills -->
+        <div class="top-right-bar">
+          <button id="btn-photo" class="pill-btn top-util-btn" type="button">拍照</button>
+          <button id="btn-hide-ui" class="pill-btn top-util-btn" type="button">隐藏UI</button>
+        </div>
+
+        <!-- Right-Center Dismissible Landmark Story Card -->
+        <div id="story-card" class="glass-panel story-card hidden">
+          <div class="story-header">
+            <h2 id="story-title" class="story-title"></h2>
+            <button id="btn-close-story" class="pill-btn close-btn" type="button" aria-label="关闭">✕</button>
+          </div>
+          <div id="story-sub" class="story-sub"></div>
+          <p id="story-body" class="story-body"></p>
+        </div>
+
+        <!-- Bottom Unified Stack: Collapsible Category Drawers + Single-Row Master Bar -->
+        <div class="bottom-stack">
+          <!-- Drawer 1: Categorized Camera Presets (24 views!) -->
+          <div id="drawer-cam" class="glass-panel drawer-panel hidden">
+            <div class="drawer-header">
+              <div id="cam-group-tabs" class="drawer-tabs"></div>
+              <button class="pill-btn collapse-btn" data-collapse type="button">收起 ▾</button>
+            </div>
+            <div id="cam-group-grids" class="cam-grids-host"></div>
+          </div>
+
+          <!-- Drawer 2: Time of Day, Weather & Tower LED -->
+          <div id="drawer-env" class="glass-panel drawer-panel hidden">
+            <div class="drawer-header">
+              <span class="drawer-title">天时 · 天气 · 塔身灯效</span>
+              <button class="pill-btn collapse-btn" data-collapse type="button">收起 ▾</button>
+            </div>
+            <div id="time-btns" class="drawer-grid grid-3"></div>
+            <div id="weather-btns" class="drawer-grid grid-3"></div>
+            <button id="btn-led" class="pill-btn full-width" type="button">塔身灯效: 经典彩虹（点击切换）</button>
+          </div>
+
+          <!-- Drawer 3: Floor Cutaway Focus & Zoom -->
+          <div id="drawer-floor" class="glass-panel drawer-panel hidden">
+            <div class="drawer-header">
+              <span class="drawer-title">剖面楼层 · 视野缩放</span>
+              <button class="pill-btn collapse-btn" data-collapse type="button">收起 ▾</button>
+            </div>
+            <div id="floor-btns" class="drawer-grid grid-4"></div>
+            <div class="drawer-grid grid-2">
+              <button id="btn-zoom-in" class="pill-btn" type="button">＋ 放大靠近</button>
+              <button id="btn-zoom-out" class="pill-btn" type="button">－ 缩小拉远</button>
+            </div>
+          </div>
+
+          <!-- Drawer 4: Kids Play, Treasure Hunt & Interactive Fun -->
+          <div id="drawer-play" class="glass-panel drawer-panel hidden">
+            <div class="drawer-header">
+              <span class="drawer-title">亲子玩法 · 彩蛋互动（夜景点击天空可放烟花）</span>
+              <button class="pill-btn collapse-btn" data-collapse type="button">收起 ▾</button>
+            </div>
+            <div id="hunt-status" class="hunt-status">点击「沙盘寻宝」寻找隐藏的 6 个微缩彩蛋，集齐放烟花庆祝！</div>
+            <div class="drawer-grid grid-3">
+              <button id="btn-hunt" class="pill-btn" type="button">沙盘寻宝 (0/6)</button>
+              <button id="btn-hunt-clue" class="pill-btn" type="button">飞去线索附近</button>
+              <button id="btn-tour" class="pill-btn" type="button">自动巡航</button>
+              <button id="btn-firework-one" class="pill-btn" type="button">放一朵烟花</button>
+              <button id="btn-tram-bell" class="pill-btn" type="button">电车叮叮铃</button>
+              <button id="btn-boat-horn" class="pill-btn" type="button">游船鸣汽笛</button>
+            </div>
+          </div>
+
+          <!-- Drawer 5: Visual & Audio Settings -->
+          <div id="drawer-settings" class="glass-panel drawer-panel hidden">
+            <div class="drawer-header">
+              <span class="drawer-title">画面与交互设置</span>
+              <button class="pill-btn collapse-btn" data-collapse type="button">收起 ▾</button>
+            </div>
+            <div class="drawer-grid grid-2">
+              <button id="btn-sound" class="pill-btn" type="button">空间声景: 关 (点击开启)</button>
+              <button id="btn-bloom" class="pill-btn active" type="button">辉光质感: 开</button>
+              <button id="btn-quality" class="pill-btn" type="button">Cinema · 高清</button>
+            </div>
+          </div>
+
+          <!-- Master Dock Bar (Single Clean Row of 5 Large Touch-Friendly Category Buttons) -->
+          <div class="glass-panel master-bar">
+            <button id="btn-dock-cam" class="pill-btn master-btn" type="button">机位 · 沙盘全景 ▴</button>
+            <button id="btn-dock-env" class="pill-btn master-btn" type="button">天时 · 白天 ▴</button>
+            <button id="btn-dock-floor" class="pill-btn master-btn" type="button">楼层 · 地面 ▴</button>
+            <button id="btn-dock-play" class="pill-btn master-btn" type="button">玩法 ▴</button>
+            <button id="btn-dock-settings" class="pill-btn master-btn" type="button">设置 ▴</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restore UI Floating Pill (shown when HUD is hidden) -->
+      <button id="btn-restore-ui" class="pill-btn top-util-btn restore-ui-btn hidden" type="button">显示UI</button>
+    </div>
+
+  </body>
+</html>

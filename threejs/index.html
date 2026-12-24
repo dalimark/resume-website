@@ -284,97 +284,25 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
    ]
   },
   {
-   id: 'mini-world-box',
+   id: 'canton-tower',
    num: '03',
-   type: 'collection',
-   status: 'LIVE · 16 WORLDS',
-   category: '3D 微缩景观合集 · 16 大主题世界',
+   status: 'LIVE · 3D WEBGL',
+   category: '3D 微缩世界 · 广州塔珠江两岸',
    date: '2026.12',
-   title: '微缩景观盒 — 16 个可交互 3D 手办世界',
-   lead: '统一采用纯前端 3D 体素全局光照、开放式地质/水体剖面与桌景手办摄影质感。通过下方单列下拉选择任意主题预览画面，点击即可进入对应 3D 微缩世界。',
-   galleryHref: isLocal ? './mini-world-box/index.html' : '/threejs/mini-world-box',
-   opsLine: '操作：左键旋转 · 滚轮缩放 · 右键平移 · 点击地标看故事卡 · 1–4 切视角 · 昼夜/四季/天气/音效',
-   worlds: [
-    {
-     slug: 'ancient-water-town', num: '01', name: '江南古镇', tag: '水乡戏台',
-     desc: '22 座江南古建、7000+ 片立体青瓦、梨园古戏台、三处推门入内实景、翡翠滴胶运河实时倒影与三座地下石窖。',
-     cover: 'mini-world-box/covers/ancient-water-town.jpg'
-    },
-    {
-     slug: 'modern-metro-city', num: '02', name: '现代都会社区', tag: '双层地铁',
-     desc: '7 栋现代住宅与樱花喷泉花园、4 间推门底商，地下双层剖面实景呈现 B1 停车场/地铁站厅闸机与 B2 进站列车。',
-     cover: 'mini-world-box/covers/modern-metro-city.jpg'
-    },
-    {
-     slug: 'storybook-brook-town', num: '03', name: '童话溪畔小镇', tag: '山谷叠瀑',
-     desc: '双层阶梯欧式木筋村落、旋转木帆风车与飞瀑深潭，5 座建筑支持村民推门采买，剖面内嵌三座暖灯工坊地窖。',
-     cover: 'mini-world-box/covers/storybook-brook-town.jpg'
-    },
-    {
-     slug: 'coastal-fishing-village', num: '04', name: '海滨灯塔渔村', tag: '灯塔海湾',
-     desc: '悬崖红白旋转光束灯塔、金沙滩与透明翡翠海湾、四翼木风车与摇橹渔舟，东/北剖面藏有海产腌制与船具地窖。',
-     cover: 'mini-world-box/covers/coastal-fishing-village.jpg'
-    },
-    {
-     slug: 'forest-camp-creek', num: '05', name: '秘境森林露营', tag: '篝火溪瀑',
-     desc: '红杉巨松与暖光串灯吊床、石圈动态篝火、弧形木桥与翠绿滴胶飞瀑深潭，剖面藏有红狐地穴与露营储藏窖。',
-     cover: 'mini-world-box/covers/forest-camp-creek.jpg'
-    },
-    {
-     slug: 'sunny-pastoral-ranch', num: '06', name: '阳光田园牧场', tag: '谷仓萌宠',
-     desc: '红瓦大谷仓与木质牧舍双推门入内、旋转水车与滴胶溪流、有机菜园与奶牛小猪羊群，剖面设奶酪与果酒农窖。',
-     cover: 'mini-world-box/covers/sunny-pastoral-ranch.jpg'
-    },
-    {
-     slug: 'sunny-campus-school', num: '07', name: '阳光校园', tag: '操场校舍',
-     desc: '三层红檐教学楼、推门图书室与小卖部、塑胶跑道足球场与露天篮球场、喷泉花园，剖面藏地下乒乓球馆与实验室。',
-     cover: 'mini-world-box/covers/sunny-campus-school.jpg'
-    },
-    {
-     slug: 'splash-water-park', num: '08', name: '欢乐水上乐园', tag: '螺旋滑道',
-     desc: '螺旋水滑梯塔、双人竞速滑道、懒人漂流河与白浪瀑布造浪池，配两座推门亭屋及造浪机房/泳具地下剖面。',
-     cover: 'mini-world-box/covers/splash-water-park.jpg'
-    },
-    {
-     slug: 'tropical-resort-island', num: '09', name: '热带海岛度假村', tag: '翡翠海岛',
-     desc: '360° 翡翠滴胶珊瑚海、U 型茅草别墅与崖顶无边泳池、跨海高脚水上屋与观景塔，剖面藏珊瑚秘洞与朗姆酒窖。',
-     cover: 'mini-world-box/covers/tropical-resort-island.jpg'
-    },
-    {
-     slug: 'cyberpunk-neon-city', num: '10', name: '赛博霓虹雨城', tag: '霓虹轻轨',
-     desc: '新星主塔与全息屏塔楼、高架发光轻轨与悬浮飞行车、3 处推门赛博街铺与滴胶倒影水池，剖面藏义体黑市与量子反应炉机房。',
-     cover: 'mini-world-box/covers/cyberpunk-neon-city.jpg'
-    },
-    {
-     slug: 'floating-sky-island', num: '11', name: '天空浮岛圣域', tag: '云海飞艇',
-     desc: '中央悬浮白石城堡与烘焙小屋、左崖风车飞瀑与右崖旋转木马灯塔、空中邮局与巡航飞艇，剖面藏水磨地窖与以太晶矿秘室。',
-     cover: 'mini-world-box/covers/floating-sky-island.jpg'
-    },
-    {
-     slug: 'fantasy-dungeon-depths', num: '12', name: '奇幻地下城秘境', tag: '熔岩暗河',
-     desc: '多层洞窟双堡垒与矮人铁匠铺三处推门入内、双石拱桥跨碧蓝滴胶暗河与冒险小队，岩层剖面流淌熔岩并藏晶矿秘窟与符文圣殿。',
-     cover: 'mini-world-box/covers/fantasy-dungeon-depths.jpg'
-    },
-    {
-     slug: 'wasteland-outpost', num: '13', name: '末日废土据点', tag: '荒原哨所',
-     desc: '坚守瞭望塔与高台报废客车、可推门集装箱舱与废土便利店、下沉修车篝火营地与滴胶蓄水池，剖面藏避难物资库与滤水泵房。',
-     cover: 'mini-world-box/covers/wasteland-outpost.jpg'
-    },
-    {
-     slug: 'candy-sweet-kingdom', num: '14', name: '糖果甜点王国', tag: '果冻姜饼',
-     desc: '多层海绵蛋糕与发光软糖底座、3 座可推门糖霜姜饼屋、奶油巧克力山与苏打蓝果冻河曲奇拱桥，剖面藏焦糖烘焙工坊与晶糖密室。',
-     cover: 'mini-world-box/covers/candy-sweet-kingdom.jpg'
-    },
-    {
-     slug: 'wonderland-theme-park', num: '15', name: '奇幻游乐园', tag: '摩天飞车',
-     desc: '星梦摩天轮、旋转木马、童话城堡云霄飞车与碰碰车赛场，配音乐喷泉滴胶池与 3 处推门建筑，剖面藏摩天轮动力机房与喷泉泵站。',
-     cover: 'mini-world-box/covers/wonderland-theme-park.jpg'
-    },
-    {
-     slug: 'safari-wildlife-zoo', num: '16', name: '萌趣动物园', tag: '瀑布萌宠',
-     desc: '翠瀑天鹅湖、猛兽虎穴、熊猫岩洞、草食牧场与长颈鹿棕熊苑五大栖息地，配滴胶锦鲤池、3 处推门木屋与过滤室/配餐间地下剖面。',
-     cover: 'mini-world-box/covers/safari-wildlife-zoo.jpg'
-    }
+   title: '广州塔微缩世界 — 珠江两岸满配互动沙盘',
+   lead: '基于 Blender 精模 + Draco 压缩与自定义 WebGL2 着色器打造的 1:100 珠江两岸微缩沙盘。涵盖小蛮腰动态 LED 灯光、海心桥、猎德大桥、珠江新城、双层地下地铁剖面与 24 组沉浸搭乘视角。',
+   cover: 'mini-world-box/covers/canton-tower.jpg',
+   href: isLocal ? './mini-world-box/canton-tower/index.html' : '/threejs/mini-world-box/canton-tower',
+   displayUrl: 'jumkkk.com/threejs/mini-world-box/canton-tower',
+   cta: '进入广州塔微缩世界',
+   opsHint: '内置 6 彩蛋沙盘寻宝 · 夜景点击天空放烟花',
+   shortcuts: [
+    ['左 / 右 / 滚轮', '旋转 / 平移 / 双指缩放沙盘'],
+    ['24 组机位', '全景 / 地下地铁 / 电车 / 摩天轮跟拍'],
+    ['3 时段 + 6 天气', '白 / 暮 / 夜 · 飞花 / 雷雨 / 烟花'],
+    ['点电车 / 游船', '触发叮叮铃、汽笛与召唤地铁列车'],
+    ['沙盘寻宝', '寻找 6 个微缩彩蛋触发烟花庆典'],
+    ['烫金拍照', '一键导出高清「广州塔微缩世界」明信片']
    ]
   }
  ];
