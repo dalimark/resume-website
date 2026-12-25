@@ -284,25 +284,27 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:.86rem;color:va
    ]
   },
   {
-   id: 'canton-tower',
+   id: 'mini-world-box',
    num: '03',
-   status: 'LIVE · 3D WEBGL',
-   category: '3D 微缩世界 · 广州塔珠江两岸',
+   type: 'collection',
+   status: 'LIVE · 2 WORLDS',
+   category: '3D 城市微缩世界 · Blender 精模 + WebGL2',
    date: '2026.12',
-   title: '广州塔微缩世界 — 珠江两岸满配互动沙盘',
-   lead: '基于 Blender 精模 + Draco 压缩与自定义 WebGL2 着色器打造的 1:100 珠江两岸微缩沙盘。涵盖小蛮腰动态 LED 灯光、海心桥、猎德大桥、珠江新城、双层地下地铁剖面与 24 组沉浸搭乘视角。',
-   cover: 'mini-world-box/covers/canton-tower.jpg',
-   href: isLocal ? './mini-world-box/canton-tower/index.html' : '/threejs/mini-world-box/canton-tower',
-   displayUrl: 'jumkkk.com/threejs/mini-world-box/canton-tower',
-   cta: '进入广州塔微缩世界',
-   opsHint: '内置 6 彩蛋沙盘寻宝 · 夜景点击天空放烟花',
-   shortcuts: [
-    ['左 / 右 / 滚轮', '旋转 / 平移 / 双指缩放沙盘'],
-    ['24 组机位', '全景 / 地下地铁 / 电车 / 摩天轮跟拍'],
-    ['3 时段 + 6 天气', '白 / 暮 / 夜 · 飞花 / 雷雨 / 烟花'],
-    ['点电车 / 游船', '触发叮叮铃、汽笛与召唤地铁列车'],
-    ['沙盘寻宝', '寻找 6 个微缩彩蛋触发烟花庆典'],
-    ['烫金拍照', '一键导出高清「广州塔微缩世界」明信片']
+   title: '城市微缩世界 — 2 座满配 3D 互动沙盘',
+   lead: '基于 Blender 精模、Draco 压缩与自定义 WebGL2 着色器打造的 1:100 城市地标微缩沙盘合集。通过下方单列下拉切换预览任意城市，点击即可进入对应 3D 微缩世界。',
+   galleryHref: isLocal ? './mini-world-box/index.html' : '/threejs/mini-world-box',
+   opsLine: '操作：拖拽旋转 · 双指/滚轮缩放 · 多机位跟拍 · 昼夜/天气/灯效 · 寻宝彩蛋 · 夜景点击天空放烟花 · 烫金拍照',
+   worlds: [
+    {
+     slug: 'canton-tower', num: '01', name: '广州塔微缩世界', tag: '珠江两岸',
+     desc: '1:100 珠江两岸满配沙盘：涵盖小蛮腰动态 LED 灯光、海心桥、猎德大桥、珠江新城、双层地下地铁剖面与 24 组沉浸搭乘视角，支持 6 种广州天气与 6 彩蛋寻宝。',
+     cover: 'mini-world-box/covers/canton-tower.jpg'
+    },
+    {
+     slug: 'zhuhai-riyuebei', num: '02', name: '珠海日月贝', tag: '香炉湾山海',
+     desc: '1:100 珠海山海满配沙盘：涵盖日月贝极光灯光秀、珠海渔女、海韵桥、城市阳台、南海活体海浪与海底焦散、景山索道/冲锋车与 20 组导演视角，支持 6 种海岸天气与山海寻宝。',
+     cover: 'mini-world-box/covers/zhuhai-riyuebei.jpg'
+    }
    ]
   }
  ];
